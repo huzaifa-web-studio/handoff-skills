@@ -5,25 +5,25 @@ Agent skills for working inside Handoff through its MCP server. Install once, th
 ## Install
 
 ```bash
-npx skills add Huzaifa-Yaqoob/handoff-skills --skill handoff-delivery
+npx skills add huzaifa-web-studio/handoff-skills --skill handoff-delivery
 ```
 
 Install for every project on the machine:
 
 ```bash
-npx skills add Huzaifa-Yaqoob/handoff-skills --skill handoff-delivery --global
+npx skills add huzaifa-web-studio/handoff-skills --skill handoff-delivery --global
 ```
 
 Install for every detected agent without prompts:
 
 ```bash
-npx skills add Huzaifa-Yaqoob/handoff-skills --skill handoff-delivery --all
+npx skills add huzaifa-web-studio/handoff-skills --skill handoff-delivery --all
 ```
 
 List what is available in this repo without installing:
 
 ```bash
-npx skills add Huzaifa-Yaqoob/handoff-skills --list
+npx skills add huzaifa-web-studio/handoff-skills --list
 ```
 
 ## What is included
