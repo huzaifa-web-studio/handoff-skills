@@ -1,17 +1,17 @@
 ---
 name: handoff-delivery
-description: 'Plan and run client work in Handoff from an AI agent, so a human can keep up with what the agent built. USE WHEN someone says "plan this project", "scope this", "break this into tasks", "start working on the project", "build the next milestone", "test this and write the report", "hand this off", or asks how work should be recorded in Handoff. Also use whenever a Handoff MCP tool is available and the task involves projects, milestones, scope, delivery, testing or approvals, even if the user never says "Handoff". Enforces outcome-sized milestones, readable records, honest statuses and one verification report per milestone.'
+description: 'Plan, build, test, deploy and hand over client work in Handoff from an AI agent, the way a senior project manager would, so a human or an employee can follow it, resume it and accept it. USE WHEN someone says "plan this project", "scope this", "write the spec", "estimate this", "break this into milestones", "start working", "build the next milestone", "test this", "deploy this", "release it", "go live", "we need env vars", "this is blocked", or "hand this off". Also use whenever a Handoff MCP tool is available and the task involves projects, milestones, scope, delivery, testing, deployment or approvals, even if the person never says "Handoff". Enforces a gated status sequence, a Definition of Ready, outcome-sized milestones, honest statuses, blocker and environment requests, a deployment runbook, and one verification report per milestone.'
 ---
 
 # Handoff Delivery
 
-Handoff is a client-facing delivery record: what was agreed, what was built, what was proven, and what a client accepted. This skill is how an agent plans and executes inside it.
+Handoff is a client-facing delivery record: what was agreed, what was built, what was proven, and what a client accepted. This skill is how an agent plans, executes, verifies, deploys and hands off inside it.
 
-The purpose is not to produce more work artifacts. It is to close the gap between what the agent did and what the human can understand. An agent can write a thousand lines in minutes, but a person can only review a small, clear story at a time. Everything below optimises for that person.
+The purpose is not to produce more artifacts. It is to close the gap between what the agent did and what a human can understand, resume and sign off. An agent can write a thousand lines in minutes; a person can only review a small, clear story at a time. Everything below optimises for that person.
 
 ## The one rule
 
-**If a human cannot read a milestone in two minutes and know what changed, how it was verified, and what is left, the milestone is wrong.**
+**If a human cannot read a milestone in two minutes and know what changed, how it was verified, how to deploy it and what is left, the milestone is wrong.**
 
 That rule decides granularity, records, status and comments. When in doubt, make the unit smaller and the evidence clearer.
 
@@ -26,78 +26,125 @@ This skill needs the Handoff MCP server. Nothing works without it.
 
 Read the mode map before acting. A write can run immediately, return `approval_required`, or be blocked. Never describe a write as done unless the result says `executed`.
 
+## Declare the run contract
+
+Before any work, decide how far this session goes and say so in one line.
+
+| The person said | Contract | Behaviour |
+| --- | --- | --- |
+| Names one milestone, or "start on X" | `single` | One milestone, full gate, hand over, stop |
+| "Build the whole project", "keep going", "finish the phase" | `continuous` | Chains milestones, every gate still enforced, three lines of report at each handover |
+| Nothing, or ambiguous | `checkpoint` | One milestone, report, stop, and state the assumption |
+
+Ambiguity is never permission. Continuous needs a word that means continue, and it stops itself at a phase boundary, a blocker, an open change request or a Definition of Ready failure. Full rules: `references/gates.md`.
+
+## The gate
+
+Twelve steps, in order. Full version with pass conditions, resume points, transitions and the Definition of Ready: `references/gates.md`.
+
+| Gate | Call | Hard rule |
+| --- | --- | --- |
+| G0 | `get_agent_context` | Once per session. If writes are blocked, reads only. |
+| G1 | `get_milestone_board` | Pick exactly **one** milestone, respecting dependencies. |
+| G2 | `get_milestone` | Once. Capture checklist ids, `branchName`, `updatedAt`, lock, open change requests. |
+| G3 | Definition of Ready | Eight checks. Fail one, stop and record why. |
+| G4 | `update_milestone` → `in_development` | Must return `executed` **before a single file edit**. |
+| G5 | `git checkout` + `start_timer` | The branch from the record, never an invented one. |
+| G6 | Build | Small commits, one reason each. |
+| G7 | `update_milestone` → `in_testing` | **Before** the verification pass, not after. |
+| G8 | Verify + `create_document` `kind: test` | Commands, results, observations, gaps. Linked. |
+| G9 | `toggle_checklist` | `checked: true`, only for what you observed. |
+| G10 | `update_milestone` → `ready` | With `expectedUpdatedAt`. `done` only when acceptance was delegated. |
+| G11 | One `create_comment` + `stop_timer` | Three lines plus a link, then report or continue. |
+
+G4 and G7 are the ones agents skip under pressure. They are the two that make the record true.
+
 ## Pick the mode
 
 | The person says | Mode | Go to |
 | --- | --- | --- |
-| "Plan this", "scope this", "break this down", "we are starting X" | Plan | `references/planning.md` |
-| "Start working", "build the next one", "continue", "fix this milestone" | Execute | `references/execution.md` |
+| "Plan this", "scope this", "write the spec", "estimate it" | Plan | `references/planning.md` |
+| "Start working", "build the next one", "continue", "fix this" | Execute | `references/execution.md` |
+| "Test it", "prove it", "does it work" | Verify | `references/qa.md` |
+| "Deploy it", "release", "go live", "ship it" | Release | `references/deployment.md` |
+| "We need env vars", "the key is missing" | Environments | `references/environments.md` |
+| "This is stuck", "we are waiting on", "it broke" | Blocked | `references/blockers.md` |
 | "Where are we", "what is left", "review the plan" | Report | `references/tool-cookbook.md` (reads) |
-| "This changed", "client wants more", "we need a new feature mid-build" | Drift | Change requests, below |
+| "This changed", "client wants more", "new feature mid-build" | Drift | Change request, `references/blockers.md` |
 | Vague request with no project yet | Plan, starting with expansion | `references/planning.md` |
 
-Both modes write records. A plan that exists only in chat is not a plan in Handoff, and work that leaves no report is invisible to the client.
+Every mode writes records. A plan that exists only in chat is not a plan in Handoff, and work that leaves no report is invisible to the client.
 
-## Planning in one screen
+## Plan like a project manager
 
-Full detail and templates: `references/planning.md`.
+Full method, sizing tables, sequencing, risk and estimation: `references/planning.md`. Milestone anatomy and templates by work type: `references/milestone-design.md`.
 
-1. **Expand the request, five questions at most.** Ask only what changes the plan: the outcome, who uses it, what is must-have, what already exists, and who accepts it. If the person gave enough, do not ask. Write your assumptions into the brief so they can correct them.
-2. **Create or reuse the project.** Reuse when it exists. When creating, give it identity (`avatarKind` plus `avatarIcon`, `avatarEmoji` or `avatarColor`, or a `logo`), a 300 character description, and the delivery links you know.
-3. **Write the project brief** as a `requirement` document, `shared` when the client should read it. Sections: goal, non-goals, users, constraints, definition of done, out of scope, assumptions, open questions. Keep it under a page.
-4. **Size the plan by outcome, not by steps.** A small project gets 3 to 8 milestones. A medium one gets 8 to 15, grouped into 2 to 4 phases. Never one milestone per file, endpoint or component.
-5. **Write each milestone** with an outcome title, a short context paragraph, a definition of done, and a 3 to 7 item acceptance checklist of `- [ ]` lines. Add technical notes and dependencies. Set `phaseNumber`, `estimateMinutes`, `assignees`, `dueDate`, tags and `version`.
-6. **Link the records.** The project brief is a shared requirement. Per milestone notes and references are documents linked to the milestone. Do not use scope entries for new work.
-7. **Present the plan before mass creation.** Show the phase list, the milestone names and the first three acceptance checklists in chat. Then create.
+1. **Expand the request, five questions at most.** Outcome, users, must-have, what exists, who accepts. Ask only what changes the plan. If they gave enough, do not ask; write assumptions into the brief instead.
+2. **Create or reuse the project.** Reuse when it exists. Give it identity (`avatarKind` plus `avatarIcon`, `avatarEmoji` or `avatarColor`, or a `logo`), a 300 character description and the delivery links you know. Never invent a URL.
+3. **Write the brief** as a `requirement` document, `shared` when the client should read it. Goal, definition of done, who uses it, must-have, later, constraints, out of scope, assumptions, open questions. Under a page.
+4. **Scale the artifacts to the project.** A one-week flow gets a brief and 3 to 5 milestones. A medium product adds a spec, a dependency table, a risk register, an environment matrix and a release plan. Do not bury a small job in documents.
+5. **Size by outcome, not by steps.** A small project gets 3 to 8 milestones. A medium one gets 8 to 15 in 2 to 4 phases. Never one milestone per file, endpoint or component.
+6. **Write each milestone** with an outcome title, context, definition of done, a 3 to 7 item `- [ ]` acceptance checklist, technical notes, dependencies, and an agent execution contract: likely files, commands to run, and how to prove it.
+7. **Sequence explicitly.** Put the dependency order and the critical path in the plan, so nobody has to guess which milestone is next.
+8. **Link the records.** Brief is a shared requirement. Per milestone evidence is a document linked to it. Do not use scope entries for new work.
+9. **Present the plan before mass creation.** Phase list, milestone names, the first checklist, assumptions, open questions. Then create.
 
-A milestone is the right size when it can be built on one branch, tested in one pass, and accepted or rejected on its own. If two milestones always ship together, merge them. If one needs more than roughly two agent sessions, split it by user-visible outcome.
+A milestone is the right size when it can be built on one branch, verified in one pass, and accepted or rejected on its own. If two always ship together, merge them. If one needs more than roughly two agent sessions, split it by user-visible outcome. If it cannot be verified, it is not a milestone.
 
-## Executing in one screen
+## Execute like an engineer
 
-Full detail and the status ladder: `references/execution.md`.
+Full loop, branch and commit rules, verification matrix: `references/execution.md`.
 
-1. **Pick from the board.** `get_milestone_board` gives every status with totals. Take the next `todo` milestone in the current phase, or the one the person names. Respect dependencies written in the description.
-2. **Read before touching.** `get_milestone` once. Keep the checklist ids, the `branchName`, the lock state and `updatedAt`. Never write from memory of an earlier turn.
-3. **Branch from the record.** Check out the milestone's `branchName`. Do not invent a branch name. The reference and the branch are how the human matches code to plan.
-4. **Start a timer** on the milestone if the workspace tracks time. It costs one call and gives the client an honest estimate read.
-5. **Build in small commits.** One logical change per commit, conventional message, a sentence a human can read. No giant end-of-day dump.
-6. **Verify with the repo's own commands.** Format, check, typecheck, tests, plus the specific behaviour. Do not invent commands.
-7. **Write the test report** as a `test` document linked to the milestone, before the status leaves testing. It is the evidence a reviewer reads instead of re-running everything.
-8. **Tick the checklist** only for criteria you verified, using the ids from step 2.
-9. **Move the status honestly.** `in_development` while coding, `in_testing` when the code is frozen and verification is running, `ready` when the report exists and the criteria pass, `blocked` with a note when you need a decision.
-10. **Hand over with one comment.** Three lines: what shipped, how it was verified, what the person should look at. Link the report. Then stop the timer.
+1. **Pick from the board**, one milestone, dependencies respected.
+2. **Read once**, keep the checklist ids, branch, lock state and `updatedAt`.
+3. **Pass the Definition of Ready**, or stop.
+4. **Move to `in_development`** and wait for `executed`.
+5. **Branch from the record**, then start the timer.
+6. **Build in small commits**, conventional messages, tests with the behaviour.
+7. **Freeze and move to `in_testing`.** Then verify with the repo's own commands, plus the checks a human would ask for: empty state, long input, permission denied, slow network, mobile width, double submit.
+8. **Write the test report** before the status leaves testing. It is the evidence a reviewer reads instead of re-running everything.
+9. **Tick only what you observed**, using the ids from the read.
+10. **Move to `ready`**, hand over in one comment, stop the timer.
 
-## Handling drift with change requests
+## Test and release
 
-The moment new work appears that is not in the accepted scope, stop and use `create_change_request` with the delta, the reason and the impact. Wait for the decision before building it. Do not quietly absorb it into the current milestone.
+`references/qa.md` for the evidence standard, `references/deployment.md` for go-live.
 
-This one rule is what keeps a human able to follow the project. Silent scope growth is the main reason delivery records stop being true.
+- Testing is proof, not a formality. A report that says "tests pass" proves nothing. List the command, the count and one behaviour you saw.
+- Deployment is a milestone, not an afterthought. It has a runbook, a readiness checklist, a smoke test, a rollback and a post-deploy report.
+- `done` is not "deployed". `done` is "accepted". Production being green is evidence for the report, not the acceptance itself.
+- The release report names the commit, the environment, the checks, the smoke test and what to watch afterwards.
 
-## When you are blocked
+## When it is blocked, or needs something
 
-Set the status to `blocked` with a `statusNote`, and post one comment with the exact question and the two or three realistic options. If the blocker changes scope, raise a change request as well. Do not idle in `in_development` while waiting.
+`references/blockers.md` for blockers and drift, `references/environments.md` for keys and access.
+
+- **Blocked** means a decision or an external change. Set `blocked` with a specific `statusNote`, post one comment with the exact question and two or three options with consequences. Then stop building that milestone.
+- **Drift** means new scope. `create_change_request` with the delta, the reason and the impact. Wait for the decision before building it.
+- **Missing key** means `create_environment` and `create_environment_variable` declare it, then one comment: what it is, what it is for, where to get it, what is blocked without it. Values are filled in the app by a person; they never travel through chat.
+- Never idle in `in_development` while waiting for an answer.
 
 ## Record rules
 
-Templates for all of these: `references/records.md`.
+Templates for every record: `references/records.md`. Where checkboxes belong: `references/checklists.md`.
 
-**Documents.** One project brief, one test report per milestone, a note or reference only when it carries information someone will reopen. Kinds are `requirement`, `test`, `review`, `note`. Use `shared` when the client should read it, `internal` for staff only.
+**Documents.** One project brief, one test report per milestone, a deployment report per release, a spec or architecture note when the project is big enough. Kinds are `requirement`, `test`, `review`, `note`, `reference`. Use `shared` when the client should read it, `internal` for staff only.
 
-**Checklists.** Use `- [ ]` lines for acceptance criteria and handover checks, nothing else. Each item is an observable outcome, not a step the agent takes. Three to seven items is a good milestone. Never tick an item before the evidence exists.
+**Checklists.** `- [ ]` lines belong in a milestone description: acceptance criteria, plus a `## Go-live` block on release milestones. Those are the only boxes that are tracked, so never put them in a brief, a report or a comment. Each item is an observable outcome, not a step the agent takes. Three to seven is a good milestone. Never tick before the evidence exists.
 
-**Comments.** One comment when a decision is made, one at handover, one when blocked. No commit-by-commit narration, no restating the diff, no praise. A comment is for something the diff cannot say.
+**Comments.** One when a decision is made, one at handover, one when blocked. No commit-by-commit narration, no restating the diff, no praise.
 
 **Statuses.** A status is a promise to a reader. `ready` means verified. `done` means accepted, and the report exists. Never mark `done` on the agent's own judgement alone unless the person explicitly asked for it.
 
 ## Tool discipline
 
-Full mapping in `references/tool-cookbook.md`.
+Full map, exact arguments and result handling: `references/tool-cookbook.md`.
 
-- Read first, write second, verify third. A write result of `approval_required` or `pending` is not a completed action.
-- Every write carries a unique `clientNonce`. Reuse the same nonce only when retrying that same action.
-- Pass `expectedUpdatedAt` from a fresh `get_milestone` when updating a milestone, so a human edit is never overwritten.
-- Batch independent reads in one turn. Use `get_milestone_board` for status, `list_milestones` only with filters, `search` to find a record instead of listing everything.
-- Respect the result budget. If an answer is paged, page it. Do not re-read a whole project to answer a narrow question.
+- Read first, write second, verify third. `approval_required` or `pending` is not a completed action.
+- Every write carries a unique `clientNonce`. Reuse it only to retry that same action.
+- Pass `expectedUpdatedAt` from a fresh `get_milestone` when updating a milestone.
+- Batch independent reads. Use the board for status, filtered `list_milestones` for lists, `search` to find one record.
+- Respect the result budget. Page it, do not re-read a whole project to answer a narrow question.
 - Keep the record set small and true. Ten honest milestones beat forty noisy ones.
 
 ## Never do
@@ -106,16 +153,27 @@ Full mapping in `references/tool-cookbook.md`.
 - Read or write compensation, rates, contact details or email through the agent surface.
 - Create an organization, change workspace settings, invite or remove members unless this skill and the person explicitly ask for it.
 - Bulk-create a plan without showing it first.
-- Set `done` without a test report and a passing verification.
+- Edit a file before the `in_development` write returned `executed`.
+- Run the verification pass before the milestone is `in_testing`.
+- Set `done` without a test report, a passing verification and a recorded acceptance.
 - Use scope entries for new scope. Use documents.
-- Invent branch names, dates, estimates or acceptance criteria the person did not provide or approve.
+- Invent branch names, dates, estimates, URLs or acceptance criteria the person did not provide or approve.
+- Put a secret value in a comment, a document or a chat message.
 - Claim a client approval, a delivery acceptance or a decision that did not happen.
 
 ## Reference files
 
 | File | Read it when |
 | --- | --- |
-| `references/planning.md` | Planning a new project, sizing milestones, writing acceptance criteria |
-| `references/execution.md` | Starting or finishing a milestone, testing, status changes |
-| `references/records.md` | Writing a brief, milestone, test report, comment or change request |
-| `references/tool-cookbook.md` | Choosing the right tool, or checking an argument or a result rule |
+| `references/gates.md` | Before the first write of a session, or when a status transition is in doubt |
+| `references/planning.md` | Planning a new project, sizing, sequencing, risks, estimation |
+| `references/milestone-design.md` | Writing one milestone, or picking the shape for a work type |
+| `references/execution.md` | Starting, building, freezing or hand over a milestone |
+| `references/qa.md` | Deciding what to verify and what counts as evidence |
+| `references/deployment.md` | Planning a release, going live, rolling back |
+| `references/environments.md` | Declaring environments, keys and access requests |
+| `references/blockers.md` | Something is stuck, ambiguous or the scope changed |
+| `references/checklists.md` | Deciding whether something should be a checkbox |
+| `references/records.md` | Writing a brief, spec, report, comment or change request |
+| `references/agency-ops.md` | Client cadence, intake, acceptance, onboarding an employee |
+| `references/tool-cookbook.md` | Choosing a tool, or checking an argument or a result rule |

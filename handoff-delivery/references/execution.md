@@ -1,66 +1,74 @@
 # Execution
 
-Execution is a loop with a visible end: pick one milestone, build it, prove it, record it, hand it over. The loop exists so a human can follow a week of agent work by reading five small records instead of a diff dump.
+Execution is a loop with a visible end: pick one milestone, admit it, build it, freeze it, prove it, record it, hand it over. The loop exists so a person can follow a week of agent work by reading five small records instead of a diff dump.
 
-Work one milestone at a time. Parallel branches are allowed, parallel half-finished milestones are not.
+The gates are in `references/gates.md`. This file is what happens between them.
 
-## The status ladder
+## Before the first write
 
-The board has eight statuses. Each one is a promise to the person reading it.
+1. `get_agent_context`. Note the approval mode per group and whether `usage.writeBlocked` is true. If it is, this is a read-only session and you say so.
+2. `get_milestone_board`. Pick one milestone and name it in your reply, with its phase.
+3. Declare the run contract in one line: `Run contract: single`, `checkpoint` or `continuous`.
+4. `get_milestone` once. Keep the checklist ids, `branchName`, `updatedAt`, lock state, linked documents and any open change request.
+5. Run the Definition of Ready. Fail one, stop.
 
-| Status | Means | Set when |
+Do not read the whole board's card details to plan your week. The board is for choosing; the milestone is for building.
+
+## Starting
+
+`update_milestone` with `status: "in_development"`, a unique `clientNonce`, and a `statusNote` only if it adds something the board does not already say.
+
+Then check the result:
+
+| Result | What it means | What you do |
 | --- | --- | --- |
-| `todo` | Planned, nothing started | At planning |
-| `in_development` | Branch open, code being written | First commit |
-| `in_testing` | Code frozen, verification running | Feature complete, before the final test pass |
-| `ready` | Verified against the criteria, waiting for a human or client | The report exists and every criterion passes |
-| `in_review` | A reviewer or client is actively looking | When review is requested and someone is on it |
-| `blocked` | Needs a decision or an external change | The moment you cannot proceed honestly |
-| `done` | Accepted | After the report exists and the person or client accepts |
-| `cancelled` | Dropped on purpose | Only with a stated reason |
+| `executed` | It is live | Proceed to the branch |
+| `approval_required`, `pending` | Queued for a person | Stop. Say which approval is waiting. Do not touch a file. |
+| `stale` | Someone edited it | Re-read once, re-check the criteria, retry |
+| `throttled` | Budget or rate | Wait `retryAfterMs`, do reads, never another write |
 
-Rules that keep the ladder honest:
+Only `executed` unlocks the editor.
 
-- Never jump from `in_development` to `done`. The report and the review are the record.
-- `blocked` always carries a `statusNote` (the API requires it) and one comment with the exact question.
-- Do not use `in_review` as a waiting room. If nobody is reviewing, the milestone is `ready`.
-- `done` on the agent's own judgement is allowed only when the person explicitly delegates acceptance. Say so in the handover comment.
+## Branch
 
-## 1. Pick the milestone
-
-Read the board once with `get_milestone_board`. Take the next `todo` in the earliest incomplete phase, unless the person named a milestone.
-
-- Respect dependencies written in the description. Skipping one produces rework and a misleading record.
-- One active milestone per agent. If the person asks for two, finish or park the first with a status and a note.
-- If every open milestone is blocked, do not invent work. Report the blockers together and ask.
-
-## 2. Read before you touch
-
-`get_milestone` once, then keep these in context for the whole session:
-
-- `descriptionText` and `requirement.bodyText`: the agreed scope.
-- `checklist`: ids, text and current checked state.
-- `branchName`: the branch to use.
-- `locked` and `lockedByName`: a locked milestone freezes the scope text. You may still build and tick checklist items, but not rewrite the requirement.
-- `updatedAt`: pass it as `expectedUpdatedAt` on the status update.
-- `openChangeRequests`: if one is open, stop and read it before building.
-
-Do not re-read the milestone before every write. One read, then act.
-
-## 3. Branch from the record
-
-Check out `branchName`. This is the link between the code and the plan, so it is not a place for creativity.
+Check out the milestone's `branchName`. It is the link between the record and the code, so it is not a place for creativity.
 
 ```
 git checkout <branchName>        # exists from a previous attempt
 git checkout -b <branchName>     # first time
 ```
 
-If the repository already has a different convention, use the milestone branch anyway and note the mismatch in the handover comment. A human searching for the branch of `HND-4KQ7M` must find the code.
+If `branchName` is empty, derive it once from the reference and write it with `update_milestone` before creating it. If the repository has a different convention, use the milestone branch anyway and note the mismatch in the handover. A person searching for the branch of `HND-4KQ7M` must find the code.
 
-## 4. Build in small commits
+Never reuse a branch from an unrelated milestone, and never build on the default branch for a milestone that has its own.
 
-Each commit is one logical change with a conventional message a human can read without the diff:
+## Time
+
+`start_timer` on the milestone when the branch is checked out. The response carries the timer session; keep its `sessionId` for `stop_timer`.
+
+- `heartbeat_timers` with the entry ids every 30 to 60 seconds while a long run is active. The sweeper stops a silent timer after five minutes, and a stopped timer under-reports the work.
+- `stop_timer` at handover, with the `sessionId`.
+- `log_time` only for work already finished, with a start and end instant.
+- Correct a wrong entry with `update_time_entry`. There is no delete.
+- Never leave a timer running overnight or while waiting for an answer. A timer that runs while blocked destroys the estimate view.
+
+If the workspace does not track time, skip this section and say nothing about it.
+
+## Build
+
+Before coding, write a three to five line plan in your reply: the files or areas, the order, and what you will run to prove it. That plan is for you; it does not go into Handoff.
+
+While building:
+
+- **One reason per commit.** If the message needs "and", split the commit.
+- **Tests with the behaviour**, not in a later commit.
+- **No secrets, no debug logging, no commented-out blocks, no generated bundles, no local environment files.**
+- **No formatting-only commit mixed with logic**, unless the repo has no formatter.
+- **No unrelated refactor.** If you want to fix something adjacent, write it down and raise it later.
+- **Read before you overwrite.** If a file has work you did not write, understand it first.
+- **Match the surrounding style.** The correct pattern is the one already in the repo.
+
+Commit messages a person can read:
 
 ```
 feat(booking): add slot availability query and endpoint
@@ -68,68 +76,64 @@ test(booking): cover overlapping booking rejection
 fix(booking): keep the timezone when a slot crosses midnight
 ```
 
-What makes a commit readable:
+### When the milestone turns out to be bigger
 
-- One reason to exist. If the message needs "and", split it.
-- Tests that belong to the behaviour in the same commit.
-- No formatting-only commits mixed with logic, unless the repo has no formatter.
-- No secrets, no debug logging, no commented-out blocks.
-- Do not commit generated bundles or local environment files.
+Stop at the first sign that the record is wrong, not after building it.
 
-A milestone that produces one enormous commit has failed the human-review test even if the code is perfect.
-
-## 5. Verify
-
-Run the repository's own commands. Do not invent a test strategy that the project does not have.
-
-| Change type | Minimum verification |
+| Discovery | Do |
 | --- | --- |
-| API or service | typecheck, unit tests, one real request per path including the error path |
-| UI | build, typecheck, the page renders, the specific interaction works, keyboard path |
-| Database or migration | migration applies, backfill runs, a read proves the new shape, rollback considered |
-| Integration | the two systems talk, failure of one is handled, timeout behaviour |
-| Config or infra | the app boots, health check passes, the environment variable is documented |
-| Copy or docs | the page renders the text, no broken link |
+| The milestone is two milestones | Finish the smallest coherent half, hand it over, raise the split as a change request for the rest |
+| A criterion cannot be met as written | Blocked. Ask. Do not quietly reinterpret it |
+| A new dependency or paid service is needed | Change request, then blocked |
+| The data model is wrong | Stop. That is an architecture decision, not a build step |
+| Existing code contradicts the plan | Note it, adjust within scope if safe, otherwise block |
+| You need a key nobody has | Declare it, block, comment |
 
-Then add the checks that only a human would think to ask for: empty state, long input, permission denied, slow network, mobile width, double submit.
+A milestone that grows silently is the main reason delivery records stop matching reality.
 
-Record what you did not verify. An honest gap is more useful than a false pass.
+## Freeze
 
-## 6. Write the test report
+When the feature is complete and you believe it works, move to `in_testing` **before** the verification pass.
 
-Before the status leaves `in_testing`, create a document:
+`in_testing` means: the code is frozen, and verification is now the work. It does not mean "I ran one test". It means nothing else will be written until the pass is done, except fixes for what the pass finds.
 
-- `kind`: `test`
-- `visibility`: `shared` when the client should see the evidence, `internal` for staff only
-- `milestoneId`: the milestone it proves
+Then verify. Full authority on what that means: `references/qa.md`.
+
+A defect found during verification sends you back to building. That is normal, and it does not need a status change if you are still inside the same testing window: fix, commit, re-run. If it sends you back for a substantial rework, say so in the report.
+
+## Prove it
+
+The report is the deliverable a reviewer reads instead of re-running everything. Create it with `create_document`:
+
+- `kind: "test"`
+- `visibility: "shared"` when the client should see the evidence, `internal` for staff only
+- `milestoneId` set, so the milestone shows its evidence
 - Title: `Test report: <milestone title>`
 
-The template is in `references/records.md`. It has four jobs:
+Template and evidence standard: `references/records.md` and `references/qa.md`.
 
-1. State what was tested against which acceptance criteria.
-2. Show the commands and the actual result.
-3. List what was not covered and why.
-4. Give the reviewer a short list of what to look at.
+A report that says "all tests pass" proves nothing. A report that lists the command, the count and one behaviour you actually saw is evidence.
 
-Write it for a reviewer who will not read the code. A report that says "tests pass" proves nothing. A report that lists the command, the count and one behavioural observation is evidence.
+## Tick
 
-## 7. Tick the checklist
-
-Tick with `toggle_checklist` using the ids from step 2. One call per item, only when the evidence exists.
+`toggle_checklist` with the item id from `get_milestone` and `checked: true`. One call per item, only after the observation.
 
 - Tick after the verification, never before.
-- If an item cannot be completed as written, do not silently reinterpret it. Either the scope changed (change request) or the item is wrong (ask, then update the requirement).
-- A tick survives the milestone lock, because it is progress against the agreement, not a change to it.
-- Leave the milestone with zero unexplained unticked items. If something is unticked, the status is `in_testing` or `blocked`, not `ready`.
+- If an item cannot be completed as written, do not reinterpret it silently. Either the scope changed (change request) or the item is wrong (ask, then update the description).
+- A tick survives a milestone lock, because it is progress against the agreement, not a change to it.
+- Leave no unexplained unticked item. If something is unticked, the status is `in_testing` or `blocked`, never `ready`.
 
-## 8. Move the status and hand over
+## Hand over
 
 Sequence for a normal finish:
 
-1. Feature complete, `in_development` to `in_testing`.
+1. Feature complete: `in_development` to `in_testing`.
 2. Verification and report.
-3. All criteria pass, `in_testing` to `ready` with `expectedUpdatedAt`.
-4. One comment with the handover. Then stop the timer.
+3. All criteria pass: `in_testing` to `ready`, with `expectedUpdatedAt`.
+4. One comment with the handover.
+5. `stop_timer`.
+
+`expectedUpdatedAt` must be current. Every successful write returns a new `updatedAt`; carry it forward. If a write's result does not include one, `get_milestone` once before the next status write. Using the value from the start of the session is how you get `stale` for no reason.
 
 Handover comment, three lines plus a link:
 
@@ -141,57 +145,82 @@ Look at: the timezone handling when a slot crosses midnight, and the empty state
 
 What not to write: a changelog of every file, an apology, praise for the code, or a claim that the client approved anything.
 
-## 9. Time
+## Then what
 
-If the workspace tracks time, `start_timer` on the milestone at the start and `stop_timer` at handover. Use `heartbeat_timers` while a long run is active. The estimate on the milestone and the tracked time are what make the client's delivery view believable, so do not leave timers running overnight.
+The run contract decides.
 
-## Blocked
+| Contract | After `stop_timer` |
+| --- | --- |
+| `single` | Report the handover in chat and stop. The next milestone needs a yes. |
+| `checkpoint` | Same, and say the assumption: "I stopped after one. Say continue to chain them." |
+| `continuous` | `get_milestone_board` again, pick the next `todo` in the same phase, announce it in one line, re-enter at the read. If the phase is finished, stop and report. |
 
-When the answer requires a human decision:
+In continuous mode, still run every gate. The gates are what make the chain trustworthy; skipping them turns a fast session into an unverifiable one.
 
-1. `update_milestone` with `status: "blocked"` and a specific `statusNote`, for example "Needs the payment provider choice before the checkout milestone".
-2. One comment with the question and the options, each with its consequence.
-3. A change request if the answer changes scope.
+Continuous stops itself on the first of:
 
-Then stop. Do not build a guess in the background and call it a proposal.
+- A Definition of Ready failure on the next milestone.
+- A `blocked` status.
+- An open change request.
+- The same verification failing twice.
+- A missing environment value.
+- The phase boundary, unless the person said whole project.
+- A new instruction from the person.
 
-## Drift detection
+Say which trigger stopped it. Do not blame the tool.
 
-Stop and raise a change request when any of these happen:
+## Resuming and reopening
 
-- A requirement turns out to be impossible or contradictory.
-- The work needs a new integration, service or paid dependency.
-- The acceptance criterion cannot be met without changing the agreement.
-- The client asks for something outside the milestone while it is open.
-
-`create_change_request` with the delta, the reason and the impact on time or other milestones. The approval scope decides it. Until it is decided, the milestone stays where it is.
-
-## Worked session
-
-Input: "Start on the booking milestone."
-
-1. `get_agent_context` if this is the first call of the session.
-2. `get_milestone_board` on the project, pick `Visitor can book a slot`.
-3. `get_milestone`: read the criteria, keep the checklist ids and `branchName`, note `updatedAt`.
-4. `start_timer` on the milestone.
-5. `git checkout -b hnd-4kq7m`, three commits.
-6. Format, check, typecheck, tests, then a manual booking.
-7. `update_milestone` to `in_testing`.
-8. `create_document` with the test report, `kind: test`, linked to the milestone.
-9. `toggle_checklist` for the four verified criteria.
-10. `update_milestone` to `ready` with `expectedUpdatedAt`.
-11. `create_comment` with the three line handover.
-12. `stop_timer`.
-
-Twelve calls, one readable record, a human can review the milestone in two minutes.
+| Situation | What to do |
+| --- | --- |
+| Same milestone, next day | `get_milestone`, confirm status, continue from the matching gate. Do not rewrite the description |
+| A reviewer found a failed criterion | `ready` to `in_development` is allowed for a defect. Post a comment naming the criterion that failed, fix it, re-verify, back to `ready` |
+| The client wants something new | Not a reopen. Change request first, then `in_development` if accepted |
+| Parked by the person | Leave `in_development` with a `statusNote` naming who parked it and where the branch stopped. If it will not resume this phase, `blocked` with the reason |
+| A dependency is still open | Do not start. Move to `blocked` with the dependency named, or pick an independent milestone instead |
 
 ## Anti-patterns
 
-- Forty micro milestones, because planning felt productive.
-- One giant branch that lands everything at once.
-- Ticking the checklist because the code compiles.
-- A test report that says "all tests pass" with no command and no observation.
+- Reading every milestone card, then building the whole plan in one pass.
+- Editing code before the `in_development` write returned `executed`.
+- Running the tests first and moving to `in_testing` afterwards to match.
+- One enormous commit that lands the milestone.
 - A comment per commit, so the discussion becomes a second diff.
+- Ticking because the code compiles.
+- A report with no command and no observation.
 - Marking `done` because the agent ran out of tasks.
-- Absorbing a client request mid-build without a change request.
+- Absorbing a client request mid-build.
 - Leaving the timer running while waiting for an answer.
+- Re-reading the milestone before every write "to be safe", then building from the wrong `updatedAt`.
+
+## Worked session, single
+
+Input: "Start on the booking milestone."
+
+1. `get_agent_context`. Write access confirmed.
+2. `get_milestone_board`. Choose `Visitor can book a slot`. Declare `Run contract: single`.
+3. `get_milestone`. Read criteria, keep ids, `branchName`, `updatedAt`.
+4. Definition of Ready: all eight pass except `RESEND_API_KEY` has no value. Declare it, post a comment, set `blocked`, stop. **This is a correct session.** The milestone is not ready and the agent did not build.
+5. Next day the value is set. `get_milestone` again.
+6. `update_milestone` to `in_development`. `executed`.
+7. `git checkout -b hnd-4kq7m`. `start_timer`, keep the session id.
+8. Three commits.
+9. `update_milestone` to `in_testing`. `executed`.
+10. Format, check, typecheck, tests, then a manual booking on staging.
+11. `create_document`, `kind: test`, linked.
+12. `toggle_checklist` for the four verified criteria.
+13. `update_milestone` to `ready` with the fresh `updatedAt`.
+14. `create_comment` with the three line handover.
+15. `stop_timer`.
+16. Report and stop.
+
+## Worked session, continuous
+
+Input: "Build the whole booking project."
+
+1. `get_agent_context`. Declare `Run contract: continuous, through the end of phase 2`.
+2. Milestone 1 runs gates 2 to 11, hands over, reports three lines, `stop_timer`.
+3. `get_milestone_board` again. Milestone 2, same phase. Re-enter at the read.
+4. Milestone 2 reaches the Definition of Ready and fails: its dependency (payments account approval) is not done. Stop, report the trigger.
+
+Two milestones of work, one honest stop, no silent guessing.

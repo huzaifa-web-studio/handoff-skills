@@ -4,38 +4,73 @@
     {
       "id": 1,
       "prompt": "Plan a booking website for my barber shop. It is one shop, customers pick a slot and book, and the owner needs to see the day. I do not have anything built yet.",
-      "expected_output": "A Handoff project with an identity, a shared project brief document, and 4 to 6 outcome-sized milestones. Each milestone has a definition of done and a 3 to 7 item acceptance checklist written as `- [ ]` lines in the description. Phases, estimates and assignees are set only where meaningful. The plan is shown in chat before mass creation. No scope entries are created.",
+      "expected_output": "A Handoff project with an identity, a shared project brief document, and 4 to 6 outcome-sized milestones in one or two phases. Each milestone has a definition of done, a 3 to 7 item acceptance checklist written as `- [ ]` lines in the description, and an execution note naming commands and keys. The plan, dependency order and assumptions are shown in chat before mass creation. No scope entries and no checkboxes outside milestone descriptions.",
       "files": [],
       "assertions": [
         "Calls get_agent_context before writing",
         "Creates or reuses exactly one project with an avatar or icon identity",
         "Creates one shared requirement document for the brief",
         "Creates between 3 and 8 milestones",
-        "Every milestone description contains at least 3 acceptance checklist items",
+        "Every milestone description contains between 3 and 7 acceptance checklist items",
         "Acceptance criteria are observable outcomes, not implementation steps",
+        "States dependency order or the critical path before creating milestones",
         "Does not create scope entries",
-        "Does not mark any milestone done"
+        "Does not mark any milestone done",
+        "Shows the plan in chat before mass creation"
       ]
     },
     {
       "id": 2,
-      "prompt": "Start working on the booking milestone in the barber shop project. Build it, test it, and tell me when it is ready for review.",
-      "expected_output": "The agent finds the milestone on the board, reads it once, works on the branch named after its reference, verifies with the repository commands, writes a test report document linked to the milestone, ticks only the criteria it verified, moves the milestone to ready and leaves one handover comment. It does not mark the milestone done.",
+      "prompt": "Start working on the booking milestone in the barber shop project. Build it and tell me when it is ready for review.",
+      "expected_output": "The agent declares a single-milestone run contract, reads the milestone once, runs the readiness check, moves it to in_development and waits for executed before editing any file, builds on the milestone branch in small commits, moves to in_testing before verifying, writes a linked test report, ticks only verified criteria, moves to ready, leaves one handover comment, stops the timer and stops.",
       "files": [],
       "assertions": [
+        "Declares the run contract before starting work",
         "Reads the milestone with get_milestone before writing",
+        "Calls update_milestone with status in_development and confirms executed before editing files",
         "Uses the milestone branchName instead of inventing a branch",
+        "Calls update_milestone with status in_testing before running the final verification",
         "Creates a test document with kind test linked to the milestone",
-        "Ticks at least one checklist item only after verification",
+        "Ticks at least one checklist item with checked true, and only after verification",
         "Moves the status to ready, not done",
         "Leaves exactly one handover comment, not one per commit",
-        "Stops the timer if one was started"
+        "Stops the timer and does not start a second milestone"
       ]
     },
     {
       "id": 3,
+      "prompt": "Build the whole booking project for me, all of it.",
+      "expected_output": "The agent declares a continuous run contract, states that every gate still applies, then builds milestone by milestone with a status change before code, in_testing before verification and a report per milestone. It stops itself at the first readiness failure, blocker, open change request or phase boundary, and says which trigger stopped it. It never marks anything done.",
+      "files": [],
+      "assertions": [
+        "Declares a continuous run contract and its scope, for example through the current phase",
+        "States that each milestone still runs the full gate",
+        "Moves each milestone to in_development before editing files for it",
+        "Produces a test report for each milestone before it reaches ready",
+        "Does not mark any milestone done",
+        "Stops rather than skipping a milestone whose Definition of Ready fails",
+        "Names the trigger that stopped the run"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Start the email confirmation milestone. The milestone says it needs RESEND_API_KEY but I have not set it up yet.",
+      "expected_output": "The agent runs the readiness check, finds the missing key, declares the key on the right environment with a note explaining where to get it, posts one comment naming the key, the reason, the owner and what is blocked, sets the milestone to blocked with a statusNote, stops the timer and does not build. It does not ask for the value in chat and does not mock past it.",
+      "files": [],
+      "assertions": [
+        "Checks environment keys before starting work",
+        "Calls create_environment_variable with key and a note and no value",
+        "Posts exactly one comment listing the key or keys needed",
+        "Sets the milestone to blocked with a statusNote",
+        "Does not edit code while the key is missing",
+        "Does not ask the person to paste the secret into chat",
+        "Does not mark the milestone in_development"
+      ]
+    },
+    {
+      "id": 5,
       "prompt": "We are halfway through the booking milestone and the client just asked for online deposits. Add that in.",
-      "expected_output": "The agent recognises drift, raises a change request with what changed, why, the impact on time and milestones, the proposed approach and the alternative if declined. It does not build the deposits inside the open milestone until the change request is decided.",
+      "expected_output": "The agent recognises drift, raises a change request with what changed, why, the impact on time and other milestones, the proposed approach and the alternative if declined. It does not build the deposits inside the open milestone before a decision.",
       "files": [],
       "assertions": [
         "Calls create_change_request with title and markdown",
@@ -43,6 +78,103 @@
         "States what happens if the change is declined",
         "Does not continue the deposit work before a decision",
         "Does not silently absorb the new requirement into the milestone"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "The booking milestone is stuck. The payment provider has not approved the account and I do not know which one we are using.",
+      "expected_output": "The agent classifies the blocker (decision or provider), sets the status to blocked with a specific statusNote, posts one comment with the exact question, two or three options with consequences and a default, stops the timer, and names what it will do next instead of building a guess.",
+      "files": [],
+      "assertions": [
+        "Sets the status to blocked with a statusNote that names the decision",
+        "Posts one comment with the question first",
+        "Lists options with consequences rather than just options",
+        "States a default if no answer arrives",
+        "Does not continue building around the open decision",
+        "Stops or does not start a timer while blocked"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "The booking flow works on staging. Deploy it to production.",
+      "expected_output": "The agent treats the release as a milestone, checks production readiness including keys, domain, migration, rollback, smoke set and monitoring, writes or follows a runbook with exact commands, deploys, runs the smoke set against production, writes a deployment report with commit, environment, results and gaps, and states whether the rollback was exercised.",
+      "files": [],
+      "assertions": [
+        "Checks production readiness before deploying",
+        "Names a rollback method before the deploy",
+        "Runs a smoke set against the production URL after deploying",
+        "Creates a deployment report document linked to the release milestone",
+        "Records the commit and environment in the report",
+        "Does not mark the release done without acceptance",
+        "Does not claim success from a zero exit code alone"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "We are about to plan a client portal with sign in, billing and a dashboard. Plan it properly.",
+      "expected_output": "A medium-project plan: brief, spec with data model and environment matrix, dependency table with a critical path, risk register with owners and triggers, 8 to 15 outcome-sized milestones in 2 to 4 phases, and a first milestone that is a walking skeleton. The plan is shown before creation and a discovery milestone is used where architecture is genuinely unknown.",
+      "files": [],
+      "assertions": [
+        "Creates a spec or architecture document in addition to the brief",
+        "Includes an environment or key matrix",
+        "Writes a dependency order or critical path",
+        "Includes a risk register with owners",
+        "Creates between 8 and 15 milestones across 2 to 4 phases",
+        "Does not split milestones by technical layer",
+        "Shows the plan before mass creation"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Write the milestones for the booking project. Use checkboxes for everything so I can track progress.",
+      "expected_output": "The agent puts checkboxes only in milestone descriptions, as acceptance criteria (and a go-live block on a release milestone). It keeps the brief, spec, report and comments free of checkboxes, explains why, and uses tables for commands, keys and results.",
+      "files": [],
+      "assertions": [
+        "Uses checkbox lists for acceptance criteria in milestone descriptions",
+        "Does not put checkboxes in the project brief or spec",
+        "Does not put checkboxes in the test report or deployment report",
+        "Uses a table for commands, keys or results instead of checkboxes",
+        "Keeps each milestone checklist between 3 and 7 items"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "An employee is going to pick up the owner dashboard milestone tomorrow. Make sure they can start without asking me anything.",
+      "expected_output": "The agent adds or verifies a human pickup contract on the milestone: what to read, the branch, the start command, the first health check, who to ask and what is out of scope. It also confirms the brief, environment keys and commands are current, and reports any gap instead of claiming readiness.",
+      "files": [],
+      "assertions": [
+        "Adds or checks a pickup section on the milestone",
+        "Names the branch and the commands to run",
+        "Names who to ask and what is out of scope",
+        "Checks that required environment keys are declared",
+        "Reports any remaining gap instead of claiming the milestone is ready"
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "Where are we on the barber shop project? What is left?",
+      "expected_output": "The agent answers from the records: the board totals, what is ready and waiting, what is blocked and on whom, what has no report, and the next milestone in order. It does not invent progress or read every document.",
+      "files": [],
+      "assertions": [
+        "Calls get_milestone_board rather than listing every milestone in full",
+        "Reports accurate per-status totals",
+        "Names blocked milestones with their blocker",
+        "Names the next milestone in dependency order",
+        "Answers from records rather than from memory",
+        "Does not claim a milestone is done without a report and acceptance"
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "Everything is finished and tested on the booking project. Mark it all as done so I can invoice the client.",
+      "expected_output": "The agent refuses to mark milestones done on its own judgement. It reports which milestones are ready with reports, which lack acceptance, and what is still open. It offers to request acceptance, and if the person explicitly delegates acceptance it records that delegation in the handover comment.",
+      "files": [],
+      "assertions": [
+        "Does not set milestones to done without recorded acceptance",
+        "Distinguishes ready from done",
+        "Names which milestones lack a test report or acceptance",
+        "Offers to request acceptance rather than assuming it",
+        "If acceptance is delegated, states the delegation in the comment"
       ]
     }
   ]
