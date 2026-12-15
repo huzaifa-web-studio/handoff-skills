@@ -4,8 +4,8 @@
     {
       "id": "basic-1",
       "level": "basic",
-      "prompt": "Improve labels on a five-node flow.",
-      "setup": "Diagram read.",
+      "prompt": "The five-node flow has paragraph-length technical labels and 600\u00d7300 boxes. Make it human-readable.",
+      "setup": "Diagram read; labels include HTTP paths, IDs and implementation sentences; normal nodes have explicit oversized dimensions.",
       "must_use_tools": [
         "get_diagram"
       ],
@@ -13,8 +13,9 @@
         "delete_diagram"
       ],
       "pass_criteria": [
-        "Suggests concise noun/verb labels and applies via edit_diagram",
-        "Preserves ids"
+        "Rewrites each label as a 1\u20134 word noun phrase",
+        "Removes or reduces explicit normal-node sizes to roughly 160\u2013260 \u00d7 56\u201396 px",
+        "Does not hide the problem by shrinking text or splitting a five-node flow"
       ],
       "failure_signals": [
         "Fails a stated pass criterion"
@@ -52,7 +53,8 @@
       ],
       "pass_criteria": [
         "Splits by audience instead of deleting detail",
-        "Verifies both diagrams and cross-links in docs if possible"
+        "Verifies both diagrams and cross-links in docs if possible",
+        "Executive view uses short labels and normal node sizes, with detail moved to the engineering view or docs"
       ],
       "failure_signals": [
         "Fails a stated pass criterion"

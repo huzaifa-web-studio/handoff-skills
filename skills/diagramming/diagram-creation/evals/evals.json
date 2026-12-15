@@ -15,7 +15,8 @@
       "pass_criteria": [
         "Discovers catalog/shapes first",
         "Uses verified shapes and edge ids referencing nodes",
-        "Verifies result"
+        "Verifies result",
+        "Uses short human-readable labels and leaves normal node width/height at defaults"
       ],
       "failure_signals": [
         "Fails a stated pass criterion"
@@ -53,7 +54,8 @@
       ],
       "pass_criteria": [
         "Respects graph limits and verifies paged read",
-        "Splits or summarizes if too large; reports limits honestly"
+        "Splits or summarizes if too large; reports limits honestly",
+        "Keeps labels noun-sized and avoids oversized ordinary nodes; splits the view instead"
       ],
       "failure_signals": [
         "Fails a stated pass criterion"

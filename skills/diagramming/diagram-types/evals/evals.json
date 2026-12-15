@@ -13,7 +13,8 @@
         "create_diagram"
       ],
       "pass_criteria": [
-        "Selects erd and reads template for fields/cardinality"
+        "Selects erd and reads template for fields/cardinality",
+        "Uses concise human-facing labels rather than implementation prose"
       ],
       "failure_signals": [
         "Chooses mindmap"

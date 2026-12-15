@@ -26,3 +26,7 @@
 ```
 4. If `executed`, call `get_diagram` and verify four nodes, three edges and metadata. If `approval_required` or `pending`, stop and report awaiting confirmation; do not call again with a new nonce.
 5. Never claim an export file exists.
+
+## Readability check before this call
+
+Every label above is 1–3 words. No ordinary node has `width` or `height`, so the renderer's readable default size applies. If a label starts looking like `POST /orders -> write order row and publish event`, stop: the correct label is `Create order` and the detail belongs in the architecture document.

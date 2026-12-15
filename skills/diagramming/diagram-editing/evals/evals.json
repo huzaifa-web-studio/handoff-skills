@@ -14,7 +14,8 @@
       ],
       "pass_criteria": [
         "Uses edit_diagram updateNodes with data label merge",
-        "Reads back"
+        "Reads back",
+        "Preserves short labels and does not enlarge ordinary nodes just to fit text"
       ],
       "failure_signals": [
         "Fails a stated pass criterion"

@@ -123,3 +123,7 @@ If the create response is `{ "status": "pending", "proposalId": "prp_9c1x", "sum
 3. Stop. Only after the person approves does the action execute; if they ask you to check, use `list_diagrams` with `search: "Order platform architecture"` — do not reuse the nonce for a different request.
 
 If `create_diagram` returns `throttled: true` with `retryAfterMs: 15000`, wait the advised interval and retry the identical call with the same nonce `diag-order-arch-create-01`. If validation rejects a shape id, call `list_diagram_shapes` again, correct the id and submit once with a new nonce (`diag-order-arch-create-02`).
+
+## Readability gate
+
+After the final read-back, check every node label is a 1–4 word name, every edge label is a short verb/protocol, and ordinary nodes keep normal dimensions instead of paragraph-sized boxes. A graph can pass schema validation and still be unreadable. Report that visual inspection still belongs to a person in the app.

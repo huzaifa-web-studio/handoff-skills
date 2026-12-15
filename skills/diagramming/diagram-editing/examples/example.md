@@ -18,3 +18,7 @@
 4. If stale: re-read, reapply only the intended delta, generate a new nonce and use the new timestamp. If pending approval: stop and report.
 
 To retire the diagram, call `archive_diagram` with a nonce; it becomes read-only and can be restored with `restore_diagram`. Do not call any delete tool.
+
+## Readability check during edits
+
+Before editing, scan labels and sizes. Long implementation sentences become short noun phrases; ordinary nodes with 500–600 px dimensions are reduced to the normal default unless they are containers or wireframes. Do not make a box larger to fit a paragraph—shorten the label and link the detail elsewhere.
