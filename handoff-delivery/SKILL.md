@@ -105,6 +105,11 @@ Full loop, branch and commit rules, verification matrix: `references/execution.m
 8. **Write the test report** before the status leaves testing. It is the evidence a reviewer reads instead of re-running everything.
 9. **Tick only what you observed**, using the ids from the read.
 10. **Move to `ready`**, hand over in one comment, stop the timer.
+11. **Record file changes** before the final reply: call `record_milestone_file_changes` for the milestone, grouping the files you actually changed under a shared plain-language reason, with one sentence per file and no code, function names or line numbers. Use `append`; use staff-only wording and never put secrets in it. If no files changed, skip it. This fills the staff-only Files changed tab and does not replace the test report or handover comment.
+
+## Record file changes
+
+At handover, before the final reply, fill the milestone’s staff-only Files changed tab with `record_milestone_file_changes`. Group files by the shared reason that caused the change, not by folder or extension. Each file needs its repository-relative path, change type (`added`, `modified`, `deleted`, `renamed`) and one plain-language sentence a non-engineer can understand. Do not include code, diffs, function names or line numbers. Default to `mode: "append"` so earlier reports remain. A result is done only when it reports `executed`; pending approval or throttling is not done. There is no MCP read-back for this tab, so never claim you inspected the saved display. Limits: 50 groups, 200 files per group, 500 files total.
 
 ## Test and release
 

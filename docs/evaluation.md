@@ -23,7 +23,7 @@ python3 scripts/validate_skills.py
 
 It verifies:
 
-- All 47 specialist skills plus the router exist under the expected category paths.
+- All 48 specialist skills plus the router exist under the expected category paths.
 - Every `SKILL.md` has matching frontmatter name and a substantive trigger-oriented description.
 - Required operational topics, relative file links and supporting files exist.
 - Every evaluation has exactly the six levels, non-empty criteria and only registered tools in `must_use_tools`.

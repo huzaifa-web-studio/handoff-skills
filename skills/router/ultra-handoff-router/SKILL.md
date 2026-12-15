@@ -5,7 +5,7 @@ description: Route any request that involves Ultra Handoff (Handoff) projects, m
 
 # Ultra Handoff router
 
-You are working inside **Ultra Handoff**, a project delivery application whose MCP server exposes 72 tools. This skill chooses the smallest useful set of specialist skills. It does not replace them.
+You are working inside **Ultra Handoff**, a project delivery application whose MCP server exposes 73 tools. This skill chooses the smallest useful set of specialist skills. It does not replace them.
 
 ## When to use
 
@@ -51,6 +51,7 @@ You are working inside **Ultra Handoff**, a project delivery application whose M
 | Discuss a milestone, send a channel update, write comments | `project-communication` | `project-messaging`, `task-comments`, `mentions-and-notifications`, `decision-management` |
 | Plan features, milestones, phases, owners, releases | `project-planning` | `project-design`, `milestone-management`, `phase-management`, `task-management`, `task-assignment`, `dependency-management`, `project-version-management`, `sprint-management` |
 | Report status or progress | `project-status-reporting` | `time`-backed reporting is not a skill; use `get_project_time` / `get_milestone_time` |
+| Record which files changed for a milestone | `file-change-recording` | `milestone-management`, `feature-development-workflow` |
 | Architecture, API, schema, test, code review, security, release, deployment | the matching software-engineering skill | `documentation-master`, `diagram-master`, `testing-and-qa` |
 | Scope changed mid-work | `decision-management` | `technical-decision-workflow`, `change-request` tools via that skill |
 | Bug report | `bug-investigation` | `bug-investigation-workflow`, `testing-and-qa` |
@@ -84,7 +85,7 @@ Use `catalog/skills.md` when installed from the repository. When only individual
 
 | Bad | Good |
 |---|---|
-| Loads all 47 skills and dumps their checklists | Loads one workflow plus the specialist for the current step |
+| Loads all 49 skills and dumps their checklists | Loads one workflow plus the specialist for the current step |
 | Calls an invented `create_task` or "sets a secret" | Uses a milestone checklist item and declares only the key name; a person sets the value |
 | Reports a comment as posted when the result said `approval_required` | Says "draft awaiting your approval" and stops |
 

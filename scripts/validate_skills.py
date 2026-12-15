@@ -17,7 +17,7 @@ EXPECTED = {
     "diagramming": ["diagram-master", "diagram-creation", "diagram-editing", "diagram-types", "diagramming-best-practices"],
     "environment": ["environment-variable-management", "environment-configuration", "environment-security", "environment-documentation"],
     "communication": ["project-messaging", "task-comments", "mentions-and-notifications", "project-communication", "decision-management"],
-    "project-management": ["project-design", "project-planning", "milestone-management", "phase-management", "task-management", "task-assignment", "dependency-management", "sprint-management", "project-version-management", "project-status-reporting"],
+    "project-management": ["project-design", "project-planning", "file-change-recording", "milestone-management", "phase-management", "task-management", "task-assignment", "dependency-management", "sprint-management", "project-version-management", "project-status-reporting"],
     "software-engineering": ["software-architecture", "requirements-engineering", "api-design", "database-design", "code-review", "testing-and-qa", "bug-investigation", "release-management", "deployment-planning", "security-review"],
     "router": ["ultra-handoff-router"],
     "workflows": ["new-project-setup", "feature-development-workflow", "project-documentation-workflow", "technical-decision-workflow", "bug-investigation-workflow", "feature-release-workflow", "project-completion-workflow"],

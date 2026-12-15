@@ -8,7 +8,7 @@
 
 Files:
 
-- `tools.json` — all 72 tool schemas and descriptions; authoritative for names, required/optional fields and bounds.
+- `tools.json` — all 73 tool schemas and descriptions; authoritative for names, required/optional fields and bounds.
 - `tools.md` — readable rendering of the same.
 - `capabilities.md` — feature → tool → input/output map and cross-cutting use cases.
 - `gaps.md` — operations with no MCP tool and the honest alternative.

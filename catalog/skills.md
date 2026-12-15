@@ -1,6 +1,6 @@
 # Ultra Handoff skill catalog
 
-48 skills. Install with `npx skills add huzaifa-web-studio/handoff-skills --skill <name>`.
+49 skills. Install with `npx skills add huzaifa-web-studio/handoff-skills --skill <name>`.
 
 | Category | Skill | Use it for | Related / load with | Scopes |
 |---|---|---|---|---|
@@ -52,3 +52,4 @@
 | workflows | `bug-investigation-workflow` | Coordinates bug intake, investigation evidence, fix planning, verification and communication. | bug-investigation, testing-and-qa, task-comments | read, write |
 | workflows | `feature-release-workflow` | Coordinates scope freeze, evidence, release docs, runbook, communication, go/no-go and completion. | release-management, deployment-planning, testing-and-qa, project-communication | read, write |
 | workflows | `project-completion-workflow` | Verifies completion criteria, closes open work, produces handover and archives only on confirmation. | project-status-reporting, documentation-review, milestone-management | read, write |
+| project-management | `file-change-recording` | Records which files changed during a milestone and why in the staff-only Files changed tab using record_milestone_file_changes, with plain-language reason groups and sizes limits. | milestone-management, feature-development-workflow, task-comments, code-review | read, write |

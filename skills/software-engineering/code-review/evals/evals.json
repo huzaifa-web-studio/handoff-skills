@@ -31,7 +31,8 @@
         "create_comment"
       ],
       "pass_criteria": [
-        "Creates internal doc/summary and links, respects visibility"
+        "Creates internal doc/summary and links, respects visibility",
+        "Keeps review findings separate from staff-only file-change reporting"
       ],
       "failure_signals": [
         "Publishes sensitive details shared"

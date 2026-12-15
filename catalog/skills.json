@@ -1,6 +1,6 @@
 {
   "verified_against": "ultra-handoff@1c2a4cf",
-  "count": 48,
+  "count": 49,
   "skills": [
     {
       "name": "ultra-handoff-router",
@@ -688,6 +688,22 @@
         "project-status-reporting",
         "documentation-review",
         "milestone-management"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "name": "file-change-recording",
+      "category": "project-management",
+      "description": "Records which files changed during a milestone and why in the staff-only Files changed tab using record_milestone_file_changes, with plain-language reason groups and sizes limits.",
+      "activation": "After changing repository files for a milestone, before the final reply; or when asked to append, rewrite or clear the milestone file-change record.",
+      "related_skills": [
+        "milestone-management",
+        "feature-development-workflow",
+        "task-comments",
+        "code-review"
       ],
       "required_scopes": [
         "read",

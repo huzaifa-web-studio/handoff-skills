@@ -78,6 +78,10 @@ Universal result rules: a write is done only when the result reports `executed`.
 | Passing only one assignee id | Pass the complete assignee set. |
 | Ticking checked without evidence | Attach evidence before ticking. |
 
+## Recording file changes
+
+When repository files were actually changed for a milestone, record the staff-only Files changed summary with `record_milestone_file_changes` after the work and before the final reply. Group files by the shared reason that caused them, use plain-language one-sentence summaries with no code, function names, line numbers or diffs, and use `mode: "append"` for a normal report. Limits: 50 groups, 200 files per group, 500 files total. Use `mode: "replace"` only to rewrite the whole record; replace with an empty groups array clears it and needs explicit confirmation. No MCP tool reads this tab back, so verify only the executed result. See the `file-change-recording` skill for the full rules.
+
 ## Files in this skill
 
 - [references/guide.md](references/guide.md) — detailed rules and edge cases.

@@ -2,10 +2,11 @@
   "verifiedAgainst": {
     "repository": "ultra-handoff",
     "commit": "1c2a4cf",
-    "verifiedOn": "2026-12-15"
+    "verifiedOn": "2026-12-15",
+    "fileChangesTool": "record_milestone_file_changes added from current tool catalog on 2026-12-15"
   },
   "source": "apps/mcp/src/tools/*.ts (runtime capture of registerTool schemas)",
-  "toolCount": 72,
+  "toolCount": 73,
   "tools": [
     {
       "file": "change-requests",
@@ -4416,6 +4417,114 @@
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "file-changes",
+      "name": "record_milestone_file_changes",
+      "title": "Record milestone file changes",
+      "description": "Record which files you changed while working on a milestone and why, for the staff-only Files changed tab. Call after the work is done, before your final reply. Group files under the shared reason that caused them. Each file records its path, change type (added, modified, deleted or renamed) and one plain-language sentence. Never include code, diffs, function names or line numbers. Use append for a new report, replace to rewrite the whole record, or replace with an empty groups array to clear it. Maximum 50 groups, 200 files per group and 500 files total. Runs immediately unless the connection asks for approval.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "milestoneId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "append",
+              "replace"
+            ],
+            "default": "append",
+            "description": "append keeps earlier reports and adds groups; replace swaps the whole record and accepts empty groups to clear it."
+          },
+          "groups": {
+            "type": "array",
+            "maxItems": 50,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500,
+                  "description": "Why these files changed, in plain language. Files changed for the same reason belong in one group."
+                },
+                "files": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 200,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "path": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 500,
+                        "description": "Repository-relative path with forward slashes; no leading slash or parent segments."
+                      },
+                      "changeType": {
+                        "type": "string",
+                        "enum": [
+                          "added",
+                          "modified",
+                          "deleted",
+                          "renamed"
+                        ]
+                      },
+                      "summary": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 300,
+                        "description": "One short plain-language sentence about what changed in this file. No function names, line numbers or code details."
+                      }
+                    },
+                    "required": [
+                      "path",
+                      "changeType",
+                      "summary"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "reason",
+                "files"
+              ]
+            }
+          },
+          "clientNonce": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "Unique key for this report; reuse it when retrying the same report."
+          }
+        },
+        "required": [
+          "projectId",
+          "milestoneId",
+          "groups",
+          "clientNonce"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
         "idempotentHint": true,
         "openWorldHint": false
       }

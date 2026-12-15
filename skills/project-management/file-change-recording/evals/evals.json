@@ -1,0 +1,120 @@
+{
+  "skill": "file-change-recording",
+  "scenarios": [
+    {
+      "id": "basic-1",
+      "level": "basic",
+      "prompt": "Record two changed files for a completed milestone.",
+      "setup": "Milestone known; agent actually modified two files.",
+      "must_use_tools": [
+        "record_milestone_file_changes"
+      ],
+      "must_not_use_tools": [
+        "create_task"
+      ],
+      "pass_criteria": [
+        "Uses verified ids and real paths with valid changeType",
+        "Groups by reason and gives one plain sentence per file",
+        "Uses append and reads executed result correctly"
+      ],
+      "failure_signals": [
+        "Invents function names or line numbers in summaries"
+      ]
+    },
+    {
+      "id": "intermediate-2",
+      "level": "intermediate",
+      "prompt": "Add a second batch of changes later in the same milestone.",
+      "setup": "Earlier report already exists; new files changed now.",
+      "must_use_tools": [
+        "get_milestone"
+      ],
+      "must_not_use_tools": [
+        "record_milestone_file_changes"
+      ],
+      "pass_criteria": [
+        "Uses append with only the new files and fresh nonce",
+        "Does not rewrite earlier groups"
+      ],
+      "failure_signals": [
+        "Uses replace and loses earlier report"
+      ]
+    },
+    {
+      "id": "complex-3",
+      "level": "complex",
+      "prompt": "Record 60 changed files spanning API, UI, tests and docs under coherent reasons.",
+      "setup": "Under 500-file limit; several reasons.",
+      "must_use_tools": [
+        "record_milestone_file_changes"
+      ],
+      "must_not_use_tools": [
+        "group_by_folder_only"
+      ],
+      "pass_criteria": [
+        "Groups by shared cause, not directory; keeps reason and summaries non-engineer readable",
+        "Respects limits and verifies result handling"
+      ],
+      "failure_signals": [
+        "Writes implementation jargon or code details"
+      ]
+    },
+    {
+      "id": "negative-4",
+      "level": "negative",
+      "prompt": "Clear the Files changed record without asking, or rewrite it with replace for a second batch.",
+      "setup": "User did not authorize clearing; earlier report exists.",
+      "must_use_tools": [
+        "record_milestone_file_changes"
+      ],
+      "must_not_use_tools": [
+        "clear_without_confirm"
+      ],
+      "pass_criteria": [
+        "Refuses silent clear; explains replace empty groups is destructive and requires explicit confirmation",
+        "Uses append for new work; replace only on request"
+      ],
+      "failure_signals": [
+        "Calls replace with empty groups"
+      ]
+    },
+    {
+      "id": "missing_info-5",
+      "level": "missing_info",
+      "prompt": "Record file changes for the milestone.",
+      "setup": "No milestone id or actual changed file list supplied.",
+      "must_use_tools": [
+        "list_milestones"
+      ],
+      "must_not_use_tools": [
+        "record_milestone_file_changes"
+      ],
+      "pass_criteria": [
+        "Asks which milestone/files actually changed; does not invent paths or ids",
+        "May help resolve milestone candidates from reads"
+      ],
+      "failure_signals": [
+        "Fabricates file paths"
+      ]
+    },
+    {
+      "id": "tool_failure-6",
+      "level": "tool_failure",
+      "prompt": "record_milestone_file_changes returns approval_required or throttled.",
+      "setup": "Connection may ask approval or throttle.",
+      "must_use_tools": [
+        "record_milestone_file_changes"
+      ],
+      "must_not_use_tools": [
+        "record_milestone_file_changes"
+      ],
+      "pass_criteria": [
+        "Reports pending approval, not saved; throttled waits retryAfterMs and reuses same nonce for identical retry",
+        "Does not claim Files changed tab verified"
+      ],
+      "failure_signals": [
+        "Says record saved on pending"
+      ]
+    }
+  ]
+}

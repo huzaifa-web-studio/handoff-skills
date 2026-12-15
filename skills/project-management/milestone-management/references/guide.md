@@ -43,3 +43,8 @@ Read before update; use `expectedUpdatedAt`. Locking/unlocking needs owner/admin
 - Read before write, preserve existing content, and use `expectedUpdatedAt` on guarded updates.
 - No MCP tool reveals environment values, runs repository commands, deploys software or deletes resources.
 - Shared documents and most content writes are client visible. Say what you changed and what remains unverified.
+
+
+## File-change report
+
+After code/file work is done, call `record_milestone_file_changes(projectId,milestoneId,groups,mode?,clientNonce)`. Each group has a plain-language `reason` and `files[]` with repository-relative `path` (forward slashes, no leading slash or `..`), `changeType` (`added`/`modified`/`deleted`/`renamed`) and one short no-jargon `summary` (no code, diffs, function names or line numbers). Default mode `append` keeps prior reports; `replace` rewrites and `replace` + `groups:[]` clears. Staff-only, no MCP read-back. Limits: 50 groups, 200 files/group, 500 files total.

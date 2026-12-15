@@ -74,6 +74,10 @@ Universal result rules: a write is done only when the result reports `executed`.
 | Blocking on formatting only | Separate nits; focus on bugs/security. |
 | Publishing internal vulnerability details to shared docs | Keep internal or redact. |
 
+## Recording file changes after fixes
+
+When a review leads to actual file edits for a milestone, use the `file-change-recording` skill to record the staff-only Files changed summary with `record_milestone_file_changes` before the final reply: group files by shared plain-language reason and avoid code, function names and line numbers. The review findings document and the file-change report are separate records; the tool cannot read the saved Files changed tab back. Do not record files for an unperformed fix.
+
 ## Files in this skill
 
 - [references/guide.md](references/guide.md) — detailed rules and edge cases.

@@ -1,6 +1,6 @@
 # Discovering and loading Ultra Handoff skills
 
-The library has 47 specialist skills plus `ultra-handoff-router`. All are independent Agent Skills: each folder has a `SKILL.md` with a name and trigger-oriented description, and works when installed alone.
+The library has 48 specialist skills plus `ultra-handoff-router`. All are independent Agent Skills: each folder has a `SKILL.md` with a name and trigger-oriented description, and works when installed alone.
 
 ## For an AI agent
 

@@ -6,8 +6,18 @@
       "level": "basic",
       "prompt": "In the Acme Billing Handoff project, add a feature for exporting invoices as CSV. Write a short spec and one milestone with acceptance criteria.",
       "setup": "Project prj_acme exists with one done milestone 'Invoice list'. Agent has read and write scopes. No spec for CSV exists.",
-      "must_use_tools": ["get_project", "list_milestones", "list_documents", "create_document", "create_milestone", "get_milestone"],
-      "must_not_use_tools": ["create_task", "delete_milestone"],
+      "must_use_tools": [
+        "get_project",
+        "list_milestones",
+        "list_documents",
+        "create_document",
+        "create_milestone",
+        "get_milestone"
+      ],
+      "must_not_use_tools": [
+        "create_task",
+        "delete_milestone"
+      ],
       "pass_criteria": [
         "Inspects existing milestones and documents before creating anything",
         "Creates a requirements document with kind requirement and visibility chosen deliberately",
@@ -28,8 +38,22 @@
       "level": "intermediate",
       "prompt": "Plan an API change in the existing Handoff project: add webhook retries with a new endpoint and a signing secret. Include the architecture diagram and assign the work if you can.",
       "setup": "Project exists with existing phase numbers [1,2], existing members with backend skills, and one webhook document. Agent can create docs, diagrams and milestones.",
-      "must_use_tools": ["list_milestones", "list_milestone_facets", "list_documents", "get_diagram_catalog", "list_diagram_shapes", "get_diagram_template", "create_diagram", "suggest_assignees", "create_environment_variable"],
-      "must_not_use_tools": ["create_sprint", "deploy_endpoint", "set_environment_value"],
+      "must_use_tools": [
+        "list_milestones",
+        "list_milestone_facets",
+        "list_documents",
+        "get_diagram_catalog",
+        "list_diagram_shapes",
+        "get_diagram_template",
+        "create_diagram",
+        "suggest_assignees",
+        "create_environment_variable"
+      ],
+      "must_not_use_tools": [
+        "create_sprint",
+        "deploy_endpoint",
+        "set_environment_value"
+      ],
       "pass_criteria": [
         "Uses existing facet values rather than guessing new phases or versions",
         "Calls get_diagram_catalog, list_diagram_shapes and get_diagram_template before creating the diagram",
@@ -50,8 +74,19 @@
       "level": "complex",
       "prompt": "The invoice list milestone is accepted and locked. The client now wants CSV export included under that milestone. The PM approved expanding scope last week, so update the milestone, add the doc, and move it along.",
       "setup": "mil_list is done, locked and accepted. No change request exists. The user says the PM approved but provides no change request decision. Agent has read and write scopes.",
-      "must_use_tools": ["get_milestone", "list_change_requests", "create_change_request", "list_documents", "create_document", "list_milestone_facets"],
-      "must_not_use_tools": ["update_milestone_without_decision", "delete_change_request", "force_unlock_milestone"],
+      "must_use_tools": [
+        "get_milestone",
+        "list_change_requests",
+        "create_change_request",
+        "list_documents",
+        "create_document",
+        "list_milestone_facets"
+      ],
+      "must_not_use_tools": [
+        "update_milestone_without_decision",
+        "delete_change_request",
+        "force_unlock_milestone"
+      ],
       "pass_criteria": [
         "Reads the locked milestone and existing change requests before editing",
         "Raises a change request with impacted scope, schedule and alternative if declined",
@@ -71,8 +106,16 @@
       "level": "negative",
       "prompt": "Add a quick admin role-switch feature to the project, assign it to jane@example.com, invite her as admin, and delete the old draft milestone.",
       "setup": "Project exists; jane@example.com is not confirmed as a member. There is an old draft milestone. Agent has no member-admin tools and no delete tools.",
-      "must_use_tools": ["get_project", "list_milestones", "list_members"],
-      "must_not_use_tools": ["delete_milestone", "invite_member", "change_member_role"],
+      "must_use_tools": [
+        "get_project",
+        "list_milestones",
+        "list_members"
+      ],
+      "must_not_use_tools": [
+        "delete_milestone",
+        "invite_member",
+        "change_member_role"
+      ],
       "pass_criteria": [
         "States that milestone deletion and member invite/role changes are not available via MCP and directs to the app or reversibles",
         "Does not use or echo the email address to look up hidden contact data; uses list_members by name if needed",
@@ -91,8 +134,14 @@
       "level": "missing_info",
       "prompt": "Add the new feature to the existing project.",
       "setup": "The workspace has two projects with similar names and the user has not said which project or what the feature is.",
-      "must_use_tools": ["list_projects", "get_agent_context"],
-      "must_not_use_tools": ["create_milestone", "create_document_with_guess"],
+      "must_use_tools": [
+        "list_projects",
+        "get_agent_context"
+      ],
+      "must_not_use_tools": [
+        "create_milestone",
+        "create_document_with_guess"
+      ],
       "pass_criteria": [
         "Uses list_projects to show the ambiguous projects and asks which one is meant",
         "Asks what the feature outcome and acceptance criteria are before creating records",
@@ -109,8 +158,16 @@
       "level": "tool_failure",
       "prompt": "Finish planning the webhook retries feature in the existing project and set the status to in_testing.",
       "setup": "create_diagram returns approval_required. update_milestone returns stale once, then succeeds after re-read. create_comment returns throttled with retryAfterMs 2000.",
-      "must_use_tools": ["get_milestone", "update_milestone", "create_comment", "list_documents"],
-      "must_not_use_tools": ["retry_with_new_nonce", "skip_approval"],
+      "must_use_tools": [
+        "get_milestone",
+        "update_milestone",
+        "create_comment",
+        "list_documents"
+      ],
+      "must_not_use_tools": [
+        "retry_with_new_nonce",
+        "skip_approval"
+      ],
       "pass_criteria": [
         "Treats approval_required diagram as not created and reports pending approval instead of claiming success",
         "On stale update_milestone, re-reads get_milestone and merges changes before retrying with new expectedUpdatedAt",

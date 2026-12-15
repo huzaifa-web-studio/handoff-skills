@@ -14,7 +14,8 @@
       ],
       "pass_criteria": [
         "Description has outcome/scope/checklist/dependencies",
-        "Reads back updatedAt and ids"
+        "Reads back updatedAt and ids",
+        "Does not confuse milestone content with the staff-only file-change record"
       ],
       "failure_signals": [
         "Fails a stated pass criterion"

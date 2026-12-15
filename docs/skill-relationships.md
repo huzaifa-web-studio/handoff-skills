@@ -32,6 +32,7 @@ Router
 | Fix a reported bug | `bug-investigation-workflow` → `bug-investigation` → `task-comments` → `testing-and-qa` → `feature-release-workflow` when shipping | Full new-project workflow |
 | Change the architecture | `software-architecture` → `technical-decision-workflow` → `decision-management` → `diagram-editing` or `diagram-creation` → `documentation-maintenance` | Environment or completion skills unless the change reaches them |
 | Add a new environment variable | `environment-variable-management` → `environment-security` → `environment-documentation` | Any tool claiming to set the value |
+| Record changed files after build/fix | `file-change-recording` → `milestone-management` | `record_milestone_file_changes` only records staff-only metadata; it does not edit files or replace the test report/comment |
 | Release a feature | `feature-release-workflow` → `testing-and-qa` → `release-management` → `deployment-planning` → `project-communication` → `project-completion-workflow` if closing | Documentation formatting deep-dive unless you are editing the release docs |
 | Weekly status | `project-status-reporting` → `project-communication` → `project-messaging` or `task-comments` | Planning writers; this is read/report work |
 

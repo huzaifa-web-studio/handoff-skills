@@ -1,8 +1,8 @@
 # Verified MCP tool registry
 
-Verified against `ultra-handoff` commit `1c2a4cf` on 2026-12-15. Source: `apps/mcp/src/tools/*.ts (runtime capture of registerTool schemas)`. The machine-readable schemas and descriptions are in [`tools.json`](tools.json).
+Verified against `ultra-handoff` commit `1c2a4cf` on 2026-12-15, plus the `record_milestone_file_changes` handoff tool added to the current session catalog on 2026-12-15. The machine-readable schemas and descriptions are in [`tools.json`](tools.json).
 
-**Total: 72 tools.** Every tool returns `content` plus `isError` on failure. A successful write is only complete when its payload reports `executed`; `approval_required` / `pending` are states to resume, not success. Tools may return `throttled: true` with `reason` (`rate`, `busy`, `quota`), `retryAfterMs`, `remaining`, `hint`; never treat it as success. Tool output is capped near 8,000 characters.
+**Total: 73 tools.** Every tool returns `content` plus `isError` on failure. A successful write is only complete when its payload reports `executed`; `approval_required` / `pending` are states to resume, not success. Tools may return `throttled: true` with `reason` (`rate`, `busy`, `quota`), `retryAfterMs`, `remaining`, `hint`; never treat it as success. Tool output is capped near 8,000 characters.
 
 ## Universal rules
 
@@ -10,7 +10,7 @@ Verified against `ultra-handoff` commit `1c2a4cf` on 2026-12-15. Source: `apps/m
 - Common scopes: `read`, `write`, `attach`, `approve`. Exact availability is returned by `get_agent_context`; planning-mode writes may be automatic or need confirmation.
 - IDs are opaque strings. Never construct or translate them.
 - `clientNonce`: 8–64 characters from `[A-Za-z0-9_-]`; unique per action; reuse only to retry the identical action.
-- No tool deletes projects, milestones, documents, comments, messages, environments, variables, tags, time entries or diagrams. Diagram graph edits may remove nodes/edges within the diagram; that is not resource deletion.
+- No tool deletes projects, milestones, documents, comments, messages, environments, variables, tags, time entries or diagrams. Diagram graph edits may remove nodes/edges within the diagram; `record_milestone_file_changes` with `mode:"replace"` and empty groups clears the file-change record, so treat that as destructive.
 - Optional fields are omitted unless needed. Sending `null` where the schema permits it clears a value; omission generally leaves it unchanged.
 - Read the target again before updating content, and pass `expectedUpdatedAt` where the tool accepts it.
 
@@ -1185,3 +1185,21 @@ Annotations: readOnly=false, destructive=false, idempotent=true.
 | Param | Required | Type / rules | Notes |
 |---|---|---|---|
 | `entryIds` | yes | array of string |  |
+
+## file-changes (1 tools)
+
+### `record_milestone_file_changes`
+
+**Record milestone file changes**
+
+Record which files you changed while working on a milestone and why, for the staff-only Files changed tab. Call after the work is done, before your final reply. Group files under the shared reason that caused them. Each file records its path, change type (added, modified, deleted or renamed) and one plain-language sentence. Never include code, diffs, function names or line numbers. Use append for a new report, replace to rewrite the whole record, or replace with an empty groups array to clear it. Maximum 50 groups, 200 files per group and 500 files total. Runs immediately unless the connection asks for approval.
+
+Annotations: readOnly=false, destructive=true, idempotent=true.
+
+| Param | Required | Type / rules | Notes |
+|---|---|---|---|
+| `projectId` | yes | string (min 1; max 64) |  |
+| `milestoneId` | yes | string (min 1; max 64) |  |
+| `mode` | no | `append` / `replace` (default `append`) | append keeps earlier reports and adds groups; replace swaps the whole record and accepts empty groups to clear it. |
+| `groups` | yes | array of object |  |
+| `clientNonce` | yes | string (min 8; max 64) | Unique key for this report; reuse it when retrying the same report. |

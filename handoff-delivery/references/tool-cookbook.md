@@ -78,6 +78,7 @@ Do not page through a whole project to answer one question. `search` finds one r
 | Create a project tag | `create_tag` | planning, auto |
 | Write a comment or reply | `create_comment`, `update_comment` | content, approval. Edit your own only |
 | Create or edit a document | `create_document`, `update_document` | content, approval |
+| Record which files changed | `record_milestone_file_changes` | staff-only Files changed tab; group by shared plain-language reason; no code/function names/line numbers; append normally; replace rewrites, empty groups clears |
 | Attach a document to a milestone | `link_document`, `unlink_document` | planning, auto. Unlink never deletes the document |
 | Raise, edit or pull a change request | `create_change_request`, `update_change_request`, `withdraw_change_request` | commitment, approval |
 | Decide a change request | `decide_change_request` | commitment, needs approval |

@@ -131,7 +131,8 @@ Sequence for a normal finish:
 2. Verification and report.
 3. All criteria pass: `in_testing` to `ready`, with `expectedUpdatedAt`.
 4. One comment with the handover.
-5. `stop_timer`.
+5. If repository files changed, `record_milestone_file_changes` for this milestone before the final reply: append plain-language reason groups, no code/function names/line numbers. Skip if no files changed.
+6. `stop_timer`.
 
 `expectedUpdatedAt` must be current. Every successful write returns a new `updatedAt`; carry it forward. If a write's result does not include one, `get_milestone` once before the next status write. Using the value from the start of the session is how you get `stale` for no reason.
 
@@ -211,8 +212,9 @@ Input: "Start on the booking milestone."
 12. `toggle_checklist` for the four verified criteria.
 13. `update_milestone` to `ready` with the fresh `updatedAt`.
 14. `create_comment` with the three line handover.
-15. `stop_timer`.
-16. Report and stop.
+15. `record_milestone_file_changes` with plain-language file summary if files changed.
+16. `stop_timer`.
+17. Report and stop.
 
 ## Worked session, continuous
 

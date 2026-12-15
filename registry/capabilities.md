@@ -97,3 +97,9 @@ No MCP tool reveals, sets, exports, updates or deletes values or variables, and 
 - **Handle a change:** search existing change requests → create one with impact → wait for `decide_change_request` to return executed → only then update scope.
 - **Release:** milestone fields plus documentation, comments and optional diagram; deployment itself is outside the MCP tool surface.
 - **Environment setup:** create environment → declare key names with notes → tell a person which values to set in the app; document placeholders only.
+
+## Milestone file changes
+
+| Feature | Tools | Key inputs / outputs | Limits and related features |
+|---|---|---|---|
+| Record staff-only file change report | `record_milestone_file_changes` | `projectId`, `milestoneId`, `groups[]` with `reason` and `files[]` (`path`, `changeType`, `summary`), `mode` (`append` default or `replace`), `clientNonce` | Writes the milestone's staff-only Files changed tab after work is done. Group by shared plain-language reason; never code, diffs, function names or line numbers. Max 50 groups, 200 files per group, 500 files total. `append` keeps earlier reports; `replace` rewrites the record and empty `groups` with `replace` clears it. No MCP read-back tool exists for this tab. |

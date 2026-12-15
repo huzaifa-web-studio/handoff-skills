@@ -33,3 +33,7 @@ A skill must explain the limit, not simulate the missing action with an unrelate
 - No irreversible delete tools.
 
 Do not look for an alternate route to these operations. Documenting the boundary is the correct action.
+
+## Milestone Files changed tab
+
+`record_milestone_file_changes` can write the staff-only milestone Files changed record, but no MCP tool reads that record back. An agent can confirm an `executed` write result, not inspect how the UI displays the saved groups. A person can check the tab in Handoff. Clearing is possible only through `mode:"replace"` with an empty `groups` array and is destructive, so it requires explicit confirmation. The record is metadata about file work; it does not edit files or make changed files deployable.

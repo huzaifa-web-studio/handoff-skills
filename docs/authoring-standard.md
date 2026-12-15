@@ -3,7 +3,7 @@
 ## Ground rules
 
 1. A capability exists only if it is a registered tool in `registry/tools.json`. Check exact names, required fields and limits there before writing an example.
-2. Distinguish the 72 MCP tools from external work (editing code, running tests, deploying, managing members in the web app). MCP does not perform that external work.
+2. Distinguish the 73 MCP tools from external work (editing code, running tests, deploying, managing members in the web app). MCP does not perform that external work.
 3. Every skill is installable on its own. It must not require the reader to open `registry/` or another skill's folder. It may name a companion skill and state the essential rule inline.
 4. Write verified snapshots as facts and volatile catalogs as runtime reads: call `get_diagram_catalog`, `list_milestone_facets`, `get_agent_context` or `suggest_assignees` rather than guessing current values.
 5. Never invent a task entity, sprint entity, dependency API, delete tool, secret-value tool, repository tool or deployment tool.

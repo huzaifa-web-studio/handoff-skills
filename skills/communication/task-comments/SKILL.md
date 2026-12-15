@@ -78,6 +78,10 @@ Universal result rules: a write is done only when the result reports `executed`.
 | Editing someone else's comment | Explain only your own can be edited. |
 | Hiding a scope change in a comment | Raise a change request. |
 
+## File changes are a separate staff-only record
+
+Do not paste a long file list into a client-visible milestone comment. When files were changed for a milestone, the `file-change-recording` skill uses `record_milestone_file_changes` for the staff-only Files changed tab. Keep the comment focused on outcomes, evidence and remaining work; optionally say the staff file summary was recorded if the tool result was executed.
+
 ## Files in this skill
 
 - [references/guide.md](references/guide.md) — detailed rules and edge cases.

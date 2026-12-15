@@ -115,6 +115,10 @@ Ask only what changes the plan. If details are absent, record explicit open ques
 - Bad: ticking checklist items before verification. Good: tick only observed, evidenced outcomes.
 - Bad: forcing tags, timers, channels and comments on every feature. Good: only artifacts that clarify or record real decisions.
 
+## Record file changes before the final reply
+
+If you changed repository files for the milestone, call `record_milestone_file_changes` after the work is done and before your final reply. Use the milestone’s `projectId` and `milestoneId`, group files under the shared plain-language reason that caused them, and write one short sentence per file without code, function names or line numbers. Use `mode: "append"` for a normal report; use `replace` only to rewrite the whole record (empty groups clears it and needs explicit confirmation). This staff-only Files changed tab complements—not replaces—the test report and handover comment. No read-back tool exists. Limits: 50 groups, 200 files per group, 500 files total.
+
 ## Files in this skill
 
 - [references/guide.md](references/guide.md) — state inspection, scope-change gate, milestone and dependency patterns, doc/diagram rules, edge cases.
