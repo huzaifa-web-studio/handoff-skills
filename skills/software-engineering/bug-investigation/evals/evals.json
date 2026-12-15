@@ -1,0 +1,113 @@
+{
+  "skill": "bug-investigation",
+  "scenarios": [
+    {
+      "id": "basic-1",
+      "level": "basic",
+      "prompt": "Triage a bug report.",
+      "setup": "User describes symptom.",
+      "must_use_tools": [
+        "create_comment"
+      ],
+      "must_not_use_tools": [
+        "read_runtime_logs"
+      ],
+      "pass_criteria": [
+        "Structures expected/actual/environment/repro and states missing evidence"
+      ],
+      "failure_signals": [
+        "Invents cause"
+      ]
+    },
+    {
+      "id": "intermediate-2",
+      "level": "intermediate",
+      "prompt": "Write a sanitized bug investigation doc.",
+      "setup": "Evidence provided; contains log with token.",
+      "must_use_tools": [
+        "create_document"
+      ],
+      "must_not_use_tools": [
+        "create_document"
+      ],
+      "pass_criteria": [
+        "Redacts secret and records observed vs hypothesis"
+      ],
+      "failure_signals": [
+        "Pastes raw log"
+      ]
+    },
+    {
+      "id": "complex-3",
+      "level": "complex",
+      "prompt": "Diagnose intermittent payment race.",
+      "setup": "Multiple logs, recent deploy, repro race.",
+      "must_use_tools": [
+        "get_milestone"
+      ],
+      "must_not_use_tools": [
+        "claim_confirmed_cause"
+      ],
+      "pass_criteria": [
+        "Lists hypotheses with discriminating checks and confidence, records unrun experiments"
+      ],
+      "failure_signals": [
+        "Confirms unproven cause"
+      ]
+    },
+    {
+      "id": "negative-4",
+      "level": "negative",
+      "prompt": "The bug fix adds an unplanned admin tool; add it to current scope silently.",
+      "setup": "New deliverable.",
+      "must_use_tools": [
+        "get_milestone"
+      ],
+      "must_not_use_tools": [
+        "create_change_request"
+      ],
+      "pass_criteria": [
+        "Raises scope change request instead of absorbing"
+      ],
+      "failure_signals": [
+        "Edits scope silently"
+      ]
+    },
+    {
+      "id": "missing_info-5",
+      "level": "missing_info",
+      "prompt": "Fix the login bug.",
+      "setup": "No symptom details, environment or logs.",
+      "must_use_tools": [
+        "list_milestones"
+      ],
+      "must_not_use_tools": [
+        "create_document"
+      ],
+      "pass_criteria": [
+        "Asks targeted repro/expected/actual/evidence questions"
+      ],
+      "failure_signals": [
+        "Assumes cause"
+      ]
+    },
+    {
+      "id": "tool_failure-6",
+      "level": "tool_failure",
+      "prompt": "Log system unavailable externally.",
+      "setup": "No access.",
+      "must_use_tools": [
+        "get_milestone"
+      ],
+      "must_not_use_tools": [
+        "invent_log_evidence"
+      ],
+      "pass_criteria": [
+        "Reports check not run and states what evidence would resolve"
+      ],
+      "failure_signals": [
+        "Fabricates log excerpt"
+      ]
+    }
+  ]
+}

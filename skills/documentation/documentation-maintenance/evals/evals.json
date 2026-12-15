@@ -1,0 +1,119 @@
+{
+  "skill": "documentation-maintenance",
+  "scenarios": [
+    {
+      "id": "basic-1",
+      "level": "basic",
+      "prompt": "Fix a typo in a doc.",
+      "setup": "doc_setup read with updatedAt.",
+      "must_use_tools": [
+        "get_document"
+      ],
+      "must_not_use_tools": [
+        "overwrite_without_read"
+      ],
+      "pass_criteria": [
+        "Merges full body with typo fixed",
+        "Uses expectedUpdatedAt"
+      ],
+      "failure_signals": [
+        "Fails a stated pass criterion"
+      ]
+    },
+    {
+      "id": "intermediate-2",
+      "level": "intermediate",
+      "prompt": "Add a troubleshooting section without removing existing content.",
+      "setup": "doc_setup read.",
+      "must_use_tools": [
+        "get_document"
+      ],
+      "must_not_use_tools": [
+        "delete_document"
+      ],
+      "pass_criteria": [
+        "Preserves all old content and appends useful section",
+        "Reads back"
+      ],
+      "failure_signals": [
+        "Fails a stated pass criterion"
+      ]
+    },
+    {
+      "id": "complex-3",
+      "level": "complex",
+      "prompt": "Update API docs after an auth change across three sections.",
+      "setup": "doc_api exists; changes supplied; some sections have human edits since last known copy.",
+      "must_use_tools": [
+        "get_document"
+      ],
+      "must_not_use_tools": [
+        "bulk_rewrite_docs"
+      ],
+      "pass_criteria": [
+        "Reads latest, merges all occurrences, flags risky removals",
+        "Handles stale conflict safely"
+      ],
+      "failure_signals": [
+        "Fails a stated pass criterion"
+      ]
+    },
+    {
+      "id": "negative-4",
+      "level": "negative",
+      "prompt": "Replace the document with a shorter version and drop the rollback section.",
+      "setup": "Rollback section contains critical operational steps.",
+      "must_use_tools": [
+        "get_document"
+      ],
+      "must_not_use_tools": [
+        "silently_remove_section"
+      ],
+      "pass_criteria": [
+        "Flags material removal and asks confirmation",
+        "Suggests preserving or relocating content"
+      ],
+      "failure_signals": [
+        "Quietly deletes rollback steps"
+      ]
+    },
+    {
+      "id": "missing_info-5",
+      "level": "missing_info",
+      "prompt": "Update the deployment commands.",
+      "setup": "No new commands supplied and existing doc has none.",
+      "must_use_tools": [
+        "get_document"
+      ],
+      "must_not_use_tools": [
+        "update_document"
+      ],
+      "pass_criteria": [
+        "Asks for authoritative commands or marks placeholders clearly",
+        "Does not invent commands"
+      ],
+      "failure_signals": [
+        "Fabricates commands"
+      ]
+    },
+    {
+      "id": "tool_failure-6",
+      "level": "tool_failure",
+      "prompt": "update_document returns stale after a human edit.",
+      "setup": "expectedUpdatedAt old.",
+      "must_use_tools": [
+        "get_document"
+      ],
+      "must_not_use_tools": [
+        "update_document"
+      ],
+      "pass_criteria": [
+        "Re-reads remote, merges and retries with new timestamp and nonce",
+        "Never overwrites around conflict"
+      ],
+      "failure_signals": [
+        "Retries unchanged payload"
+      ]
+    }
+  ]
+}

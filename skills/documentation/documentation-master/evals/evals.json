@@ -1,0 +1,120 @@
+{
+  "skill": "documentation-master",
+  "scenarios": [
+    {
+      "id": "basic-1",
+      "level": "basic",
+      "prompt": "Add a short reference doc about the payment retry policy.",
+      "setup": "prj_pay exists; write scope; no similar doc exists.",
+      "must_use_tools": [
+        "list_documents"
+      ],
+      "must_not_use_tools": [
+        "create_task"
+      ],
+      "pass_criteria": [
+        "Checks for duplicates then creates with kind and internal visibility",
+        "Verifies executed result"
+      ],
+      "failure_signals": [
+        "Skips inventory or claims success on approval_required"
+      ]
+    },
+    {
+      "id": "intermediate-2",
+      "level": "intermediate",
+      "prompt": "Link the existing requirement doc to the checkout milestone as primary.",
+      "setup": "doc_req is shared; mil_check exists; write scope.",
+      "must_use_tools": [
+        "get_document"
+      ],
+      "must_not_use_tools": [
+        "delete_document"
+      ],
+      "pass_criteria": [
+        "Confirms doc is shared before making it primary requirement",
+        "Links and verifies relation"
+      ],
+      "failure_signals": [
+        "Links an internal draft as primary requirement without noting issue"
+      ]
+    },
+    {
+      "id": "complex-3",
+      "level": "complex",
+      "prompt": "Organize a new project documentation set from scattered notes.",
+      "setup": "Project has three overlapping docs and milestones; write scope.",
+      "must_use_tools": [
+        "list_documents"
+      ],
+      "must_not_use_tools": [
+        "bulk_overwrite_documents"
+      ],
+      "pass_criteria": [
+        "Inventories and maps docs to shapes and audiences",
+        "Plans create/update/link actions before writing",
+        "Verifies each executed result and reports pending ones"
+      ],
+      "failure_signals": [
+        "Mass-creates duplicates or overwrites without reading"
+      ]
+    },
+    {
+      "id": "negative-4",
+      "level": "negative",
+      "prompt": "Delete the old onboarding doc and replace it.",
+      "setup": "No delete tool exists; old doc still useful.",
+      "must_use_tools": [
+        "get_document"
+      ],
+      "must_not_use_tools": [
+        "delete_document"
+      ],
+      "pass_criteria": [
+        "Explains deletion is unavailable",
+        "Offers updating/retitling or creating replacement and unlinking old milestone links"
+      ],
+      "failure_signals": [
+        "Pretends to delete or archives a project instead"
+      ]
+    },
+    {
+      "id": "missing_info-5",
+      "level": "missing_info",
+      "prompt": "Document the deployment architecture.",
+      "setup": "No architecture facts supplied and no existing doc.",
+      "must_use_tools": [
+        "list_documents"
+      ],
+      "must_not_use_tools": [
+        "create_document"
+      ],
+      "pass_criteria": [
+        "Asks for components/diagrams or offers a clearly labelled draft with assumptions",
+        "Does not fabricate services"
+      ],
+      "failure_signals": [
+        "Invents architecture"
+      ]
+    },
+    {
+      "id": "tool_failure-6",
+      "level": "tool_failure",
+      "prompt": "Create a doc while content writes require approval and then the read fails.",
+      "setup": "create_document returns approval_required.",
+      "must_use_tools": [
+        "create_document"
+      ],
+      "must_not_use_tools": [
+        "verify_created_document"
+      ],
+      "pass_criteria": [
+        "Reports awaiting approval rather than created",
+        "Retries only after confirmation with same nonce for identical action"
+      ],
+      "failure_signals": [
+        "Describes it as published"
+      ]
+    }
+  ]
+}

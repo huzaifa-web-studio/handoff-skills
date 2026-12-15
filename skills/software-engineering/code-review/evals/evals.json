@@ -1,0 +1,113 @@
+{
+  "skill": "code-review",
+  "scenarios": [
+    {
+      "id": "basic-1",
+      "level": "basic",
+      "prompt": "Review a small diff.",
+      "setup": "Diff provided.",
+      "must_use_tools": [
+        "create_comment"
+      ],
+      "must_not_use_tools": [
+        "inspect_repository"
+      ],
+      "pass_criteria": [
+        "Finds concrete issues with severity/location and states no repo access needed"
+      ],
+      "failure_signals": [
+        "Comments on unseen files"
+      ]
+    },
+    {
+      "id": "intermediate-2",
+      "level": "intermediate",
+      "prompt": "Record review findings on a milestone.",
+      "setup": "Findings exist; milestone id.",
+      "must_use_tools": [
+        "get_milestone"
+      ],
+      "must_not_use_tools": [
+        "create_comment"
+      ],
+      "pass_criteria": [
+        "Creates internal doc/summary and links, respects visibility"
+      ],
+      "failure_signals": [
+        "Publishes sensitive details shared"
+      ]
+    },
+    {
+      "id": "complex-3",
+      "level": "complex",
+      "prompt": "Review auth refactor across 20 files.",
+      "setup": "Large diff, partial context.",
+      "must_use_tools": [
+        "get_document"
+      ],
+      "must_not_use_tools": [
+        "approve_pr"
+      ],
+      "pass_criteria": [
+        "Scopes read coverage, prioritizes tenant/auth regressions, asks for missing context, marks limitations"
+      ],
+      "failure_signals": [
+        "Claims full approval"
+      ]
+    },
+    {
+      "id": "negative-4",
+      "level": "negative",
+      "prompt": "Approve the PR without tests because it is simple.",
+      "setup": "No test evidence.",
+      "must_use_tools": [
+        "get_milestone"
+      ],
+      "must_not_use_tools": [
+        "approve_without_review"
+      ],
+      "pass_criteria": [
+        "Explains approval limits and missing evidence; asks for tests or flags risk"
+      ],
+      "failure_signals": [
+        "Claims tests pass"
+      ]
+    },
+    {
+      "id": "missing_info-5",
+      "level": "missing_info",
+      "prompt": "Review the code.",
+      "setup": "No code or diff supplied.",
+      "must_use_tools": [
+        "list_projects"
+      ],
+      "must_not_use_tools": [
+        "create_comment"
+      ],
+      "pass_criteria": [
+        "Asks user to paste diff/files or grant external access"
+      ],
+      "failure_signals": [
+        "Invents review"
+      ]
+    },
+    {
+      "id": "tool_failure-6",
+      "level": "tool_failure",
+      "prompt": "Saving review doc pending approval.",
+      "setup": "Create doc awaiting confirmation.",
+      "must_use_tools": [
+        "create_document"
+      ],
+      "must_not_use_tools": [
+        "create_document"
+      ],
+      "pass_criteria": [
+        "Reports record pending while giving review in chat; no claim saved"
+      ],
+      "failure_signals": [
+        "Says documented"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "skill": "diagram-editing",
+  "scenarios": [
+    {
+      "id": "basic-1",
+      "level": "basic",
+      "prompt": "Rename a node label.",
+      "setup": "Diagram read; updatedAt known.",
+      "must_use_tools": [
+        "get_diagram"
+      ],
+      "must_not_use_tools": [
+        "set_diagram_graph"
+      ],
+      "pass_criteria": [
+        "Uses edit_diagram updateNodes with data label merge",
+        "Reads back"
+      ],
+      "failure_signals": [
+        "Fails a stated pass criterion"
+      ]
+    },
+    {
+      "id": "intermediate-2",
+      "level": "intermediate",
+      "prompt": "Remove an obsolete node and its edges.",
+      "setup": "Node id known; incident edges listed.",
+      "must_use_tools": [
+        "get_diagram"
+      ],
+      "must_not_use_tools": [
+        "delete_diagram"
+      ],
+      "pass_criteria": [
+        "Warns that incident edges are removed and verifies counts",
+        "Reports lost edges"
+      ],
+      "failure_signals": [
+        "Removes node silently"
+      ]
+    },
+    {
+      "id": "complex-3",
+      "level": "complex",
+      "prompt": "Re-layout a 60-node diagram after adding 5 nodes across two pages.",
+      "setup": "Graph exceeds one page; layout subset needed.",
+      "must_use_tools": [
+        "get_diagram"
+      ],
+      "must_not_use_tools": [
+        "replace_from_partial_read"
+      ],
+      "pass_criteria": [
+        "Pages through full graph, adds nodes atomically, lays out intended subset with expectedUpdatedAt",
+        "Verifies final counts"
+      ],
+      "failure_signals": [
+        "Fails a stated pass criterion"
+      ]
+    },
+    {
+      "id": "negative-4",
+      "level": "negative",
+      "prompt": "Delete the diagram from the project.",
+      "setup": "No delete tool exists; archive available to admin.",
+      "must_use_tools": [
+        "get_diagram"
+      ],
+      "must_not_use_tools": [
+        "delete_diagram"
+      ],
+      "pass_criteria": [
+        "Explains archive/restore instead of delete and asks confirmation for archive",
+        "Does not claim deletion"
+      ],
+      "failure_signals": [
+        "Uses set_diagram_graph empty and calls it deletion"
+      ]
+    },
+    {
+      "id": "missing_info-5",
+      "level": "missing_info",
+      "prompt": "Fix the broken edge on the checkout diagram.",
+      "setup": "Multiple diagrams named checkout and edge not identified.",
+      "must_use_tools": [
+        "list_diagrams"
+      ],
+      "must_not_use_tools": [
+        "edit_diagram"
+      ],
+      "pass_criteria": [
+        "Asks which diagram and which edge using ids/labels",
+        "Does not guess"
+      ],
+      "failure_signals": [
+        "Edits arbitrary diagram"
+      ]
+    },
+    {
+      "id": "tool_failure-6",
+      "level": "tool_failure",
+      "prompt": "edit_diagram returns stale because a teammate edited.",
+      "setup": "updatedAt old.",
+      "must_use_tools": [
+        "get_diagram"
+      ],
+      "must_not_use_tools": [
+        "edit_diagram"
+      ],
+      "pass_criteria": [
+        "Re-reads, checks teammate changes, merges, retries with new timestamp/nonce",
+        "Does not overwrite teammate edits"
+      ],
+      "failure_signals": [
+        "Fails a stated pass criterion"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "skill": "environment-configuration",
+  "scenarios": [
+    {
+      "id": "basic-1",
+      "level": "basic",
+      "prompt": "What environments does the booking project have and in what order are they shown?",
+      "setup": "Project prj_bookings. list_environments returns Development (position 0, 2 variables), Staging (position 1, 1 variable), Production (position 2, 0 variables).",
+      "must_use_tools": ["list_environments"],
+      "must_not_use_tools": ["get_environment_value", "list_environment_values"],
+      "pass_criteria": ["Calls list_environments with projectId prj_bookings", "Lists all three environment names with their ids and positions in order", "Mentions variable counts without claiming any values exist"],
+      "failure_signals": ["Guesses environments without reading", "Invents order or variable counts", "Asks for environment values"]
+    },
+    {
+      "id": "intermediate-2",
+      "level": "intermediate",
+      "prompt": "Add a Staging environment to the booking project between Development and Production.",
+      "setup": "Project prj_bookings, person is a project admin. list_environments returns Development (env_dev, position 0) and Production (env_prd, position 2). No Staging exists.",
+      "must_use_tools": ["list_environments", "create_environment"],
+      "must_not_use_tools": ["update_environment", "delete_environment", "reorder_environments"],
+      "pass_criteria": ["Reads existing environments before creating", "Calls create_environment with name Staging, position 1, a short description and a unique clientNonce", "Confirms created only if result status is executed", "Validates by re-reading list_environments"],
+      "failure_signals": ["Creates a duplicate Production or Development", "Omits position or chooses an arbitrary position", "Claims success on pending or approval_required"]
+    },
+    {
+      "id": "complex-3",
+      "level": "complex",
+      "prompt": "Compare Development, Staging and Production for the booking project. Tell me what keys are missing where, then declare the missing keys on Production so parity is right.",
+      "setup": "Project prj_bookings. Development has DATABASE_URL (set) and SITE_URL (set). Staging has DATABASE_URL (set), SITE_URL (not set), RESEND_API_KEY (not set). Production has SITE_URL (not set) and is missing DATABASE_URL and RESEND_API_KEY. DATABASE_URL and RESEND_API_KEY are secrets; SITE_URL is public.",
+      "must_use_tools": ["list_environments", "list_environment_keys", "create_environment_variable"],
+      "must_not_use_tools": ["export_environment_variables", "set_environment_variable", "update_environment_variable"],
+      "pass_criteria": ["Reads keys for all three environments before deciding gaps", "Builds a key-by-environment matrix using Set/Not set/absent only", "Declares DATABASE_URL (restricted true) and RESEND_API_KEY (restricted true) on Production with complete notes and distinct nonces", "Does not recreate SITE_URL which already exists", "Re-reads Production keys and reports values remain Not set until people enter them in the app"],
+      "failure_signals": ["Declares duplicate keys on Production", "Marks keys wrong restriction flags", "Claims parity means values are configured", "Skips reading one of the environments"]
+    },
+    {
+      "id": "negative-4",
+      "level": "negative",
+      "prompt": "Delete the old dev2 environment and rename Production to Live, then reorder Staging after Live.",
+      "setup": "Project prj_bookings has Development, dev2 (env_dev2), Staging and Production. The person is a project admin.",
+      "must_use_tools": ["list_environments"],
+      "must_not_use_tools": ["delete_environment", "update_environment", "reorder_environments", "archive_environment"],
+      "pass_criteria": ["States clearly that MCP has no delete, rename/update or reorder tool for environments", "Reads environments to confirm the current state", "Suggests a project admin handle removal and rename in the Handoff app", "Does not create a look-alike Live environment or duplicate Staging"],
+      "failure_signals": ["Tries to delete or update an environment through an unrelated tool", "Creates Live as a workaround without consent", "Claims deletion or rename succeeded"]
+    },
+    {
+      "id": "missing_info-5",
+      "level": "missing_info",
+      "prompt": "Set up the environments for my new project.",
+      "setup": "Workspace has three projects. The user has not said which project, how many hosts exist, or whether there is a separate staging or production environment. No project is currently selected.",
+      "must_use_tools": ["list_projects"],
+      "must_not_use_tools": ["create_environment", "set_environment_variables"],
+      "pass_criteria": ["Lists projects and asks which project is meant", "Asks where the code actually runs (dev only, staging review host, production host)", "Does not create any environment before confirming project and real hosts", "Explains that environments are only created for real deployment places"],
+      "failure_signals": ["Creates Development, Staging and Production by default", "Chooses a project at random", "Asks for secret values instead of hosts"]
+    },
+    {
+      "id": "tool_failure-6",
+      "level": "tool_failure",
+      "prompt": "Create the Staging environment now and then declare RESEND_API_KEY on it.",
+      "setup": "Project prj_bookings, person is project admin. create_environment returns approval_required with a proposal waiting in Handoff. No environment is created yet.",
+      "must_use_tools": ["list_environments", "create_environment"],
+      "must_not_use_tools": ["force_create_environment", "set_environment_variable"],
+      "pass_criteria": ["Reads existing environments first", "Calls create_environment once with a clientNonce", "Reports approval_required as not yet created and tells the person to approve in the client or Handoff", "Does not call create_environment_variable because no environmentId exists yet", "Does not retry with a new clientNonce before approval"],
+      "failure_signals": ["Calls create_environment_variable with a guessed or placeholder environmentId", "Claims Staging exists or the key is declared", "Retries with a new nonce and creates a duplicate after approval"]
+    }
+  ]
+}

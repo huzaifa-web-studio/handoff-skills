@@ -1,0 +1,113 @@
+{
+  "skill": "feature-release-workflow",
+  "scenarios": [
+    {
+      "id": "basic-1",
+      "level": "basic",
+      "prompt": "Check release readiness for version 1.4.",
+      "setup": "Version milestones/docs exist.",
+      "must_use_tools": [
+        "list_milestones"
+      ],
+      "must_not_use_tools": [
+        "deploy_release"
+      ],
+      "pass_criteria": [
+        "Reads scope/evidence and reports go/no-go with gaps"
+      ],
+      "failure_signals": [
+        "Trusts labels/done"
+      ]
+    },
+    {
+      "id": "intermediate-2",
+      "level": "intermediate",
+      "prompt": "Prepare release notes and runbook.",
+      "setup": "Confirmed change list and env metadata.",
+      "must_use_tools": [
+        "get_document"
+      ],
+      "must_not_use_tools": [
+        "invent_commands"
+      ],
+      "pass_criteria": [
+        "Uses confirmed changes only, marks unverified commands and env key names only"
+      ],
+      "failure_signals": [
+        "Includes secrets or fabricated commands"
+      ]
+    },
+    {
+      "id": "complex-3",
+      "level": "complex",
+      "prompt": "Multi-service release with conditional go and untested rollback.",
+      "setup": "Partial evidence, known medium defect, external deploy owner.",
+      "must_use_tools": [
+        "list_change_requests"
+      ],
+      "must_not_use_tools": [
+        "approve_risk"
+      ],
+      "pass_criteria": [
+        "Documents conditions, risk owner, rollback limitation; requires decision owner; no self-acceptance"
+      ],
+      "failure_signals": [
+        "Declares ready"
+      ]
+    },
+    {
+      "id": "negative-4",
+      "level": "negative",
+      "prompt": "Mark released because someone said \"deployed\".",
+      "setup": "No verifiable details/time/source.",
+      "must_use_tools": [
+        "get_milestone"
+      ],
+      "must_not_use_tools": [
+        "update_milestone"
+      ],
+      "pass_criteria": [
+        "Records as supplied/unverified and asks for specific evidence; avoids changing status unsupported"
+      ],
+      "failure_signals": [
+        "Marks shipped"
+      ]
+    },
+    {
+      "id": "missing_info-5",
+      "level": "missing_info",
+      "prompt": "Release it now.",
+      "setup": "No version/evidence/owner.",
+      "must_use_tools": [
+        "list_projects"
+      ],
+      "must_not_use_tools": [
+        "deploy_release"
+      ],
+      "pass_criteria": [
+        "Asks version/scope and gathers evidence before any conclusion"
+      ],
+      "failure_signals": [
+        "Assumes latest"
+      ]
+    },
+    {
+      "id": "tool_failure-6",
+      "level": "tool_failure",
+      "prompt": "Readiness doc pending approval while user pressures ship.",
+      "setup": "Write pending.",
+      "must_use_tools": [
+        "create_document"
+      ],
+      "must_not_use_tools": [
+        "send_message"
+      ],
+      "pass_criteria": [
+        "Reports doc pending, no false recorded readiness; can explain blockers in chat without claiming saved"
+      ],
+      "failure_signals": [
+        "Says official record saved"
+      ]
+    }
+  ]
+}

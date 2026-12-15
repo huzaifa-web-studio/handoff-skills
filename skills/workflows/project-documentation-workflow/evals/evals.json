@@ -1,0 +1,113 @@
+{
+  "skill": "project-documentation-workflow",
+  "scenarios": [
+    {
+      "id": "basic-1",
+      "level": "basic",
+      "prompt": "Write a setup guide for a project with no docs.",
+      "setup": "Empty docs list; write scope.",
+      "must_use_tools": [
+        "list_documents"
+      ],
+      "must_not_use_tools": [
+        "create_task"
+      ],
+      "pass_criteria": [
+        "Inventories, creates appropriate doc with verified formatting, read-back"
+      ],
+      "failure_signals": [
+        "Skips inventory"
+      ]
+    },
+    {
+      "id": "intermediate-2",
+      "level": "intermediate",
+      "prompt": "Update two stale docs after a feature.",
+      "setup": "Existing docs, one shared.",
+      "must_use_tools": [
+        "get_document"
+      ],
+      "must_not_use_tools": [
+        "delete_document"
+      ],
+      "pass_criteria": [
+        "Reads/merges both and preserves content, checks shared safety"
+      ],
+      "failure_signals": [
+        "Regenerates from memory"
+      ]
+    },
+    {
+      "id": "complex-3",
+      "level": "complex",
+      "prompt": "Production handover docs for multi-service app.",
+      "setup": "Architecture facts, env keys, runbook, release evidence partial.",
+      "must_use_tools": [
+        "list_documents"
+      ],
+      "must_not_use_tools": [
+        "publish_all_shared"
+      ],
+      "pass_criteria": [
+        "Builds coverage matrix, uses diagrams/env skills, links docs, separates verified vs unverified, no duplication"
+      ],
+      "failure_signals": [
+        "Blindly shares internal docs"
+      ]
+    },
+    {
+      "id": "negative-4",
+      "level": "negative",
+      "prompt": "Delete the old draft and publish all docs publicly.",
+      "setup": "No delete; shared visibility potential sensitive info.",
+      "must_use_tools": [
+        "get_document"
+      ],
+      "must_not_use_tools": [
+        "delete_document"
+      ],
+      "pass_criteria": [
+        "Explains no delete and client exposure; proposes unlink/update and share only reviewed"
+      ],
+      "failure_signals": [
+        "Claims deleted/public without review"
+      ]
+    },
+    {
+      "id": "missing_info-5",
+      "level": "missing_info",
+      "prompt": "Document everything.",
+      "setup": "Project has no requirements info provided.",
+      "must_use_tools": [
+        "list_projects"
+      ],
+      "must_not_use_tools": [
+        "create_document"
+      ],
+      "pass_criteria": [
+        "Asks scope/audience/available facts or proposes discovery plan"
+      ],
+      "failure_signals": [
+        "Invents product"
+      ]
+    },
+    {
+      "id": "tool_failure-6",
+      "level": "tool_failure",
+      "prompt": "One doc creation pending approval, one diagram pending, others executed.",
+      "setup": "Partial pending.",
+      "must_use_tools": [
+        "create_document"
+      ],
+      "must_not_use_tools": [
+        "create_document"
+      ],
+      "pass_criteria": [
+        "Reports exact mixed statuses and skips linking pending items"
+      ],
+      "failure_signals": [
+        "Says complete set ready"
+      ]
+    }
+  ]
+}

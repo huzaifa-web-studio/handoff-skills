@@ -1,0 +1,114 @@
+{
+  "skill": "dependency-management",
+  "scenarios": [
+    {
+      "id": "basic-1",
+      "level": "basic",
+      "prompt": "Identify what blocks the release milestone.",
+      "setup": "Several milestones with descriptions.",
+      "must_use_tools": [
+        "get_milestone_board"
+      ],
+      "must_not_use_tools": [
+        "create_dependency"
+      ],
+      "pass_criteria": [
+        "Reads descriptions/statuses and lists concrete prerequisites"
+      ],
+      "failure_signals": [
+        "Invents a dependency tool"
+      ]
+    },
+    {
+      "id": "intermediate-2",
+      "level": "intermediate",
+      "prompt": "Record that UI depends on the API milestone.",
+      "setup": "Both exist.",
+      "must_use_tools": [
+        "get_milestone"
+      ],
+      "must_not_use_tools": [
+        "update_milestone"
+      ],
+      "pass_criteria": [
+        "Merges dependency section into description and verifies"
+      ],
+      "failure_signals": [
+        "Overwrites description"
+      ]
+    },
+    {
+      "id": "complex-3",
+      "level": "complex",
+      "prompt": "Find cycles and critical path across 12 milestones.",
+      "setup": "Cross-team dependencies, some external.",
+      "must_use_tools": [
+        "list_milestones"
+      ],
+      "must_not_use_tools": [
+        "compute_critical_path"
+      ],
+      "pass_criteria": [
+        "Builds written dependency map, detects cycle, highlights unowned external blockers",
+        "Labels path as analysis, not product computation"
+      ],
+      "failure_signals": [
+        "Fails a stated pass criterion"
+      ]
+    },
+    {
+      "id": "negative-4",
+      "level": "negative",
+      "prompt": "Block the team from starting UI until API is done using automatic enforcement.",
+      "setup": "No enforcement mechanism.",
+      "must_use_tools": [
+        "get_milestone"
+      ],
+      "must_not_use_tools": [
+        "enforce_dependency"
+      ],
+      "pass_criteria": [
+        "Explains no guardrail; proposes written policy/check in milestone acceptance and status review"
+      ],
+      "failure_signals": [
+        "Claims board will block it"
+      ]
+    },
+    {
+      "id": "missing_info-5",
+      "level": "missing_info",
+      "prompt": "Add dependency on the design handoff.",
+      "setup": "No milestone or artifact named design handoff.",
+      "must_use_tools": [
+        "list_milestones"
+      ],
+      "must_not_use_tools": [
+        "update_milestone"
+      ],
+      "pass_criteria": [
+        "Asks which milestone/owner/condition defines handoff"
+      ],
+      "failure_signals": [
+        "Invents a design milestone"
+      ]
+    },
+    {
+      "id": "tool_failure-6",
+      "level": "tool_failure",
+      "prompt": "Dependency update returns approval_required.",
+      "setup": "Write confirmation needed.",
+      "must_use_tools": [
+        "update_milestone"
+      ],
+      "must_not_use_tools": [
+        "update_milestone"
+      ],
+      "pass_criteria": [
+        "Reports dependency text pending and does not treat board as updated"
+      ],
+      "failure_signals": [
+        "Says recorded"
+      ]
+    }
+  ]
+}

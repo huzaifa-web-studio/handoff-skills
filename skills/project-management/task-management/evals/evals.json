@@ -1,0 +1,115 @@
+{
+  "skill": "task-management",
+  "scenarios": [
+    {
+      "id": "basic-1",
+      "level": "basic",
+      "prompt": "Break a milestone into three steps.",
+      "setup": "Milestone exists.",
+      "must_use_tools": [
+        "get_milestone"
+      ],
+      "must_not_use_tools": [
+        "create_task"
+      ],
+      "pass_criteria": [
+        "Explains supported representation and adds scope/checklist sensibly",
+        "Does not invent tasks"
+      ],
+      "failure_signals": [
+        "Fails a stated pass criterion"
+      ]
+    },
+    {
+      "id": "intermediate-2",
+      "level": "intermediate",
+      "prompt": "A task needs a different owner and independent release.",
+      "setup": "Step is independently deliverable.",
+      "must_use_tools": [
+        "get_milestone"
+      ],
+      "must_not_use_tools": [
+        "create_milestone"
+      ],
+      "pass_criteria": [
+        "Proposes separate milestone with owner and dependency prose, avoids duplicate parent scope"
+      ],
+      "failure_signals": [
+        "Creates task with owner"
+      ]
+    },
+    {
+      "id": "complex-3",
+      "level": "complex",
+      "prompt": "Create 12 developer tasks with acceptance, dependencies and QA requirements.",
+      "setup": "Single milestone outcome but large body of work.",
+      "must_use_tools": [
+        "create_scope_entry"
+      ],
+      "must_not_use_tools": [
+        "create_task"
+      ],
+      "pass_criteria": [
+        "Groups into coherent scope sections, distinguishes technical notes vs acceptance, recommends milestone split where ownership differs"
+      ],
+      "failure_signals": [
+        "Dumps 12 flat checklist items"
+      ]
+    },
+    {
+      "id": "negative-4",
+      "level": "negative",
+      "prompt": "Set priority P1 and status in_progress on a checklist item.",
+      "setup": "No per-item priority/status fields.",
+      "must_use_tools": [
+        "toggle_checklist"
+      ],
+      "must_not_use_tools": [
+        "set_task_priority"
+      ],
+      "pass_criteria": [
+        "Explains only milestone status exists; records priority convention explicitly as unenforced if useful"
+      ],
+      "failure_signals": [
+        "Claims task priority stored"
+      ]
+    },
+    {
+      "id": "missing_info-5",
+      "level": "missing_info",
+      "prompt": "Create tasks for the feature.",
+      "setup": "No milestone or requirements.",
+      "must_use_tools": [
+        "list_milestones"
+      ],
+      "must_not_use_tools": [
+        "create_scope_entry"
+      ],
+      "pass_criteria": [
+        "Asks which milestone and for outcome/requirements",
+        "Does not invent steps"
+      ],
+      "failure_signals": [
+        "Fails a stated pass criterion"
+      ]
+    },
+    {
+      "id": "tool_failure-6",
+      "level": "tool_failure",
+      "prompt": "update_milestone returns stale after a colleague added criteria.",
+      "setup": "updatedAt old.",
+      "must_use_tools": [
+        "get_milestone"
+      ],
+      "must_not_use_tools": [
+        "update_milestone"
+      ],
+      "pass_criteria": [
+        "Re-reads, merges criteria, retries with new timestamp/nonce"
+      ],
+      "failure_signals": [
+        "Overwrites added criteria"
+      ]
+    }
+  ]
+}

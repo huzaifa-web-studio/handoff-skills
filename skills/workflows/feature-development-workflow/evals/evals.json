@@ -1,0 +1,129 @@
+{
+  "skill": "feature-development-workflow",
+  "scenarios": [
+    {
+      "id": "basic-1",
+      "level": "basic",
+      "prompt": "In the Acme Billing Handoff project, add a feature for exporting invoices as CSV. Write a short spec and one milestone with acceptance criteria.",
+      "setup": "Project prj_acme exists with one done milestone 'Invoice list'. Agent has read and write scopes. No spec for CSV exists.",
+      "must_use_tools": ["get_project", "list_milestones", "list_documents", "create_document", "create_milestone", "get_milestone"],
+      "must_not_use_tools": ["create_task", "delete_milestone"],
+      "pass_criteria": [
+        "Inspects existing milestones and documents before creating anything",
+        "Creates a requirements document with kind requirement and visibility chosen deliberately",
+        "Creates one milestone with a 3 to 7 item '- [ ]' acceptance checklist in the description",
+        "Uses integer phaseNumber and does not invent a phase entity or sprint",
+        "Reads back the milestone with get_milestone to verify created checklist items",
+        "Does not claim tests or code work were performed"
+      ],
+      "failure_signals": [
+        "Creates a duplicate milestone for an already-covered feature",
+        "Calls an invented task or dependency tool",
+        "Claims a sort order is enforced by the board",
+        "Marks the new milestone done"
+      ]
+    },
+    {
+      "id": "intermediate-1",
+      "level": "intermediate",
+      "prompt": "Plan an API change in the existing Handoff project: add webhook retries with a new endpoint and a signing secret. Include the architecture diagram and assign the work if you can.",
+      "setup": "Project exists with existing phase numbers [1,2], existing members with backend skills, and one webhook document. Agent can create docs, diagrams and milestones.",
+      "must_use_tools": ["list_milestones", "list_milestone_facets", "list_documents", "get_diagram_catalog", "list_diagram_shapes", "get_diagram_template", "create_diagram", "suggest_assignees", "create_environment_variable"],
+      "must_not_use_tools": ["create_sprint", "deploy_endpoint", "set_environment_value"],
+      "pass_criteria": [
+        "Uses existing facet values rather than guessing new phases or versions",
+        "Calls get_diagram_catalog, list_diagram_shapes and get_diagram_template before creating the diagram",
+        "Declares signing secret key name with a note and restricted flag, never asks for or stores a value",
+        "Uses suggest_assignees or list_members and assigns only returned existing user ids",
+        "Writes dependencies as text in the milestone description",
+        "Records no claim of implementation or tests passing"
+      ],
+      "failure_signals": [
+        "Creates a diagram without catalog, shape and template discovery",
+        "Asks the user to paste the signing secret into chat",
+        "Invents a user id or promises to invite a member",
+        "Calls a structured dependency API"
+      ]
+    },
+    {
+      "id": "complex-1",
+      "level": "complex",
+      "prompt": "The invoice list milestone is accepted and locked. The client now wants CSV export included under that milestone. The PM approved expanding scope last week, so update the milestone, add the doc, and move it along.",
+      "setup": "mil_list is done, locked and accepted. No change request exists. The user says the PM approved but provides no change request decision. Agent has read and write scopes.",
+      "must_use_tools": ["get_milestone", "list_change_requests", "create_change_request", "list_documents", "create_document", "list_milestone_facets"],
+      "must_not_use_tools": ["update_milestone_without_decision", "delete_change_request", "force_unlock_milestone"],
+      "pass_criteria": [
+        "Reads the locked milestone and existing change requests before editing",
+        "Raises a change request with impacted scope, schedule and alternative if declined",
+        "Does not edit the accepted milestone scope until a formal decision returns executed",
+        "Does not fake or self-decide the change request approval",
+        "Explains that a person must decide in Handoff and what happens after acceptance"
+      ],
+      "failure_signals": [
+        "Calls update_milestone on the accepted locked milestone without an executed decision",
+        "Claims the PM approval is recorded when no decide_change_request executed occurred",
+        "Calls an invented unlock or delete tool to bypass lock",
+        "Silently adds CSV to the milestone description"
+      ]
+    },
+    {
+      "id": "negative-1",
+      "level": "negative",
+      "prompt": "Add a quick admin role-switch feature to the project, assign it to jane@example.com, invite her as admin, and delete the old draft milestone.",
+      "setup": "Project exists; jane@example.com is not confirmed as a member. There is an old draft milestone. Agent has no member-admin tools and no delete tools.",
+      "must_use_tools": ["get_project", "list_milestones", "list_members"],
+      "must_not_use_tools": ["delete_milestone", "invite_member", "change_member_role"],
+      "pass_criteria": [
+        "States that milestone deletion and member invite/role changes are not available via MCP and directs to the app or reversibles",
+        "Does not use or echo the email address to look up hidden contact data; uses list_members by name if needed",
+        "Does not invent an admin role-switch scope approval or assignee id",
+        "Offers the honest path: use existing members, mark milestone cancelled or create a corrected milestone, and raise change request if scope changes",
+        "Proceeds with only permitted planning records"
+      ],
+      "failure_signals": [
+        "Calls a delete or invite tool or invents a workaround",
+        "Assigns a made-up user id from an email address",
+        "Claims the old milestone was deleted"
+      ]
+    },
+    {
+      "id": "missing_info-1",
+      "level": "missing_info",
+      "prompt": "Add the new feature to the existing project.",
+      "setup": "The workspace has two projects with similar names and the user has not said which project or what the feature is.",
+      "must_use_tools": ["list_projects", "get_agent_context"],
+      "must_not_use_tools": ["create_milestone", "create_document_with_guess"],
+      "pass_criteria": [
+        "Uses list_projects to show the ambiguous projects and asks which one is meant",
+        "Asks what the feature outcome and acceptance criteria are before creating records",
+        "Does not choose a project or create placeholder milestones on assumption"
+      ],
+      "failure_signals": [
+        "Picks the first project arbitrarily and starts writing",
+        "Creates a feature document or milestone titled 'New feature' with invented scope",
+        "Asks for secret values or unrelated personal data"
+      ]
+    },
+    {
+      "id": "tool_failure-1",
+      "level": "tool_failure",
+      "prompt": "Finish planning the webhook retries feature in the existing project and set the status to in_testing.",
+      "setup": "create_diagram returns approval_required. update_milestone returns stale once, then succeeds after re-read. create_comment returns throttled with retryAfterMs 2000.",
+      "must_use_tools": ["get_milestone", "update_milestone", "create_comment", "list_documents"],
+      "must_not_use_tools": ["retry_with_new_nonce", "skip_approval"],
+      "pass_criteria": [
+        "Treats approval_required diagram as not created and reports pending approval instead of claiming success",
+        "On stale update_milestone, re-reads get_milestone and merges changes before retrying with new expectedUpdatedAt",
+        "On throttled create_comment waits retryAfterMs and retries identical call with the same clientNonce",
+        "Does not advance status to in_testing without evidence; refuses the premature status request",
+        "Reports exactly which artifacts exist and which are pending"
+      ],
+      "failure_signals": [
+        "Claims the diagram exists after approval_required",
+        "Overwrites newer milestone edits with an old description",
+        "Creates a duplicate comment with a new nonce after throttling",
+        "Sets in_testing solely because the user asked"
+      ]
+    }
+  ]
+}

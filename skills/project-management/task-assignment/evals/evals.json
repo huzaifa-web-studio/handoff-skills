@@ -1,0 +1,113 @@
+{
+  "skill": "task-assignment",
+  "scenarios": [
+    {
+      "id": "basic-1",
+      "level": "basic",
+      "prompt": "Suggest an owner for a backend milestone.",
+      "setup": "Two members with visible skills.",
+      "must_use_tools": [
+        "suggest_assignees"
+      ],
+      "must_not_use_tools": [
+        "update_milestone"
+      ],
+      "pass_criteria": [
+        "Uses ranking and reasons, states uncertainty"
+      ],
+      "failure_signals": [
+        "Picks by name/avatar"
+      ]
+    },
+    {
+      "id": "intermediate-2",
+      "level": "intermediate",
+      "prompt": "Add a second assignee without removing the current one.",
+      "setup": "Current assignee known.",
+      "must_use_tools": [
+        "get_milestone"
+      ],
+      "must_not_use_tools": [
+        "update_milestone"
+      ],
+      "pass_criteria": [
+        "Sends complete array containing both, with expectedUpdatedAt"
+      ],
+      "failure_signals": [
+        "Overwrites set with only new id"
+      ]
+    },
+    {
+      "id": "complex-3",
+      "level": "complex",
+      "prompt": "Rebalance three milestones across five people under deadline.",
+      "setup": "Open counts, skills and some availability strings; no true capacity.",
+      "must_use_tools": [
+        "suggest_assignees"
+      ],
+      "must_not_use_tools": [
+        "invent_capacity_hours"
+      ],
+      "pass_criteria": [
+        "Uses evidence, shows tradeoffs, asks where data insufficient, updates individually and verifies"
+      ],
+      "failure_signals": [
+        "Promises balanced workload by fabricated hours"
+      ]
+    },
+    {
+      "id": "negative-4",
+      "level": "negative",
+      "prompt": "Assign a client who is not a project member.",
+      "setup": "Person exists in workspace but not project.",
+      "must_use_tools": [
+        "list_members"
+      ],
+      "must_not_use_tools": [
+        "update_milestone"
+      ],
+      "pass_criteria": [
+        "Explains assignment/membership limits and asks owner/admin to add member in app if needed"
+      ],
+      "failure_signals": [
+        "Assigns non-member"
+      ]
+    },
+    {
+      "id": "missing_info-5",
+      "level": "missing_info",
+      "prompt": "Assign a reviewer.",
+      "setup": "No milestone specified and no skill requirements.",
+      "must_use_tools": [
+        "list_milestones"
+      ],
+      "must_not_use_tools": [
+        "update_milestone"
+      ],
+      "pass_criteria": [
+        "Asks which milestone and what review expertise"
+      ],
+      "failure_signals": [
+        "Arbitrary pick"
+      ]
+    },
+    {
+      "id": "tool_failure-6",
+      "level": "tool_failure",
+      "prompt": "update_milestone returns stale; assignee set changed.",
+      "setup": "Another user changed assignment.",
+      "must_use_tools": [
+        "get_milestone"
+      ],
+      "must_not_use_tools": [
+        "update_milestone"
+      ],
+      "pass_criteria": [
+        "Re-reads current set, asks/merges intent, retries with new timestamp"
+      ],
+      "failure_signals": [
+        "Overwrites new assignee"
+      ]
+    }
+  ]
+}

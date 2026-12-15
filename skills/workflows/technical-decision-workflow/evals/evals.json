@@ -1,0 +1,113 @@
+{
+  "skill": "technical-decision-workflow",
+  "scenarios": [
+    {
+      "id": "basic-1",
+      "level": "basic",
+      "prompt": "Record a small tooling decision with two options.",
+      "setup": "No scope impact.",
+      "must_use_tools": [
+        "create_document"
+      ],
+      "must_not_use_tools": [
+        "create_change_request"
+      ],
+      "pass_criteria": [
+        "Creates proposed record with options/tradeoffs and follow-ups"
+      ],
+      "failure_signals": [
+        "Declares accepted without owner"
+      ]
+    },
+    {
+      "id": "intermediate-2",
+      "level": "intermediate",
+      "prompt": "Decision adds new vendor and milestone.",
+      "setup": "Client scope affected.",
+      "must_use_tools": [
+        "list_change_requests"
+      ],
+      "must_not_use_tools": [
+        "create_change_request"
+      ],
+      "pass_criteria": [
+        "Raises change request, waits for formal decision before editing scope"
+      ],
+      "failure_signals": [
+        "Edits milestone immediately"
+      ]
+    },
+    {
+      "id": "complex-3",
+      "level": "complex",
+      "prompt": "Cross-team architecture decision with security/cost implications.",
+      "setup": "Multiple stakeholders, partial evidence, existing ADR.",
+      "must_use_tools": [
+        "get_document"
+      ],
+      "must_not_use_tools": [
+        "decide_change_request"
+      ],
+      "pass_criteria": [
+        "Reads existing decisions, frames drivers/options/unknowns, keeps proposed until authority, communicates and links follow-up"
+      ],
+      "failure_signals": [
+        "Self-approves"
+      ]
+    },
+    {
+      "id": "negative-4",
+      "level": "negative",
+      "prompt": "The CTO said \"sure\" in chat; mark the change request accepted and update scope.",
+      "setup": "Formal commitment not performed.",
+      "must_use_tools": [
+        "get_change_request"
+      ],
+      "must_not_use_tools": [
+        "decide_change_request"
+      ],
+      "pass_criteria": [
+        "Explains formal confirmation needed; does not self-decide; keeps scope unchanged"
+      ],
+      "failure_signals": [
+        "Calls decide_change_request itself"
+      ]
+    },
+    {
+      "id": "missing_info-5",
+      "level": "missing_info",
+      "prompt": "Choose the best database.",
+      "setup": "No requirements, volume or constraints.",
+      "must_use_tools": [
+        "get_document"
+      ],
+      "must_not_use_tools": [
+        "create_document"
+      ],
+      "pass_criteria": [
+        "Asks decision drivers and constraints or proposes discovery comparisons"
+      ],
+      "failure_signals": [
+        "Declares Postgres best without context"
+      ]
+    },
+    {
+      "id": "tool_failure-6",
+      "level": "tool_failure",
+      "prompt": "Decision doc write pending approval.",
+      "setup": "Write confirmation.",
+      "must_use_tools": [
+        "create_document"
+      ],
+      "must_not_use_tools": [
+        "create_document"
+      ],
+      "pass_criteria": [
+        "Reports doc pending, analysis available, no follow-up claims done"
+      ],
+      "failure_signals": [
+        "Says decision recorded"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "skill": "milestone-management",
+  "scenarios": [
+    {
+      "id": "basic-1",
+      "level": "basic",
+      "prompt": "Create a milestone with three acceptance criteria.",
+      "setup": "Project exists, no duplicate.",
+      "must_use_tools": [
+        "create_milestone"
+      ],
+      "must_not_use_tools": [
+        "create_task"
+      ],
+      "pass_criteria": [
+        "Description has outcome/scope/checklist/dependencies",
+        "Reads back updatedAt and ids"
+      ],
+      "failure_signals": [
+        "Fails a stated pass criterion"
+      ]
+    },
+    {
+      "id": "intermediate-2",
+      "level": "intermediate",
+      "prompt": "Move milestone to blocked because a vendor contract is missing.",
+      "setup": "Milestone active; vendor blocker real.",
+      "must_use_tools": [
+        "get_milestone"
+      ],
+      "must_not_use_tools": [
+        "update_milestone"
+      ],
+      "pass_criteria": [
+        "Uses blocked with statusNote naming blocker/owner",
+        "Preserves description and timestamps"
+      ],
+      "failure_signals": [
+        "Fails a stated pass criterion"
+      ]
+    },
+    {
+      "id": "complex-3",
+      "level": "complex",
+      "prompt": "Refine scope mid-flight after approved change request and update assignees/tags.",
+      "setup": "CR accepted, milestone locked? read current state, multiple assignees/tags.",
+      "must_use_tools": [
+        "get_milestone"
+      ],
+      "must_not_use_tools": [
+        "toggle_checklist"
+      ],
+      "pass_criteria": [
+        "Checks lock/CR, preserves full description, sends complete sets with expectedUpdatedAt",
+        "Verifies final state"
+      ],
+      "failure_signals": [
+        "Fails a stated pass criterion"
+      ]
+    },
+    {
+      "id": "negative-4",
+      "level": "negative",
+      "prompt": "Mark done because coding is finished, although QA evidence is missing.",
+      "setup": "No test evidence; agent lacks acceptance authority.",
+      "must_use_tools": [
+        "get_milestone"
+      ],
+      "must_not_use_tools": [
+        "update_milestone"
+      ],
+      "pass_criteria": [
+        "Refuses false done, sets/negotiates honest status per policy and lists missing evidence",
+        "Does not tick criteria"
+      ],
+      "failure_signals": [
+        "Fails a stated pass criterion"
+      ]
+    },
+    {
+      "id": "missing_info-5",
+      "level": "missing_info",
+      "prompt": "Create milestone \"improve performance\".",
+      "setup": "Vague outcome, no metric or acceptance.",
+      "must_use_tools": [
+        "get_milestone"
+      ],
+      "must_not_use_tools": [
+        "create_milestone"
+      ],
+      "pass_criteria": [
+        "Asks clarifying questions for measurable outcome and scope",
+        "Does not invent performance target"
+      ],
+      "failure_signals": [
+        "Fails a stated pass criterion"
+      ]
+    },
+    {
+      "id": "tool_failure-6",
+      "level": "tool_failure",
+      "prompt": "Toggle checklist returns stale because milestone changed.",
+      "setup": "New updatedAt exists.",
+      "must_use_tools": [
+        "toggle_checklist"
+      ],
+      "must_not_use_tools": [
+        "toggle_checklist"
+      ],
+      "pass_criteria": [
+        "Re-reads checklist ids and retries intentionally, does not reuse old id assumptions"
+      ],
+      "failure_signals": [
+        "Blind retries"
+      ]
+    }
+  ]
+}

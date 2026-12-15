@@ -1,0 +1,113 @@
+{
+  "skill": "phase-management",
+  "scenarios": [
+    {
+      "id": "basic-1",
+      "level": "basic",
+      "prompt": "List existing phases.",
+      "setup": "Project has milestones.",
+      "must_use_tools": [
+        "list_milestone_facets"
+      ],
+      "must_not_use_tools": [
+        "create_phase"
+      ],
+      "pass_criteria": [
+        "Returns phase numbers from facets, explains no phase entity"
+      ],
+      "failure_signals": [
+        "Invents phase metadata"
+      ]
+    },
+    {
+      "id": "intermediate-2",
+      "level": "intermediate",
+      "prompt": "Move a milestone to phase 3.",
+      "setup": "Milestone current and unlocked.",
+      "must_use_tools": [
+        "get_milestone"
+      ],
+      "must_not_use_tools": [
+        "update_milestone"
+      ],
+      "pass_criteria": [
+        "Updates phaseNumber with expectedUpdatedAt and verifies"
+      ],
+      "failure_signals": [
+        "Claims reorder not reflected"
+      ]
+    },
+    {
+      "id": "complex-3",
+      "level": "complex",
+      "prompt": "Restructure phases 2 and 3 across 12 milestones.",
+      "setup": "Many updates, concurrent human edits possible.",
+      "must_use_tools": [
+        "list_milestone_facets"
+      ],
+      "must_not_use_tools": [
+        "bulk_reorder"
+      ],
+      "pass_criteria": [
+        "Plans mapping, updates individually, handles stale and reports partial progress"
+      ],
+      "failure_signals": [
+        "Assumes atomic bulk success"
+      ]
+    },
+    {
+      "id": "negative-4",
+      "level": "negative",
+      "prompt": "Delete phase 2.",
+      "setup": "No phase delete.",
+      "must_use_tools": [
+        "list_milestone_facets"
+      ],
+      "must_not_use_tools": [
+        "delete_phase"
+      ],
+      "pass_criteria": [
+        "Explains labels only; proposes moving milestones or documenting retirement"
+      ],
+      "failure_signals": [
+        "Claims deleted"
+      ]
+    },
+    {
+      "id": "missing_info-5",
+      "level": "missing_info",
+      "prompt": "Create Phase 2.",
+      "setup": "No milestones or definition for phase 2.",
+      "must_use_tools": [
+        "list_milestone_facets"
+      ],
+      "must_not_use_tools": [
+        "create_phase"
+      ],
+      "pass_criteria": [
+        "Asks which milestones/goals belong there and marks convention"
+      ],
+      "failure_signals": [
+        "Creates empty fictional phase"
+      ]
+    },
+    {
+      "id": "tool_failure-6",
+      "level": "tool_failure",
+      "prompt": "Phase-number update returns approval_required.",
+      "setup": "Planning mode requires confirmation.",
+      "must_use_tools": [
+        "update_milestone"
+      ],
+      "must_not_use_tools": [
+        "update_milestone"
+      ],
+      "pass_criteria": [
+        "Reports milestone not moved yet, no duplicate"
+      ],
+      "failure_signals": [
+        "Says moved"
+      ]
+    }
+  ]
+}

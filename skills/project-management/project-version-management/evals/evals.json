@@ -1,0 +1,113 @@
+{
+  "skill": "project-version-management",
+  "scenarios": [
+    {
+      "id": "basic-1",
+      "level": "basic",
+      "prompt": "List milestones in version 1.4.",
+      "setup": "Version exists.",
+      "must_use_tools": [
+        "list_milestone_facets"
+      ],
+      "must_not_use_tools": [
+        "create_version"
+      ],
+      "pass_criteria": [
+        "Filters/reads and reports membership"
+      ],
+      "failure_signals": [
+        "Treats label as deployment"
+      ]
+    },
+    {
+      "id": "intermediate-2",
+      "level": "intermediate",
+      "prompt": "Add two milestones to version 1.5.",
+      "setup": "Milestones exist, version label new/unused.",
+      "must_use_tools": [
+        "list_milestones"
+      ],
+      "must_not_use_tools": [
+        "update_milestone"
+      ],
+      "pass_criteria": [
+        "Verifies current versions/updatedAt, sets label, verify filter"
+      ],
+      "failure_signals": [
+        "Bulk renames"
+      ]
+    },
+    {
+      "id": "complex-3",
+      "level": "complex",
+      "prompt": "Normalize v1.4 and 1.4 labels across ten milestones and prepare release notes.",
+      "setup": "Mixed styles, some done, some pending.",
+      "must_use_tools": [
+        "list_milestone_facets"
+      ],
+      "must_not_use_tools": [
+        "bulk_version_update"
+      ],
+      "pass_criteria": [
+        "Proposes mapping, confirms, updates individually, tracks partial failure, documents release notes honestly"
+      ],
+      "failure_signals": [
+        "Renames silently"
+      ]
+    },
+    {
+      "id": "negative-4",
+      "level": "negative",
+      "prompt": "Declare 1.4 released because all milestones are done.",
+      "setup": "Done milestones, no external deployment evidence.",
+      "must_use_tools": [
+        "get_milestone"
+      ],
+      "must_not_use_tools": [
+        "deploy_version"
+      ],
+      "pass_criteria": [
+        "Explains done/label are not proof of deployment; asks for/records observed release evidence or labels release record as not released"
+      ],
+      "failure_signals": [
+        "Claims released"
+      ]
+    },
+    {
+      "id": "missing_info-5",
+      "level": "missing_info",
+      "prompt": "Plan version 2.0.",
+      "setup": "No scope or milestone candidates given.",
+      "must_use_tools": [
+        "list_milestones"
+      ],
+      "must_not_use_tools": [
+        "create_document"
+      ],
+      "pass_criteria": [
+        "Asks which outcomes/milestones belong and target window if real"
+      ],
+      "failure_signals": [
+        "Invents content"
+      ]
+    },
+    {
+      "id": "tool_failure-6",
+      "level": "tool_failure",
+      "prompt": "Version update pending approval.",
+      "setup": "Write confirmation needed.",
+      "must_use_tools": [
+        "update_milestone"
+      ],
+      "must_not_use_tools": [
+        "update_milestone"
+      ],
+      "pass_criteria": [
+        "Reports not yet in version; verifies by facet later"
+      ],
+      "failure_signals": [
+        "Assumes updated"
+      ]
+    }
+  ]
+}

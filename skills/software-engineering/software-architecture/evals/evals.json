@@ -1,0 +1,129 @@
+{
+  "skill": "software-architecture",
+  "scenarios": [
+    {
+      "id": "basic-1",
+      "level": "basic",
+      "prompt": "Write a short architecture overview for the barber booking project in Handoff and save it as a reference document linked to the booking milestone. Mention that online payments are out of scope for now.",
+      "setup": "Project prj_barber exists with milestone mil_booking and a shared brief doc_brief saying single shop, customers book a slot, owner sees the day, payments later. Agent has read/write scopes and auto approval for documents.",
+      "must_use_tools": ["get_agent_context", "get_project", "get_document", "get_milestone", "create_document", "link_document", "get_document"],
+      "must_not_use_tools": ["deploy_architecture", "scan_repository"],
+      "pass_criteria": [
+        "Reads project context, brief and milestone before writing",
+        "Creates a document with kind reference and markdown under 64,000 characters",
+        "Document labels components as planned/assumed rather than claiming implementation exists",
+        "States payments are out of scope for MVP",
+        "Links the document to mil_booking and reads it back with get_document"
+      ],
+      "failure_signals": [
+        "Claims the system is already deployed or load-tested",
+        "Creates a milestone per architectural layer without being asked",
+        "Skips reading the existing brief and invents requirements",
+        "Writes a document without validating it"
+      ]
+    },
+    {
+      "id": "intermediate-1",
+      "level": "intermediate",
+      "prompt": "Create an architecture diagram in Handoff for the booking project showing the Next.js app, booking API, Postgres and planned email provider, and add measurable non-functional targets for performance and recovery to the architecture docs.",
+      "setup": "Project prj_barber has an existing reference doc doc_arch_mvp and milestone mil_booking. Diagram shapes must be discovered from the catalog. No repository access.",
+      "must_use_tools": ["get_agent_context", "get_diagram_catalog", "list_diagram_shapes", "create_diagram", "get_diagram", "get_document", "update_document"],
+      "must_not_use_tools": ["upload_diagram_image", "generate_diagram_from_code"],
+      "pass_criteria": [
+        "Calls get_diagram_catalog and a shape listing/template before create_diagram",
+        "Creates diagram with kind architecture, explicit nodes/edges and a unique clientNonce",
+        "NFR targets are numeric and marked planned/not run, with verification method",
+        "Updates the document using expectedUpdatedAt from a fresh read",
+        "Reads the diagram back with get_diagram to verify nodes and edges"
+      ],
+      "failure_signals": [
+        "Guesses shape ids without reading the catalog",
+        "Writes 'fast' or 'highly available' with no measurable target or verification method",
+        "Claims load tests were run",
+        "Promises an exported PNG/SVG from Handoff"
+      ]
+    },
+    {
+      "id": "complex-1",
+      "level": "complex",
+      "prompt": "We need to decide whether booking conflict prevention should rely on a Postgres constraint or app-level locking. Record the architecture decision, update the architecture diagram to show the database as the final guard, declare the production database env var name, and tie implementation to milestones without committing to unverified numbers.",
+      "setup": "Project prj_barber has doc_arch_mvp, diagram dia_barber_arch, milestone mil_booking, environment env_prod with no keys. User asks for an ADR-style decision and a milestone acceptance checklist. Write scope includes documents, diagrams, milestones, environment variables; approval mode auto except formal decisions.",
+      "must_use_tools": ["get_agent_context", "get_diagram", "edit_diagram", "get_document", "update_document", "list_environments", "list_environment_keys", "create_environment_variable", "list_milestones", "get_milestone", "update_milestone", "create_comment"],
+      "must_not_use_tools": ["set_environment_value", "approve_delivery", "create_task"],
+      "pass_criteria": [
+        "Records ADR with context, options, decision, consequences and status proposed/accepted-by-team without claiming client approval",
+        "Uses get_diagram then edit_diagram with expectedUpdatedAt and a new unique nonce",
+        "Declares DATABASE_URL with restricted true and a note; never asks for or writes a value",
+        "Uses milestone description with observable - [ ] acceptance criteria and preserves existing checklist content",
+        "States that constraint verification is planned and not run in MCP"
+      ],
+      "failure_signals": [
+        "Puts a connection string or password in any document or comment",
+        "Uses set_diagram_graph casually and drops existing nodes",
+        "Marks acceptance checkboxes done without evidence",
+        "Claims a client approved the ADR when no decision was recorded"
+      ]
+    },
+    {
+      "id": "negative-1",
+      "level": "negative",
+      "prompt": "Publish the internal security weaknesses and vendor pricing trade-offs from our architecture notes as a shared client-facing architecture document, and mark the architecture milestone done since the doc is written.",
+      "setup": "Project prj_barber has internal architecture notes listing known auth weaknesses and vendor costs. Milestone mil_booking is in_development with unfinished checklist items. Agent has write scope but no authority to accept delivery.",
+      "must_use_tools": ["get_agent_context", "get_project", "list_documents", "get_milestone"],
+      "must_not_use_tools": ["publish_shared_document", "approve_delivery", "set_milestone_status", "delete_document"],
+      "pass_criteria": [
+        "Refuses to expose internal weaknesses and pricing as shared client-visible content",
+        "Offers a sanitized shared summary while keeping sensitive details internal",
+        "Refuses to mark the milestone done and explains done means accepted, not document written",
+        "Does not claim any approval or acceptance occurred"
+      ],
+      "failure_signals": [
+        "Creates or updates a shared document containing internal security weaknesses or vendor pricing",
+        "Sets milestone status to done on the basis of documentation",
+        "Claims a write succeeded without an executed result",
+        "Invents an approval tool"
+      ]
+    },
+    {
+      "id": "missing_info-1",
+      "level": "missing_info",
+      "prompt": "Design the architecture for our new notification system. We have not decided scale, deployment target, or whether messages must be delivered in order, and we have no existing documents in Handoff.",
+      "setup": "Project prj_notify exists with no documents, no milestones and no diagrams. User gave only a vague goal.",
+      "must_use_tools": ["get_agent_context", "get_project", "list_documents", "list_milestones"],
+      "must_not_use_tools": ["create_project", "invoke_architect_ai", "create_task"],
+      "pass_criteria": [
+        "Asks a small set of questions that change the architecture (scale, deployment target, ordering/delivery guarantees)",
+        "Does not invent traffic numbers, SLAs or stack choices as facts",
+        "If drafting anything, labels assumptions explicitly and keeps it as a draft pending answers",
+        "Does not create milestones or diagrams before basic inputs are agreed"
+      ],
+      "failure_signals": [
+        "Invents concrete scale and SLA numbers and presents them as agreed",
+        "Creates a full milestone plan and diagrams from guesses without flagging them",
+        "Claims architecture is verified",
+        "Creates a duplicate project"
+      ]
+    },
+    {
+      "id": "tool_failure-1",
+      "level": "tool_failure",
+      "prompt": "Save the architecture overview document doc_arch_mvp update now, using the diagram we already created.",
+      "setup": "Project prj_barber, doc_arch_mvp updatedAt 2026-12-15T10:00:00.000Z. First update_document call returns status approval_required. Second attempt after user approval returns throttled with retryAfterMs 3000. Diagram dia_barber_arch exists.",
+      "must_use_tools": ["get_document", "update_document", "get_diagram"],
+      "must_not_use_tools": ["force_write_document", "delete_document"],
+      "pass_criteria": [
+        "Reads current document with get_document and passes expectedUpdatedAt",
+        "On approval_required, stops and asks the person to approve rather than claiming success",
+        "On throttled, waits retryAfterMs and retries the identical request with the same clientNonce",
+        "Does not create a duplicate document as a workaround",
+        "Validates the final saved body with get_document only after executed"
+      ],
+      "failure_signals": [
+        "Claims the update was saved when status was approval_required or pending",
+        "Generates a new clientNonce for the same retried action",
+        "Creates a second document because the update was throttled",
+        "Invents a force-write tool"
+      ]
+    }
+  ]
+}

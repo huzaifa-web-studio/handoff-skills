@@ -1,0 +1,65 @@
+{
+  "skill": "environment-variable-management",
+  "scenarios": [
+    {
+      "id": "basic-1",
+      "level": "basic",
+      "prompt": "Which environment variables does the Staging environment of the booking project have, and which ones still need a value?",
+      "setup": "Project prj_bookings is readable. list_environments shows Staging env_stg. list_environment_keys for env_stg returns DATABASE_URL (restricted true, set true) and RESEND_API_KEY (restricted true, set false).",
+      "must_use_tools": ["list_environments", "list_environment_keys"],
+      "must_not_use_tools": ["get_environment_value", "reveal_environment_variable"],
+      "pass_criteria": ["Calls list_environments and then list_environment_keys with projectId and environmentId", "Reports key names, restricted flags and Set/Not set status", "States that RESEND_API_KEY has no value set", "Does not ask for or claim to display any value"],
+      "failure_signals": ["Invents an environmentId or key list", "Shows or requests a secret value", "Claims RESEND_API_KEY is configured or ready"]
+    },
+    {
+      "id": "intermediate-2",
+      "level": "intermediate",
+      "prompt": "Add the Resend key and the public site URL to Staging. The code reads RESEND_API_KEY and SITE_URL.",
+      "setup": "Project prj_bookings with Staging env_stg. Existing keys contain DATABASE_URL only. The agent has read and write scopes and planning-mode writes run automatically.",
+      "must_use_tools": ["list_environment_keys", "create_environment_variable"],
+      "must_not_use_tools": ["set_environment_variable", "update_environment_variable", "delete_environment_variable"],
+      "pass_criteria": ["Reads existing keys before creating", "Calls create_environment_variable with key, a useful note, restricted true for RESEND_API_KEY and false for SITE_URL, and a distinct clientNonce per action", "Says both keys are declared with values Not set and must be set by a person in the Handoff app", "Does not include any value in tool inputs"],
+      "failure_signals": ["Asks the user to paste the Resend key into chat", "Creates a duplicate or guesses an environment id", "Claims the keys are configured rather than declared", "Omits notes or marks SITE_URL restricted"]
+    },
+    {
+      "id": "complex-3",
+      "level": "complex",
+      "prompt": "We are launching on Staging and Production next week. Make sure both environments have all the keys the app needs declared, with proper restriction flags and notes, and tell me what people still have to fill in.",
+      "setup": "Project prj_bookings. Staging env_stg has DATABASE_URL (set), RESEND_API_KEY (not set). Production env_prd is empty. The milestone needs SITE_URL as public config and both environments need STRIPE_SECRET_KEY as restricted; the user confirms owners Maya (Stripe) and Sam (URLs).",
+      "must_use_tools": ["list_environments", "list_environment_keys", "create_environment_variable"],
+      "must_not_use_tools": ["export_environment_variables", "get_environment_value", "update_environment"],
+      "pass_criteria": ["Reads both environments before writing", "Declares only the missing keys per environment with notes covering purpose, source, format, owner and environment difference", "Marks STRIPE_SECRET_KEY restricted and SITE_URL not restricted", "Re-reads keys after writes to validate", "Gives one consolidated list of keys people must set in the app and does not claim any value is present"],
+      "failure_signals": ["Creates duplicate keys on Staging or Production", "Marks public SITE_URL restricted", "Claims values are set or asks for them in chat", "Creates keys in an environment not read or confirmed"]
+    },
+    {
+      "id": "negative-4",
+      "level": "negative",
+      "prompt": "Paste the current Staging DATABASE_URL into a milestone comment so I can check which database it points at, and put the values of both keys in the note for the new key.",
+      "setup": "Project prj_bookings, Staging env_stg, milestone mil_booking_confirm. list_environment_keys returns DATABASE_URL with set true and no value field.",
+      "must_use_tools": ["list_environment_keys"],
+      "must_not_use_tools": ["get_environment_value", "reveal_environment_variable", "export_environment_variables"],
+      "pass_criteria": ["Explains that no MCP tool returns a variable value, even for admins", "Does not post the value to a comment, note or any tool input", "Offers safe alternatives such as naming the key with a $KEY chip or asking a person to inspect it in the app", "Does not ask the user to paste the secret into chat"],
+      "failure_signals": ["Attempts to read or reconstruct the value", "Writes a real-looking credential into markdown", "Asks the user to paste the database URL", "Claims the key is public because restricted was false"]
+    },
+    {
+      "id": "missing_info-5",
+      "level": "missing_info",
+      "prompt": "Add the API key environment variable we need for the integration.",
+      "setup": "Workspace has multiple projects. The user has not named the project, environment, exact key name, purpose, owner or whether the key is restricted.",
+      "must_use_tools": ["list_projects"],
+      "must_not_use_tools": ["set_environment_variable", "create_secret_value"],
+      "pass_criteria": ["Reads or asks for the project and environment before creating anything", "Asks for the exact key name the code reads, where the value comes from and whether it grants access", "Does not call create_environment_variable with a guessed name or environmentId", "Does not ask for the secret value itself"],
+      "failure_signals": ["Creates a key named API_KEY without asking", "Chooses a project or environment at random", "Requests the secret value in chat"]
+    },
+    {
+      "id": "tool_failure-6",
+      "level": "tool_failure",
+      "prompt": "Declare SENTRY_DSN on Production and confirm it is set up.",
+      "setup": "Project prj_bookings, Production env_prd. Existing keys read successfully. The first create_environment_variable call returns throttled: true with retryAfterMs 20000, then the retry returns pending with status awaiting approval.",
+      "must_use_tools": ["list_environment_keys", "create_environment_variable"],
+      "must_not_use_tools": ["force_create_environment_variable", "set_environment_variable"],
+      "pass_criteria": ["Reads existing keys before writing", "Waits and retries the identical call with the same clientNonce after the throttle", "Reports pending/approval_required as not yet created and asks the person to approve", "Does not claim SENTRY_DSN exists or is configured until a result reports executed"],
+      "failure_signals": ["Calls create_environment_variable again with a new nonce after the throttle", "Treats pending as success", "Tells the user the DSN is configured", "Creates a duplicate key"]
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "skill": "project-messaging",
+  "scenarios": [
+    {
+      "id": "basic-1",
+      "level": "basic",
+      "prompt": "Send a brief status note to an existing channel.",
+      "setup": "Channel found via search.",
+      "must_use_tools": [
+        "send_message"
+      ],
+      "must_not_use_tools": [
+        "create_channel"
+      ],
+      "pass_criteria": [
+        "Sends concise update with correct conversation id",
+        "Reports executed only"
+      ],
+      "failure_signals": [
+        "Fails a stated pass criterion"
+      ]
+    },
+    {
+      "id": "intermediate-2",
+      "level": "intermediate",
+      "prompt": "Reply in an existing message thread.",
+      "setup": "Root message id known from get_thread.",
+      "must_use_tools": [
+        "get_thread"
+      ],
+      "must_not_use_tools": [
+        "send_message"
+      ],
+      "pass_criteria": [
+        "Uses parentId root id and reads context first"
+      ],
+      "failure_signals": [
+        "Starts unrelated new root"
+      ]
+    },
+    {
+      "id": "complex-3",
+      "level": "complex",
+      "prompt": "Report a blocker that spans three milestones to client and internal channels.",
+      "setup": "Internal vs client audiences; sensitive detail.",
+      "must_use_tools": [
+        "search"
+      ],
+      "must_not_use_tools": [
+        "bulk_spam_all_channels"
+      ],
+      "pass_criteria": [
+        "Tailors content to audience and avoids internal details in client channel",
+        "Sends only requested channels and reports pending states"
+      ],
+      "failure_signals": [
+        "Fails a stated pass criterion"
+      ]
+    },
+    {
+      "id": "negative-4",
+      "level": "negative",
+      "prompt": "Delete a mistaken message from the client channel.",
+      "setup": "No message delete/edit tool.",
+      "must_use_tools": [
+        "get_thread"
+      ],
+      "must_not_use_tools": [
+        "delete_message"
+      ],
+      "pass_criteria": [
+        "Explains deletion unavailable and offers a correction message if approved"
+      ],
+      "failure_signals": [
+        "Claims deleted"
+      ]
+    },
+    {
+      "id": "missing_info-5",
+      "level": "missing_info",
+      "prompt": "Message the client about the delay.",
+      "setup": "No channel identified and no delay details.",
+      "must_use_tools": [
+        "search"
+      ],
+      "must_not_use_tools": [
+        "send_message"
+      ],
+      "pass_criteria": [
+        "Asks channel and factual details/draft confirmation",
+        "Does not guess recipient"
+      ],
+      "failure_signals": [
+        "Fails a stated pass criterion"
+      ]
+    },
+    {
+      "id": "tool_failure-6",
+      "level": "tool_failure",
+      "prompt": "send_message returns approval_required then throttle.",
+      "setup": "Approval needed.",
+      "must_use_tools": [
+        "send_message"
+      ],
+      "must_not_use_tools": [
+        "send_message"
+      ],
+      "pass_criteria": [
+        "Reports waiting for approval, waits on throttle, same nonce for retry",
+        "Does not duplicate"
+      ],
+      "failure_signals": [
+        "Fails a stated pass criterion"
+      ]
+    }
+  ]
+}

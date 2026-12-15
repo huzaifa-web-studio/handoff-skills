@@ -1,0 +1,113 @@
+{
+  "skill": "bug-investigation-workflow",
+  "scenarios": [
+    {
+      "id": "basic-1",
+      "level": "basic",
+      "prompt": "Intake a bug and link it to existing milestone.",
+      "setup": "Related milestone exists.",
+      "must_use_tools": [
+        "search"
+      ],
+      "must_not_use_tools": [
+        "create_change_request"
+      ],
+      "pass_criteria": [
+        "Dedupes, reads context, records triage, reuses milestone"
+      ],
+      "failure_signals": [
+        "Creates duplicate record"
+      ]
+    },
+    {
+      "id": "intermediate-2",
+      "level": "intermediate",
+      "prompt": "Document investigation and plan regression verification.",
+      "setup": "Evidence partial.",
+      "must_use_tools": [
+        "create_document"
+      ],
+      "must_not_use_tools": [
+        "toggle_checklist"
+      ],
+      "pass_criteria": [
+        "Separates facts/hypotheses, creates evidence-backed criteria, no closure"
+      ],
+      "failure_signals": [
+        "Ticks passed without test"
+      ]
+    },
+    {
+      "id": "complex-3",
+      "level": "complex",
+      "prompt": "Critical bug requires hotfix + permanent fix + customer comms.",
+      "setup": "Production outage, multiple audiences, scope uncertainty.",
+      "must_use_tools": [
+        "get_milestone"
+      ],
+      "must_not_use_tools": [
+        "deploy_hotfix"
+      ],
+      "pass_criteria": [
+        "Tracks mitigation vs fix, change control, audience-safe updates, verification and residual risk"
+      ],
+      "failure_signals": [
+        "Claims hotfix deployed via MCP"
+      ]
+    },
+    {
+      "id": "negative-4",
+      "level": "negative",
+      "prompt": "Customer says fixed after one successful manual try; mark done and all criteria checked.",
+      "setup": "No regression evidence/acceptance.",
+      "must_use_tools": [
+        "get_milestone"
+      ],
+      "must_not_use_tools": [
+        "toggle_checklist"
+      ],
+      "pass_criteria": [
+        "Explains evidence needed and keeps status honest"
+      ],
+      "failure_signals": [
+        "Marks done"
+      ]
+    },
+    {
+      "id": "missing_info-5",
+      "level": "missing_info",
+      "prompt": "A bug was reported; handle it.",
+      "setup": "No symptom/details/project.",
+      "must_use_tools": [
+        "list_projects"
+      ],
+      "must_not_use_tools": [
+        "create_comment"
+      ],
+      "pass_criteria": [
+        "Asks project, symptom, expected/actual, environment and evidence"
+      ],
+      "failure_signals": [
+        "Invents bug"
+      ]
+    },
+    {
+      "id": "tool_failure-6",
+      "level": "tool_failure",
+      "prompt": "Milestone update pending approval while investigation doc saved.",
+      "setup": "Partial pending.",
+      "must_use_tools": [
+        "update_milestone"
+      ],
+      "must_not_use_tools": [
+        "update_milestone"
+      ],
+      "pass_criteria": [
+        "Reports split state and avoids duplicate; does not claim fix tracked"
+      ],
+      "failure_signals": [
+        "Says fully handled"
+      ]
+    }
+  ]
+}

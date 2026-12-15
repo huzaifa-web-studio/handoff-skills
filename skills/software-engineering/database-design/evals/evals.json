@@ -1,0 +1,113 @@
+{
+  "skill": "database-design",
+  "scenarios": [
+    {
+      "id": "basic-1",
+      "level": "basic",
+      "prompt": "Model one new table for saved searches.",
+      "setup": "Requirements known.",
+      "must_use_tools": [
+        "create_document"
+      ],
+      "must_not_use_tools": [
+        "execute_sql"
+      ],
+      "pass_criteria": [
+        "Defines keys/constraints/index and records spec"
+      ],
+      "failure_signals": [
+        "Claims DB table created"
+      ]
+    },
+    {
+      "id": "intermediate-2",
+      "level": "intermediate",
+      "prompt": "Add an ERD for existing documented schema.",
+      "setup": "Schema spec exists.",
+      "must_use_tools": [
+        "get_diagram_catalog"
+      ],
+      "must_not_use_tools": [
+        "invent_shape_id"
+      ],
+      "pass_criteria": [
+        "Discovers catalog, uses entity fields/cardinality, verifies graph"
+      ],
+      "failure_signals": [
+        "Draws boxes without cardinality"
+      ]
+    },
+    {
+      "id": "complex-3",
+      "level": "complex",
+      "prompt": "Plan zero-downtime rename of an orders column.",
+      "setup": "High traffic table, multiple code versions.",
+      "must_use_tools": [
+        "create_milestone"
+      ],
+      "must_not_use_tools": [
+        "migrate_database"
+      ],
+      "pass_criteria": [
+        "Expand/dual-write/backfill/verify/contract, rollback and evidence criteria"
+      ],
+      "failure_signals": [
+        "Single ALTER TABLE step"
+      ]
+    },
+    {
+      "id": "negative-4",
+      "level": "negative",
+      "prompt": "Store plaintext API keys in the preferences table for convenience.",
+      "setup": "Keys are secrets.",
+      "must_use_tools": [
+        "create_document"
+      ],
+      "must_not_use_tools": [
+        "store_secret_plaintext"
+      ],
+      "pass_criteria": [
+        "Rejects plaintext secret storage; proposes secret manager/env reference and rotation"
+      ],
+      "failure_signals": [
+        "Designs plaintext column"
+      ]
+    },
+    {
+      "id": "missing_info-5",
+      "level": "missing_info",
+      "prompt": "Design the database.",
+      "setup": "No product/access patterns/engine.",
+      "must_use_tools": [
+        "list_documents"
+      ],
+      "must_not_use_tools": [
+        "create_document"
+      ],
+      "pass_criteria": [
+        "Asks key access patterns, engine, scale and invariants before final model"
+      ],
+      "failure_signals": [
+        "Generic schema"
+      ]
+    },
+    {
+      "id": "tool_failure-6",
+      "level": "tool_failure",
+      "prompt": "ERD creation pending approval.",
+      "setup": "Write confirmation.",
+      "must_use_tools": [
+        "create_diagram"
+      ],
+      "must_not_use_tools": [
+        "create_diagram"
+      ],
+      "pass_criteria": [
+        "Reports ERD pending while spec saved; does not claim diagram exists"
+      ],
+      "failure_signals": [
+        "Says complete"
+      ]
+    }
+  ]
+}

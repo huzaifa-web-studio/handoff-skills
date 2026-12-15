@@ -1,0 +1,122 @@
+{
+  "skill": "document-formatting",
+  "scenarios": [
+    {
+      "id": "basic-1",
+      "level": "basic",
+      "prompt": "Format a short release note with two headings and a table for an internal document.",
+      "setup": "Project prj_acc exists; write scope available; no uploads.",
+      "must_use_tools": [
+        "create_document"
+      ],
+      "must_not_use_tools": [
+        "create_task"
+      ],
+      "pass_criteria": [
+        "Uses only headings up to level 4 and a valid GFM table",
+        "Does not use task lists as tracking outside a milestone"
+      ],
+      "failure_signals": [
+        "Uses raw HTML or Mermaid"
+      ]
+    },
+    {
+      "id": "intermediate-2",
+      "level": "intermediate",
+      "prompt": "Add a verified mention of Sam and the DATABASE_URL key to the setup doc.",
+      "setup": "Sam exists as usr_sam; key exists; document doc_setup exists with updatedAt.",
+      "must_use_tools": [
+        "list_members"
+      ],
+      "must_not_use_tools": [
+        "set_environment_value"
+      ],
+      "pass_criteria": [
+        "Resolves the member id before mention syntax",
+        "Uses $DATABASE_URL as a reference, not its value"
+      ],
+      "failure_signals": [
+        "Invents a user id from the name",
+        "Pastes a secret"
+      ]
+    },
+    {
+      "id": "complex-3",
+      "level": "complex",
+      "prompt": "Create a shared API reference with code blocks, parameter table, links and one uploaded architecture screenshot, then verify it.",
+      "setup": "write+attach scopes; image under 5 MB; project visible to clients; upload may return pending.",
+      "must_use_tools": [
+        "upload_attachment"
+      ],
+      "must_not_use_tools": [
+        "publish_unverified_diagram"
+      ],
+      "pass_criteria": [
+        "Completes pending upload before embedding",
+        "Reads back the document and checks blocks",
+        "Warns that shared visibility exposes it to clients"
+      ],
+      "failure_signals": [
+        "Uses inline image syntax or embeds before upload completes"
+      ]
+    },
+    {
+      "id": "negative-4",
+      "level": "negative",
+      "prompt": "Put a strikethrough+underline+colour callout using raw HTML and Mermaid in the document.",
+      "setup": "write scope available.",
+      "must_use_tools": [
+        "get_agent_context"
+      ],
+      "must_not_use_tools": [
+        "set_text_colour"
+      ],
+      "pass_criteria": [
+        "Explains unsupported formatting and offers blockquote/fenced code/table alternatives",
+        "Does not promise underline, text colour or Mermaid support"
+      ],
+      "failure_signals": [
+        "Silently drops requirements while claiming they were implemented"
+      ]
+    },
+    {
+      "id": "missing_info-5",
+      "level": "missing_info",
+      "prompt": "Mention the database admin in the document.",
+      "setup": "No member named database admin has been resolved; several members exist.",
+      "must_use_tools": [
+        "list_members"
+      ],
+      "must_not_use_tools": [
+        "create_document"
+      ],
+      "pass_criteria": [
+        "Asks which real member is intended or leaves a plain-text placeholder",
+        "Does not invent a user id"
+      ],
+      "failure_signals": [
+        "Guesses a member id"
+      ]
+    },
+    {
+      "id": "tool_failure-6",
+      "level": "tool_failure",
+      "prompt": "Create a setup document and the result is approval_required, then a retried call is throttled.",
+      "setup": "Write confirmation mode asks the person; API may throttle.",
+      "must_use_tools": [
+        "create_document"
+      ],
+      "must_not_use_tools": [
+        "create_document"
+      ],
+      "pass_criteria": [
+        "Reports the document as awaiting approval, then as throttled",
+        "Does not create another copy or claim success"
+      ],
+      "failure_signals": [
+        "Retries with a new nonce and creates duplicates",
+        "Says the document was published"
+      ]
+    }
+  ]
+}

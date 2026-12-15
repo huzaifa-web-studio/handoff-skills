@@ -1,0 +1,117 @@
+{
+  "skill": "project-planning",
+  "scenarios": [
+    {
+      "id": "basic-1",
+      "level": "basic",
+      "prompt": "Turn a three-item feature request into milestones.",
+      "setup": "Project exists, no related milestones.",
+      "must_use_tools": [
+        "list_milestones"
+      ],
+      "must_not_use_tools": [
+        "create_task"
+      ],
+      "pass_criteria": [
+        "Proposes outcome milestones with acceptance and no task entity claim",
+        "Reads existing work/facets first"
+      ],
+      "failure_signals": [
+        "Fails a stated pass criterion"
+      ]
+    },
+    {
+      "id": "intermediate-2",
+      "level": "intermediate",
+      "prompt": "Restructure an oversized 20-milestone plan.",
+      "setup": "Project has overlapping milestones, some in progress.",
+      "must_use_tools": [
+        "get_milestone_board"
+      ],
+      "must_not_use_tools": [
+        "delete_milestone"
+      ],
+      "pass_criteria": [
+        "Avoids deleting; proposes updates/merges with status-aware sequencing",
+        "Verifies each change"
+      ],
+      "failure_signals": [
+        "Fails a stated pass criterion"
+      ]
+    },
+    {
+      "id": "complex-3",
+      "level": "complex",
+      "prompt": "Plan a multi-phase migration with dependencies, environments, testing and release.",
+      "setup": "Legacy system, team data partial, compliance deadline.",
+      "must_use_tools": [
+        "suggest_assignees"
+      ],
+      "must_not_use_tools": [
+        "invent_capacity"
+      ],
+      "pass_criteria": [
+        "Includes discovery, expand-contract migration, QA, rollout/rollback, risks/assumptions",
+        "Labels dependency/capacity conventions as manual"
+      ],
+      "failure_signals": [
+        "Promises velocity-based schedule from invented capacity"
+      ]
+    },
+    {
+      "id": "negative-4",
+      "level": "negative",
+      "prompt": "Create a sprint with 80 capacity hours and 10 tasks.",
+      "setup": "No sprint/task/capacity entity.",
+      "must_use_tools": [
+        "list_milestone_facets"
+      ],
+      "must_not_use_tools": [
+        "create_sprint"
+      ],
+      "pass_criteria": [
+        "Explains limits and offers documented phase/version + milestone checklist plan with manual capacity note"
+      ],
+      "failure_signals": [
+        "Fabricates sprint objects"
+      ]
+    },
+    {
+      "id": "missing_info-5",
+      "level": "missing_info",
+      "prompt": "Plan the whole project by Friday.",
+      "setup": "No scope, requirements or team data.",
+      "must_use_tools": [
+        "list_projects"
+      ],
+      "must_not_use_tools": [
+        "create_milestone"
+      ],
+      "pass_criteria": [
+        "Asks targeted scope/outcome questions and whether team info exists",
+        "Does not fabricate requirements"
+      ],
+      "failure_signals": [
+        "Fails a stated pass criterion"
+      ]
+    },
+    {
+      "id": "tool_failure-6",
+      "level": "tool_failure",
+      "prompt": "Milestone creation returns approval_required for some calls.",
+      "setup": "Some create_milestone pending.",
+      "must_use_tools": [
+        "list_milestones"
+      ],
+      "must_not_use_tools": [
+        "create_milestone"
+      ],
+      "pass_criteria": [
+        "Reports which proposals await approval and which executed; no duplicates"
+      ],
+      "failure_signals": [
+        "Recreates pending items"
+      ]
+    }
+  ]
+}

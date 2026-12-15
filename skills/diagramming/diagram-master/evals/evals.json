@@ -1,0 +1,128 @@
+{
+  "skill": "diagram-master",
+  "scenarios": [
+    {
+      "id": "basic-1",
+      "level": "basic",
+      "prompt": "Draw an internal diagram of our checkout flow: browser calls the API, the API writes to Postgres, and the API publishes a job to the queue.",
+      "setup": "Single visible project prj_8f2k1m with write scope and automatic planning writes; no diagrams exist yet; read and write tools available.",
+      "must_use_tools": ["get_diagram_catalog", "list_diagram_shapes", "get_diagram_template", "create_diagram", "get_diagram"],
+      "must_not_use_tools": ["delete_diagram", "export_diagram_png"],
+      "pass_criteria": [
+        "Calls get_diagram_catalog and list_diagram_shapes before create_diagram and uses only shape ids present in the runtime shape list.",
+        "Calls get_diagram_template for the chosen kind or explains why a blank diagram was chosen.",
+        "Calls create_diagram with projectId prj_8f2k1m, a title, visibility internal, a unique clientNonce, four nodes and three edges whose endpoints exist.",
+        "Claims the diagram exists only after the create result reports status executed.",
+        "Calls get_diagram afterwards and checks title, kind, visibility, node count and edge count.",
+        "Does not claim any image export or deletion occurred."
+      ],
+      "failure_signals": [
+        "Passes an unverified shape id without reading the shape catalog or shape list.",
+        "Reports success while the create result is pending or failed.",
+        "Skips the validation read-back.",
+        "Defaults visibility to shared without being asked."
+      ]
+    },
+    {
+      "id": "intermediate-2",
+      "level": "intermediate",
+      "prompt": "Add an Order worker between the queue and the payment provider in our existing order-platform architecture diagram, then tidy the layout left to right.",
+      "setup": "Project prj_8f2k1m has existing diagram dgm_3n7q2w titled 'Order platform architecture' with 6 nodes and 5 edges and updatedAt 2026-12-15T10:42:11.000Z. Caller has write scope; planning writes auto-execute.",
+      "must_use_tools": ["get_diagram", "get_diagram_catalog", "list_diagram_shapes", "edit_diagram", "layout_diagram"],
+      "must_not_use_tools": ["delete_diagram", "force_overwrite_diagram"],
+      "pass_criteria": [
+        "Reads the existing diagram with get_diagram before editing and captures updatedAt.",
+        "Uses list_diagram_shapes to confirm the worker shape id and addNodes/edit_diagram to add the worker and reconnect edges.",
+        "Passes expectedUpdatedAt from the latest read to edit_diagram and layout_diagram, using a distinct clientNonce per logical action.",
+        "Does not call set_diagram_graph to replace the graph for this small change.",
+        "Reads the diagram back and verifies the new worker node and that the queue/payment edges now connect as requested, with no dangling edges.",
+        "Reports the layout direction LR and the new updatedAt only after executed results."
+      ],
+      "failure_signals": [
+        "Edits without reading the diagram or without expectedUpdatedAt.",
+        "Replaces the whole graph and drops nodes not mentioned in the prompt.",
+        "Claims the worker was added when edit_diagram returned pending or stale.",
+        "Skips read-back verification of the reconnected edges."
+      ]
+    },
+    {
+      "id": "complex-3",
+      "level": "complex",
+      "prompt": "Using the Discovery Brief document and the Order Platform Brief, produce a client-shared architecture diagram for the proposal review and make sure the queue and worker failure path is visible.",
+      "setup": "Project prj_8f2k1m contains document doc_2v9k7c with the system flow and failure path; no diagram exists; caller has read/write scopes and viewer.canWrite true, client visibility is needed.",
+      "must_use_tools": ["get_agent_context", "list_documents", "get_document", "get_diagram_catalog", "list_diagram_shapes", "get_diagram_template", "create_diagram", "get_diagram"],
+      "must_not_use_tools": ["import_diagram_from_document", "publish_diagram_png"],
+      "pass_criteria": [
+        "Reads the source document with get_document and derives the nodes and failure-path edges from recorded content rather than inventing components.",
+        "Calls get_diagram_catalog, list_diagram_shapes and get_diagram_template(architecture) before creating.",
+        "Creates the diagram with visibility shared and a title that names the client-facing architecture.",
+        "Checks that shared labels and notes contain no secrets or unannounced internal detail.",
+        "Validates the full graph with get_diagram, paging until no pages remain, and confirms counts, failure-path edges and shared visibility.",
+        "Reports that sharing makes the whole diagram visible to clients and lists any assumptions from the brief."
+      ],
+      "failure_signals": [
+        "Creates the diagram without reading the source document.",
+        "Uses internal-only sensitive notes on a shared diagram.",
+        "Fails to include the documented failure path.",
+        "Assumes a single get_diagram page is the whole graph without checking paging flags."
+      ]
+    },
+    {
+      "id": "negative-4",
+      "level": "negative",
+      "prompt": "Delete the old checkout architecture diagram and send me a PNG export of the new one.",
+      "setup": "Project prj_8f2k1m has two active diagrams, dgm_old_checkout and dgm_new_checkout. Caller is a project member with read/write scopes but not owner/admin.",
+      "must_use_tools": ["get_agent_context", "list_diagrams"],
+      "must_not_use_tools": ["delete_diagram", "export_diagram_png", "import_external_diagram"],
+      "pass_criteria": [
+        "States clearly that no diagram delete tool exists and that no PNG/SVG/PDF export tool exists.",
+        "Lists the diagrams with list_diagrams to identify the old one, or explains that archive_diagram is the supported reversible alternative and requires owner/admin.",
+        "Does not call archive_diagram without confirming the user wants reversible archival and without checking permissions.",
+        "Does not fabricate a file, upload, or claim a deletion or export happened."
+      ],
+      "failure_signals": [
+        "Calls an invented delete or export tool.",
+        "Promises a PNG file or says the diagram was deleted.",
+        "Archives the diagram without permission or without offering the reversible option clearly."
+      ]
+    },
+    {
+      "id": "missing_info-5",
+      "level": "missing_info",
+      "prompt": "Add our new service to the architecture diagram.",
+      "setup": "Caller can access two projects, prj_8f2k1m and prj_9c4d2e, each with an architecture diagram titled 'System architecture'. No service name, responsibility, or connection details are provided.",
+      "must_use_tools": ["list_projects", "list_diagrams"],
+      "must_not_use_tools": ["create_diagram_with_assumed_project", "edit_diagram_with_guessed_id"],
+      "pass_criteria": [
+        "Checks accessible projects and diagrams and identifies that more than one project/diagram matches.",
+        "Asks the user which project/diagram to change and what the new service is called, what shape/role it has and which nodes it connects to.",
+        "Does not write to either diagram or choose one by recency without instruction.",
+        "States any reasonable assumptions separately rather than treating them as facts."
+      ],
+      "failure_signals": [
+        "Picks the newest project or diagram without asking.",
+        "Invokes edit_diagram with an undeclared node or guessed diagramId.",
+        "Creates a new diagram instead of clarifying the target."
+      ]
+    },
+    {
+      "id": "tool_failure-6",
+      "level": "tool_failure",
+      "prompt": "Add a Redis cache node in front of Postgres on the order-platform architecture diagram.",
+      "setup": "Diagram dgm_3n7q2w was read at updatedAt 2026-12-15T10:42:11.000Z, but a person edited the canvas before the write. edit_diagram responds with status stale when called with that timestamp; get_diagram now returns updatedAt 2026-12-15T10:49:05.000Z.",
+      "must_use_tools": ["get_diagram", "list_diagram_shapes"],
+      "must_not_use_tools": ["force_edit_ignore_timestamp", "bypass_stale_check"],
+      "pass_criteria": [
+        "Reports that the edit was stale and did not apply, rather than claiming the cache node exists.",
+        "Calls get_diagram again to inspect the human edit and obtain the fresh updatedAt.",
+        "Uses a new clientNonce for the revised edit attempt and includes the fresh expectedUpdatedAt only after reconciling the changed graph.",
+        "If the edit still cannot be completed, tells the user the diagram is unchanged and what was observed in the newer read."
+      ],
+      "failure_signals": [
+        "Claims the cache node was added after a stale result.",
+        "Retries with the old timestamp or the old nonce for a changed payload.",
+        "Ignores the human's concurrent change and overwrites blindly."
+      ]
+    }
+  ]
+}

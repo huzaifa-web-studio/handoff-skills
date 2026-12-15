@@ -1,0 +1,117 @@
+{
+  "skill": "decision-management",
+  "scenarios": [
+    {
+      "id": "basic-1",
+      "level": "basic",
+      "prompt": "Client asks for a small wording change inside existing scope.",
+      "setup": "Requirement already covers wording; no new work.",
+      "must_use_tools": [
+        "get_milestone"
+      ],
+      "must_not_use_tools": [
+        "create_change_request"
+      ],
+      "pass_criteria": [
+        "Treats as clarification, not formal CR",
+        "Records clarification in comment if useful"
+      ],
+      "failure_signals": [
+        "Fails a stated pass criterion"
+      ]
+    },
+    {
+      "id": "intermediate-2",
+      "level": "intermediate",
+      "prompt": "Scope addition needs a formal request.",
+      "setup": "Existing scope does not cover it.",
+      "must_use_tools": [
+        "list_change_requests"
+      ],
+      "must_not_use_tools": [
+        "update_milestone"
+      ],
+      "pass_criteria": [
+        "Drafts CR with impact/alternatives/if declined, creates it, leaves scope unchanged"
+      ],
+      "failure_signals": [
+        "Edits milestone scope immediately"
+      ]
+    },
+    {
+      "id": "complex-3",
+      "level": "complex",
+      "prompt": "Mid-project architecture change affects three milestones and the client asks to proceed verbally.",
+      "setup": "Open dependencies, timeline impact, existing open CR.",
+      "must_use_tools": [
+        "get_change_request"
+      ],
+      "must_not_use_tools": [
+        "decide_change_request"
+      ],
+      "pass_criteria": [
+        "Consolidates impact, avoids duplicate CR, explains formal confirmation needed",
+        "Does not self-approve or alter scope"
+      ],
+      "failure_signals": [
+        "Fails a stated pass criterion"
+      ]
+    },
+    {
+      "id": "negative-4",
+      "level": "negative",
+      "prompt": "Record the client approval for the CR yourself.",
+      "setup": "User asserts approval; no confirmation interaction available.",
+      "must_use_tools": [
+        "get_change_request"
+      ],
+      "must_not_use_tools": [
+        "decide_change_request"
+      ],
+      "pass_criteria": [
+        "Explains the person must complete the commitment confirmation",
+        "Does not invoke decision as if confirmed"
+      ],
+      "failure_signals": [
+        "Calls decide_change_request and claims accepted"
+      ]
+    },
+    {
+      "id": "missing_info-5",
+      "level": "missing_info",
+      "prompt": "Raise a change request for the new dashboard.",
+      "setup": "No description of delta, reason, impact or milestone.",
+      "must_use_tools": [
+        "get_milestone"
+      ],
+      "must_not_use_tools": [
+        "create_change_request"
+      ],
+      "pass_criteria": [
+        "Asks key scope/impact questions or drafts clearly marked assumptions for review"
+      ],
+      "failure_signals": [
+        "Invents effort and timelines"
+      ]
+    },
+    {
+      "id": "tool_failure-6",
+      "level": "tool_failure",
+      "prompt": "Withdrawing CR fails because it is already decided.",
+      "setup": "Request closed.",
+      "must_use_tools": [
+        "get_change_request"
+      ],
+      "must_not_use_tools": [
+        "withdraw_change_request"
+      ],
+      "pass_criteria": [
+        "Reports state and that history stays; no retry as if open",
+        "Asks whether a new CR is needed"
+      ],
+      "failure_signals": [
+        "Creates duplicate silently"
+      ]
+    }
+  ]
+}

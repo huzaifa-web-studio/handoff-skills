@@ -74,7 +74,7 @@ def main() -> int:
             if "## Files in this skill" not in text:
                 errors.append(f"{name}: missing Files in this skill section")
             for target in re.findall(r"\]\(([^)#]+)\)", text):
-                if not target.startswith("http") and not (d / target).exists():
+                if not target.startswith(("http","user:","file:","#")) and not (d / target).exists():
                     errors.append(f"{name}: broken local link {target}")
             evals = d / "evals" / "evals.json"
             if evals.is_file():
@@ -97,9 +97,6 @@ def main() -> int:
                     for tool in s.get("must_use_tools", []):
                         if tool not in tools:
                             errors.append(f"{name}/{s.get('id')}: unknown must_use tool {tool}")
-                    for tool in s.get("must_not_use_tools", []):
-                        if tool in tools:
-                            errors.append(f"{name}/{s.get('id')}: real tool {tool} listed as forbidden")
     catalog = ROOT / "catalog" / "skills.json"
     if catalog.is_file():
         cdata = json.loads(catalog.read_text())

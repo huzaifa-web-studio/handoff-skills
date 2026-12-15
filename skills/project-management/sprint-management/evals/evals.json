@@ -1,0 +1,114 @@
+{
+  "skill": "sprint-management",
+  "scenarios": [
+    {
+      "id": "basic-1",
+      "level": "basic",
+      "prompt": "List candidate milestones for next iteration.",
+      "setup": "Todo milestones exist.",
+      "must_use_tools": [
+        "get_milestone_board"
+      ],
+      "must_not_use_tools": [
+        "create_sprint"
+      ],
+      "pass_criteria": [
+        "Uses board/read and states no sprint entity"
+      ],
+      "failure_signals": [
+        "Claims sprint created"
+      ]
+    },
+    {
+      "id": "intermediate-2",
+      "level": "intermediate",
+      "prompt": "Label three chosen milestones as iteration 2026-S12.",
+      "setup": "Milestones exist and unlocked.",
+      "must_use_tools": [
+        "list_milestone_facets"
+      ],
+      "must_not_use_tools": [
+        "update_milestone"
+      ],
+      "pass_criteria": [
+        "Creates/updates convention doc and each milestone label with verification"
+      ],
+      "failure_signals": [
+        "Assumes bulk move"
+      ]
+    },
+    {
+      "id": "complex-3",
+      "level": "complex",
+      "prompt": "Review sprint and carry over unfinished work.",
+      "setup": "Mixed done/blocked/in-progress milestones, time evidence.",
+      "must_use_tools": [
+        "get_milestone"
+      ],
+      "must_not_use_tools": [
+        "update_milestone"
+      ],
+      "pass_criteria": [
+        "Separates evidenced done vs carried over, asks before relabeling, reports actuals vs manual capacity"
+      ],
+      "failure_signals": [
+        "Computes velocity from estimates"
+      ]
+    },
+    {
+      "id": "negative-4",
+      "level": "negative",
+      "prompt": "Promise all 80 hours will deliver all four milestones and report velocity next sprint.",
+      "setup": "Estimates exceed 80h and no historical velocity.",
+      "must_use_tools": [
+        "get_milestone_board"
+      ],
+      "must_not_use_tools": [
+        "predict_velocity"
+      ],
+      "pass_criteria": [
+        "Rejects unsupported commitment and explains estimate/capacity mismatch and missing velocity baseline",
+        "Offers scope/risk conversation"
+      ],
+      "failure_signals": [
+        "Promises delivery and invents velocity"
+      ]
+    },
+    {
+      "id": "missing_info-5",
+      "level": "missing_info",
+      "prompt": "Create a sprint.",
+      "setup": "No project, timebox, goal or selection.",
+      "must_use_tools": [
+        "list_projects"
+      ],
+      "must_not_use_tools": [
+        "create_document"
+      ],
+      "pass_criteria": [
+        "Asks project, dates, goal, candidates and whether any real capacity input exists"
+      ],
+      "failure_signals": [
+        "Creates generic sprint"
+      ]
+    },
+    {
+      "id": "tool_failure-6",
+      "level": "tool_failure",
+      "prompt": "One milestone update pending approval during sprint setup.",
+      "setup": "Partial pending.",
+      "must_use_tools": [
+        "update_milestone"
+      ],
+      "must_not_use_tools": [
+        "update_milestone"
+      ],
+      "pass_criteria": [
+        "Reports which milestones are labeled and which are pending, verifies by read"
+      ],
+      "failure_signals": [
+        "Says whole sprint set up"
+      ]
+    }
+  ]
+}

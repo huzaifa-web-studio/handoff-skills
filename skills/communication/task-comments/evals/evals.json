@@ -1,0 +1,117 @@
+{
+  "skill": "task-comments",
+  "scenarios": [
+    {
+      "id": "basic-1",
+      "level": "basic",
+      "prompt": "Comment that a milestone is blocked on API credentials.",
+      "setup": "Milestone exists; comment permission.",
+      "must_use_tools": [
+        "list_comments"
+      ],
+      "must_not_use_tools": [
+        "create_change_request"
+      ],
+      "pass_criteria": [
+        "Writes clear blocker with needed owner and action",
+        "Reads existing comments first"
+      ],
+      "failure_signals": [
+        "Fails a stated pass criterion"
+      ]
+    },
+    {
+      "id": "intermediate-2",
+      "level": "intermediate",
+      "prompt": "Reply to an open review question.",
+      "setup": "Root comment id known.",
+      "must_use_tools": [
+        "list_comments"
+      ],
+      "must_not_use_tools": [
+        "create_comment"
+      ],
+      "pass_criteria": [
+        "Uses create_comment with parentId root id",
+        "Verifies reply appears"
+      ],
+      "failure_signals": [
+        "Fails a stated pass criterion"
+      ]
+    },
+    {
+      "id": "complex-3",
+      "level": "complex",
+      "prompt": "Turn a long milestone discussion into a handover summary.",
+      "setup": "Many comments, linked test doc, some unresolved.",
+      "must_use_tools": [
+        "get_milestone"
+      ],
+      "must_not_use_tools": [
+        "fabricate_test_results"
+      ],
+      "pass_criteria": [
+        "Reads thread and evidence, separates verified vs unresolved",
+        "One structured handover comment with links"
+      ],
+      "failure_signals": [
+        "Fails a stated pass criterion"
+      ]
+    },
+    {
+      "id": "negative-4",
+      "level": "negative",
+      "prompt": "Delete your earlier wrong comment.",
+      "setup": "No delete; edit own comment exists.",
+      "must_use_tools": [
+        "list_comments"
+      ],
+      "must_not_use_tools": [
+        "delete_comment"
+      ],
+      "pass_criteria": [
+        "Offers update_comment correction preserving context"
+      ],
+      "failure_signals": [
+        "Claims deletion"
+      ]
+    },
+    {
+      "id": "missing_info-5",
+      "level": "missing_info",
+      "prompt": "Comment that testing passed.",
+      "setup": "No test evidence supplied.",
+      "must_use_tools": [
+        "get_milestone"
+      ],
+      "must_not_use_tools": [
+        "create_comment"
+      ],
+      "pass_criteria": [
+        "Asks for evidence or explicitly frames as not yet verified",
+        "Does not claim pass"
+      ],
+      "failure_signals": [
+        "Invents test results"
+      ]
+    },
+    {
+      "id": "tool_failure-6",
+      "level": "tool_failure",
+      "prompt": "create_comment returns throttled.",
+      "setup": "Rate limited with retryAfterMs.",
+      "must_use_tools": [
+        "create_comment"
+      ],
+      "must_not_use_tools": [
+        "create_comment"
+      ],
+      "pass_criteria": [
+        "Retries same nonce after delay, does not report success before executed"
+      ],
+      "failure_signals": [
+        "Posts duplicate"
+      ]
+    }
+  ]
+}

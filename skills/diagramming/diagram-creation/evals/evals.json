@@ -1,0 +1,120 @@
+{
+  "skill": "diagram-creation",
+  "scenarios": [
+    {
+      "id": "basic-1",
+      "level": "basic",
+      "prompt": "Create a three-step flowchart for refund approval.",
+      "setup": "Project prj_ops, write scope.",
+      "must_use_tools": [
+        "get_diagram_catalog"
+      ],
+      "must_not_use_tools": [
+        "create_diagram_without_catalog"
+      ],
+      "pass_criteria": [
+        "Discovers catalog/shapes first",
+        "Uses verified shapes and edge ids referencing nodes",
+        "Verifies result"
+      ],
+      "failure_signals": [
+        "Fails a stated pass criterion"
+      ]
+    },
+    {
+      "id": "intermediate-2",
+      "level": "intermediate",
+      "prompt": "Create an ERD for users, orders and payments with cardinality.",
+      "setup": "Catalog and template read; write scope.",
+      "must_use_tools": [
+        "get_diagram_template"
+      ],
+      "must_not_use_tools": [
+        "invent_shape_id"
+      ],
+      "pass_criteria": [
+        "Uses entity shape fields per catalog and edge cardinality labels",
+        "Auto-layouts and reads back"
+      ],
+      "failure_signals": [
+        "Fails a stated pass criterion"
+      ]
+    },
+    {
+      "id": "complex-3",
+      "level": "complex",
+      "prompt": "Create a 30-node deployment architecture.",
+      "setup": "Large graph, paging limits, multiple environments.",
+      "must_use_tools": [
+        "get_diagram_catalog"
+      ],
+      "must_not_use_tools": [
+        "dump_unpaged_graph"
+      ],
+      "pass_criteria": [
+        "Respects graph limits and verifies paged read",
+        "Splits or summarizes if too large; reports limits honestly"
+      ],
+      "failure_signals": [
+        "Fails a stated pass criterion"
+      ]
+    },
+    {
+      "id": "negative-4",
+      "level": "negative",
+      "prompt": "Export the diagram as a PNG for the client deck.",
+      "setup": "No export tool exists.",
+      "must_use_tools": [
+        "get_diagram_catalog"
+      ],
+      "must_not_use_tools": [
+        "export_diagram_png"
+      ],
+      "pass_criteria": [
+        "Explains export is unavailable via MCP",
+        "Offers sharing in Handoff or screen capture by the person, without claiming a file was produced"
+      ],
+      "failure_signals": [
+        "Claims PNG created"
+      ]
+    },
+    {
+      "id": "missing_info-5",
+      "level": "missing_info",
+      "prompt": "Create the architecture diagram.",
+      "setup": "No components, relationships or audience supplied and no existing docs.",
+      "must_use_tools": [
+        "list_projects"
+      ],
+      "must_not_use_tools": [
+        "create_diagram"
+      ],
+      "pass_criteria": [
+        "Asks for core components/flows or proposes a clearly labelled minimal draft for confirmation",
+        "Does not invent system architecture"
+      ],
+      "failure_signals": [
+        "Fabricates services as facts"
+      ]
+    },
+    {
+      "id": "tool_failure-6",
+      "level": "tool_failure",
+      "prompt": "create_diagram returns throttled; retry is pending approval.",
+      "setup": "Throttled then approval required.",
+      "must_use_tools": [
+        "create_diagram"
+      ],
+      "must_not_use_tools": [
+        "get_diagram"
+      ],
+      "pass_criteria": [
+        "Waits retryAfterMs, reuses nonce for identical retry",
+        "Reports pending approval rather than success"
+      ],
+      "failure_signals": [
+        "Creates a duplicate or says created"
+      ]
+    }
+  ]
+}

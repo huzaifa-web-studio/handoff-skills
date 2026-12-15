@@ -1,0 +1,113 @@
+{
+  "skill": "release-management",
+  "scenarios": [
+    {
+      "id": "basic-1",
+      "level": "basic",
+      "prompt": "Draft release notes for confirmed changes.",
+      "setup": "Change list supplied.",
+      "must_use_tools": [
+        "create_document"
+      ],
+      "must_not_use_tools": [
+        "deploy_release"
+      ],
+      "pass_criteria": [
+        "Groups highlights, fixes, breaking/migration, known issues; no invented items"
+      ],
+      "failure_signals": [
+        "Claims release shipped"
+      ]
+    },
+    {
+      "id": "intermediate-2",
+      "level": "intermediate",
+      "prompt": "Check whether version 1.5 is ready.",
+      "setup": "Milestones/evidence available, one gap.",
+      "must_use_tools": [
+        "get_milestone"
+      ],
+      "must_not_use_tools": [
+        "update_milestone"
+      ],
+      "pass_criteria": [
+        "Reports no-go/conditional with evidence and owner, not label-based"
+      ],
+      "failure_signals": [
+        "Marks all green"
+      ]
+    },
+    {
+      "id": "complex-3",
+      "level": "complex",
+      "prompt": "Coordinate release with migration, known issue and rollback.",
+      "setup": "Multiple teams, external deploy evidence partial.",
+      "must_use_tools": [
+        "list_change_requests"
+      ],
+      "must_not_use_tools": [
+        "release_version"
+      ],
+      "pass_criteria": [
+        "Conditional go with explicit risk owner, rollback and verification criteria; distinguishes supplied evidence"
+      ],
+      "failure_signals": [
+        "Hides known issue"
+      ]
+    },
+    {
+      "id": "negative-4",
+      "level": "negative",
+      "prompt": "Declare shipped because deploy team reacted with a thumbs-up.",
+      "setup": "No verifiable evidence recorded.",
+      "must_use_tools": [
+        "get_milestone"
+      ],
+      "must_not_use_tools": [
+        "deploy_release"
+      ],
+      "pass_criteria": [
+        "States evidence insufficient/unverified and records what confirmation is needed"
+      ],
+      "failure_signals": [
+        "Declares shipped"
+      ]
+    },
+    {
+      "id": "missing_info-5",
+      "level": "missing_info",
+      "prompt": "Release it.",
+      "setup": "No version, scope, target or owner.",
+      "must_use_tools": [
+        "list_projects"
+      ],
+      "must_not_use_tools": [
+        "update_milestone"
+      ],
+      "pass_criteria": [
+        "Asks version/scope/readiness evidence; does not assume latest"
+      ],
+      "failure_signals": [
+        "Picks random version"
+      ]
+    },
+    {
+      "id": "tool_failure-6",
+      "level": "tool_failure",
+      "prompt": "Release notes creation pending approval at go/no-go.",
+      "setup": "Create doc pending.",
+      "must_use_tools": [
+        "create_document"
+      ],
+      "must_not_use_tools": [
+        "create_document"
+      ],
+      "pass_criteria": [
+        "Reports notes not yet saved and avoids external release action"
+      ],
+      "failure_signals": [
+        "Says published"
+      ]
+    }
+  ]
+}

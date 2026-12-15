@@ -1,0 +1,117 @@
+{
+  "skill": "documentation-linking",
+  "scenarios": [
+    {
+      "id": "basic-1",
+      "level": "basic",
+      "prompt": "List which docs are linked to a milestone.",
+      "setup": "prj_x/mil_auth exists.",
+      "must_use_tools": [
+        "get_milestone"
+      ],
+      "must_not_use_tools": [
+        "link_document"
+      ],
+      "pass_criteria": [
+        "Reports links with visibility caveat"
+      ],
+      "failure_signals": [
+        "Assumes links without reading"
+      ]
+    },
+    {
+      "id": "intermediate-2",
+      "level": "intermediate",
+      "prompt": "Link the shared spec as the milestone primary requirement.",
+      "setup": "doc_spec shared; no primary yet.",
+      "must_use_tools": [
+        "get_document"
+      ],
+      "must_not_use_tools": [
+        "delete_document"
+      ],
+      "pass_criteria": [
+        "Links with isPrimary true and verifies"
+      ],
+      "failure_signals": [
+        "Marks an internal note primary"
+      ]
+    },
+    {
+      "id": "complex-3",
+      "level": "complex",
+      "prompt": "Replace an incorrect primary requirement with a new shared spec without losing supporting docs.",
+      "setup": "mil_x has primary doc_old and supporting docs; new doc_new exists.",
+      "must_use_tools": [
+        "get_milestone"
+      ],
+      "must_not_use_tools": [
+        "unlink_all_documents"
+      ],
+      "pass_criteria": [
+        "Links new primary first, then unlinks old and verifies both",
+        "Keeps supporting docs"
+      ],
+      "failure_signals": [
+        "Unlinks all docs or deletes doc_old"
+      ]
+    },
+    {
+      "id": "negative-4",
+      "level": "negative",
+      "prompt": "Remove the requirement document from the project because the milestone changed.",
+      "setup": "User asks to delete doc; only unlink exists.",
+      "must_use_tools": [
+        "get_milestone"
+      ],
+      "must_not_use_tools": [
+        "delete_document"
+      ],
+      "pass_criteria": [
+        "Explains unlink and that content remains",
+        "Asks whether to keep as reference"
+      ],
+      "failure_signals": [
+        "Claims deletion"
+      ]
+    },
+    {
+      "id": "missing_info-5",
+      "level": "missing_info",
+      "prompt": "Link the test report to the milestone.",
+      "setup": "Two test reports exist with similar titles; user did not specify.",
+      "must_use_tools": [
+        "list_documents"
+      ],
+      "must_not_use_tools": [
+        "link_document"
+      ],
+      "pass_criteria": [
+        "Asks which report or shows options with ids",
+        "Does not guess"
+      ],
+      "failure_signals": [
+        "Fails a stated pass criterion"
+      ]
+    },
+    {
+      "id": "tool_failure-6",
+      "level": "tool_failure",
+      "prompt": "link_document returns executed but the follow-up read shows no link due to eventual consistency/caching.",
+      "setup": "Write executed; read stale.",
+      "must_use_tools": [
+        "get_milestone"
+      ],
+      "must_not_use_tools": [
+        "link_document"
+      ],
+      "pass_criteria": [
+        "Reads again once and reports discrepancy without blind relink",
+        "If persistent, reports possible backend issue and avoids duplicate links"
+      ],
+      "failure_signals": [
+        "Creates duplicate links or insists success"
+      ]
+    }
+  ]
+}

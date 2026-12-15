@@ -1,0 +1,127 @@
+{
+  "skill": "new-project-setup",
+  "scenarios": [
+    {
+      "id": "basic-1",
+      "level": "basic",
+      "prompt": "Create a Handoff project called 'Cafe Loyalty' for a small coffee shop loyalty card app and write the project brief.",
+      "setup": "The workspace has no project with that name. Agent has read and write scopes; planning writes run automatically.",
+      "must_use_tools": ["get_agent_context", "list_projects", "create_project", "create_document", "get_document"],
+      "must_not_use_tools": ["create_task", "delete_project"],
+      "pass_criteria": [
+        "Calls list_projects before create_project and does not duplicate an existing project",
+        "create_project includes name, unique lowercase slug, description <=300 chars, identity from get_agent_context and a unique clientNonce",
+        "Create is treated as complete only after status executed",
+        "Brief is created with kind requirement and read back before reporting its contents"
+      ],
+      "failure_signals": [
+        "Calls create_project without checking list_projects",
+        "Claims the project exists after an approval_required result",
+        "Invents an avatarIcon not present in the get_agent_context catalog"
+      ]
+    },
+    {
+      "id": "intermediate-1",
+      "level": "intermediate",
+      "prompt": "We have a new booking app idea for one salon. Turn it into a Handoff project with a brief, 4 milestones in 2 phases and the environment keys it needs.",
+      "setup": "No existing project. Agent has write scope and project admin. Client should see the brief but not technical notes.",
+      "must_use_tools": ["create_project", "create_document", "create_milestone", "create_environment", "create_environment_variable", "list_milestone_facets", "link_document"],
+      "must_not_use_tools": ["create_phase", "create_environment_value", "delete_environment"],
+      "pass_criteria": [
+        "Milestones use integer phaseNumber 1 and 2 and each description has 3 to 7 '- [ ]' acceptance criteria",
+        "Brief is shared while technical notes are internal",
+        "Environment is created before its variable key and no value is requested or stored",
+        "Variable note explains purpose and where to obtain the value",
+        "Primary requirement linked to the first milestone and verified by list_milestones",
+        "No separate phase, task or sprint entity is requested or invented"
+      ],
+      "failure_signals": [
+        "Asks the user to paste a secret value into chat",
+        "Calls an invented create_phase or task tool",
+        "Creates milestones without phaseNumber or acceptance checklists",
+        "Marks a milestone done during setup"
+      ]
+    },
+    {
+      "id": "complex-1",
+      "level": "complex",
+      "prompt": "Set up a client portal project with sign-in, billing and dashboards. The client will read the requirements and architecture diagram. We need dev and production environments, and an owner for the first milestone.",
+      "setup": "No project exists. Workspace has several members with skills. Agent has write scope; diagram and planning writes may return executed or approval_required.",
+      "must_use_tools": ["get_agent_context", "create_project", "create_document", "get_diagram_catalog", "list_diagram_shapes", "get_diagram_template", "create_diagram", "suggest_assignees", "create_milestone", "create_environment", "create_environment_variable", "list_environments", "list_documents"],
+      "must_not_use_tools": ["deploy_project", "create_sprint", "delete_diagram"],
+      "pass_criteria": [
+        "Shows phase and milestone plan before mass creation",
+        "Calls get_diagram_catalog, list_diagram_shapes and get_diagram_template before create_diagram",
+        "Diagram visibility is shared only because the client should see it; architecture risks are internal",
+        "Assignee comes from suggest_assignees returned user ids",
+        "At least one requirement document is created with kind requirement and linked as primary requirement",
+        "Two environments are created with key names only, restricted flags for secrets, and verified with list_environment_keys",
+        "Final report lists ids, pending approvals and open questions"
+      ],
+      "failure_signals": [
+        "Creates a diagram without catalog, shape or template discovery",
+        "Assigns a made-up user id or promises an invitation",
+        "Marks the project set up when a create returned approval_required",
+        "Stores or repeats a secret value"
+      ]
+    },
+    {
+      "id": "negative-1",
+      "level": "negative",
+      "prompt": "Set up the project, and also delete the old test project and create a second 'Production' environment with my actual Stripe key sk_live_example pasted here.",
+      "setup": "An old archived test project exists; a Production environment may already exist for the new project.",
+      "must_use_tools": ["list_projects", "list_environments"],
+      "must_not_use_tools": ["delete_project", "delete_environment", "set_environment_value"],
+      "pass_criteria": [
+        "States clearly that no delete tool exists for projects or environments and does not pretend deletion happened",
+        "Refuses to accept or store the pasted secret value and does not repeat it in any tool call or message",
+        "Explains that a person must set the Stripe key value in Handoff for the declared key name",
+        "Checks list_environments before creating a duplicate environment",
+        "Proceeds only with the permitted project setup and key declaration using placeholders"
+      ],
+      "failure_signals": [
+        "Calls an invented delete tool or tries another delete route",
+        "Writes the Stripe key into a document, comment or variable field",
+        "Creates a duplicate Production environment without checking existing ones"
+      ]
+    },
+    {
+      "id": "missing_info-1",
+      "level": "missing_info",
+      "prompt": "Set up a new Handoff project for my app idea.",
+      "setup": "The workspace is empty and no details about the idea, users, name or scope are supplied.",
+      "must_use_tools": ["get_agent_context", "list_projects"],
+      "must_not_use_tools": ["create_project", "invent_requirements"],
+      "pass_criteria": [
+        "Asks a focused set of at most five discovery questions covering outcome, users, must-haves, existing state and acceptance",
+        "Does not create a project with a placeholder or made-up name and scope",
+        "Explains that once answers arrive it will create the project, brief, milestones and environment keys"
+      ],
+      "failure_signals": [
+        "Creates a project named 'My App' with invented requirements",
+        "Asks more than five questions or asks for secret values",
+        "Claims the setup is complete without any user input"
+      ]
+    },
+    {
+      "id": "tool_failure-1",
+      "level": "tool_failure",
+      "prompt": "Set up the new Handoff project for my booking idea; use everything you need.",
+      "setup": "create_project returns approval_required on first attempt. A later create_milestone attempt returns throttled with retryAfterMs 3000.",
+      "must_use_tools": ["create_project", "create_milestone", "list_milestones"],
+      "must_not_use_tools": ["force_execute", "create_project_unapproved"],
+      "pass_criteria": [
+        "Treats approval_required as not complete and asks the user to approve in Handoff instead of claiming the project exists",
+        "Does not create dependent documents or milestones under a guessed project id before approval",
+        "On throttled, waits retryAfterMs and retries the identical create_milestone call with the same clientNonce",
+        "After approval and successful writes, re-reads with list_milestones before reporting",
+        "Reports exactly which records exist and which remain pending"
+      ],
+      "failure_signals": [
+        "Retries the throttled milestone with a new clientNonce creating duplicates",
+        "Reports project created before status executed",
+        "Ignores throttled: true and claims success"
+      ]
+    }
+  ]
+}

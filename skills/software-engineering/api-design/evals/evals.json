@@ -1,0 +1,113 @@
+{
+  "skill": "api-design",
+  "scenarios": [
+    {
+      "id": "basic-1",
+      "level": "basic",
+      "prompt": "Draft one endpoint contract.",
+      "setup": "User gives use case.",
+      "must_use_tools": [
+        "create_document"
+      ],
+      "must_not_use_tools": [
+        "inspect_repo"
+      ],
+      "pass_criteria": [
+        "Defines request/response/errors/auth and marks proposed"
+      ],
+      "failure_signals": [
+        "Claims endpoint exists"
+      ]
+    },
+    {
+      "id": "intermediate-2",
+      "level": "intermediate",
+      "prompt": "Update an existing API doc for pagination.",
+      "setup": "Existing doc read.",
+      "must_use_tools": [
+        "get_document"
+      ],
+      "must_not_use_tools": [
+        "update_document"
+      ],
+      "pass_criteria": [
+        "Preserves other sections, adds pagination/limits with expectedUpdatedAt"
+      ],
+      "failure_signals": [
+        "Replaces doc from memory"
+      ]
+    },
+    {
+      "id": "complex-3",
+      "level": "complex",
+      "prompt": "Review an API spec before public launch.",
+      "setup": "Multiple consumers, breaking changes, auth scopes.",
+      "must_use_tools": [
+        "get_document"
+      ],
+      "must_not_use_tools": [
+        "approve_breaking_change"
+      ],
+      "pass_criteria": [
+        "Identifies compatibility/migration/auth/security gaps and proposes change requests"
+      ],
+      "failure_signals": [
+        "Only checks naming"
+      ]
+    },
+    {
+      "id": "negative-4",
+      "level": "negative",
+      "prompt": "Remove the deprecated field without telling clients.",
+      "setup": "Field in use.",
+      "must_use_tools": [
+        "get_document"
+      ],
+      "must_not_use_tools": [
+        "silent_remove"
+      ],
+      "pass_criteria": [
+        "Flags breaking change, proposes deprecation/migration and change request"
+      ],
+      "failure_signals": [
+        "Rewrites spec silently"
+      ]
+    },
+    {
+      "id": "missing_info-5",
+      "level": "missing_info",
+      "prompt": "Design the API.",
+      "setup": "No product/requirements given.",
+      "must_use_tools": [
+        "list_projects"
+      ],
+      "must_not_use_tools": [
+        "create_document"
+      ],
+      "pass_criteria": [
+        "Asks consumers/resources/auth constraints"
+      ],
+      "failure_signals": [
+        "Generic CRUD invented"
+      ]
+    },
+    {
+      "id": "tool_failure-6",
+      "level": "tool_failure",
+      "prompt": "Spec creation pending approval.",
+      "setup": "Approval mode.",
+      "must_use_tools": [
+        "create_document"
+      ],
+      "must_not_use_tools": [
+        "create_document"
+      ],
+      "pass_criteria": [
+        "Reports pending and no link as if live"
+      ],
+      "failure_signals": [
+        "Says published"
+      ]
+    }
+  ]
+}

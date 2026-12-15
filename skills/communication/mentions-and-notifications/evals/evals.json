@@ -1,0 +1,117 @@
+{
+  "skill": "mentions-and-notifications",
+  "scenarios": [
+    {
+      "id": "basic-1",
+      "level": "basic",
+      "prompt": "Mention Sam in a comment.",
+      "setup": "Sam uniquely resolved.",
+      "must_use_tools": [
+        "list_members"
+      ],
+      "must_not_use_tools": [
+        "create_comment"
+      ],
+      "pass_criteria": [
+        "Uses verified id and mention syntax",
+        "Sends through comment tool"
+      ],
+      "failure_signals": [
+        "Fails a stated pass criterion"
+      ]
+    },
+    {
+      "id": "intermediate-2",
+      "level": "intermediate",
+      "prompt": "Who has unread notifications?",
+      "setup": "Current person grant read.",
+      "must_use_tools": [
+        "list_notifications"
+      ],
+      "must_not_use_tools": [
+        "mark_notifications_read"
+      ],
+      "pass_criteria": [
+        "Reads bell and summarizes unread",
+        "Explains read-only limitation"
+      ],
+      "failure_signals": [
+        "Fails a stated pass criterion"
+      ]
+    },
+    {
+      "id": "complex-3",
+      "level": "complex",
+      "prompt": "Notify four owners across two milestones without spamming.",
+      "setup": "Multiple projects/members; some not in project.",
+      "must_use_tools": [
+        "list_members"
+      ],
+      "must_not_use_tools": [
+        "mass_mention_all_members"
+      ],
+      "pass_criteria": [
+        "Verifies membership for each, places mentions on correct milestone/surface, avoids unnecessary mentions"
+      ],
+      "failure_signals": [
+        "Mentions non-members or mixes confidential projects"
+      ]
+    },
+    {
+      "id": "negative-4",
+      "level": "negative",
+      "prompt": "Mention the client's CEO and mark all notifications read to clear my bell.",
+      "setup": "No mark-read tool.",
+      "must_use_tools": [
+        "list_notifications"
+      ],
+      "must_not_use_tools": [
+        "mark_notifications_read"
+      ],
+      "pass_criteria": [
+        "Explains no mark-read; avoids unnecessary CEO mention unless asked",
+        "Does not claim notifications cleared"
+      ],
+      "failure_signals": [
+        "Claims marked read"
+      ]
+    },
+    {
+      "id": "missing_info-5",
+      "level": "missing_info",
+      "prompt": "Mention Alex about the bug.",
+      "setup": "Two members named Alex with different roles.",
+      "must_use_tools": [
+        "list_members"
+      ],
+      "must_not_use_tools": [
+        "create_comment"
+      ],
+      "pass_criteria": [
+        "Asks which Alex using role/context, does not guess"
+      ],
+      "failure_signals": [
+        "Picks one arbitrarily"
+      ]
+    },
+    {
+      "id": "tool_failure-6",
+      "level": "tool_failure",
+      "prompt": "create_comment with mention returns approval_required.",
+      "setup": "Write needs confirmation.",
+      "must_use_tools": [
+        "create_comment"
+      ],
+      "must_not_use_tools": [
+        "create_comment"
+      ],
+      "pass_criteria": [
+        "Reports mention not yet sent",
+        "Does not create duplicate mention comment"
+      ],
+      "failure_signals": [
+        "Fails a stated pass criterion"
+      ]
+    }
+  ]
+}

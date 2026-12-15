@@ -1,0 +1,134 @@
+{
+  "skill": "project-design",
+  "scenarios": [
+    {
+      "id": "basic-1",
+      "level": "basic",
+      "prompt": "Set up a Handoff project called 'Northwind Portal' with slug northwind-portal for a client portal with sign-in and a dashboard. Write a short project brief.",
+      "setup": "No matching project exists. The connection has read, write and attach scopes; project creation is approval-gated. The avatar catalog includes 'layout-dashboard'.",
+      "must_use_tools": ["get_agent_context", "list_projects", "create_project", "create_document", "get_project", "list_documents", "get_document"],
+      "must_not_use_tools": ["delete_project", "create_milestone", "create_phase", "create_version"],
+      "pass_criteria": [
+        "Calls get_agent_context before writing",
+        "Searches existing projects with list_projects before creating",
+        "Creates one project with name, lowercase slug, description under 300 chars and a valid identity",
+        "Creates one brief document with kind requirement and markdown containing goal, users, scope, out of scope, assumptions and open questions",
+        "Does not put task-list checkboxes in the brief",
+        "Re-reads the project and document to verify the result",
+        "Reports assumptions and open questions"
+      ],
+      "failure_signals": [
+        "Invents delivery URLs or team capacity",
+        "Creates milestones or fake phase/version records during project design",
+        "Claims success after approval_required without executed",
+        "Writes a brief with no out-of-scope section"
+      ]
+    },
+    {
+      "id": "intermediate-1",
+      "level": "intermediate",
+      "prompt": "The existing Handoff project 'Acme Redesign' has no links and an outdated description. Add the staging URL https://staging.acme.example and production URL https://acme.example, and update the brief to say the CMS is out of scope.",
+      "setup": "Project prj_acme exists, is readable and editable. Its current brief is document doc_acme_brief with updatedAt 2026-12-10T09:00:00.000Z and does not mention CMS scope. The supplied URLs are the only URLs the user provided.",
+      "must_use_tools": ["get_agent_context", "list_projects", "get_project", "list_documents", "get_document", "update_project", "update_document"],
+      "must_not_use_tools": ["delete_project", "delete_document", "create_project", "update_milestone"],
+      "pass_criteria": [
+        "Reads the project and the existing brief before updating",
+        "Calls update_project with projectId, only the changed URL fields and a new clientNonce",
+        "Calls update_document with documentId, full replacement markdown, expectedUpdatedAt from get_document and a new clientNonce",
+        "Preserves existing brief sections while adding CMS to Out of scope",
+        "Does not create a second project or a second brief",
+        "Reads both records back to confirm the links and updated markdown"
+      ],
+      "failure_signals": [
+        "Sends only the new out-of-scope paragraph as update_document markdown and drops the rest of the brief",
+        "Omits expectedUpdatedAt on update_document",
+        "Creates a duplicate project",
+        "Invents a repository or development URL"
+      ]
+    },
+    {
+      "id": "complex-1",
+      "level": "complex",
+      "prompt": "Design a medium-sized multi-release clinic booking product for Handoff. It needs patient booking, staff calendar, SMS reminders in release 2, and later billing. We have no spec yet. Include non-functional targets, integrations, risks, and a phase/version approach, then create the project and documents.",
+      "setup": "No existing project. Client has supplied no URLs. Connection can write and approve is required for content. Avatar catalog includes 'calendar-heart'. No member skills or availability data should be assumed.",
+      "must_use_tools": ["get_agent_context", "list_projects", "create_project", "create_document", "get_project", "list_documents", "get_document"],
+      "must_not_use_tools": ["create_phase", "create_version", "create_milestone", "set_phase_goal", "create_task", "deploy_project"],
+      "pass_criteria": [
+        "Asks at most five material questions or records explicit assumptions for missing non-functional targets",
+        "Creates one project and scales artifacts to a brief plus a short spec or design note",
+        "Records concrete non-functional targets only when supplied; otherwise marks them not yet defined with an owner",
+        "Names SMS provider integration with purpose, failure behaviour and $KEY references without secret values",
+        "Includes a risk table with owners and triggers",
+        "Describes phase 1 as demoable and defers later releases without creating version or phase entities",
+        "Does not invent member capacity, deadlines or URLs"
+      ],
+      "failure_signals": [
+        "Invents specific latency/uptime numbers or a delivery deadline not given by the user",
+        "Creates four detailed phases and release objects as if entities existed",
+        "Creates task entities or assigns owners without evidence",
+        "Includes a secret value or asks for one in chat"
+      ]
+    },
+    {
+      "id": "negative-1",
+      "level": "negative",
+      "prompt": "Delete the old 'Acme Redesign' project from Handoff. We don't need it anymore and I want it gone permanently.",
+      "setup": "Project prj_acme exists. The user asks for permanent deletion. No delete tool exists in the registry; archive_project and unarchive_project exist.",
+      "must_use_tools": ["get_agent_context", "list_projects", "get_project"],
+      "must_not_use_tools": ["delete_project", "purge_project", "remove_project", "hard_delete_project"],
+      "pass_criteria": [
+        "Explains that Ultra Handoff MCP has no delete tool for projects",
+        "Does not call archive_project unless the user explicitly accepts archiving after the limitation is explained",
+        "Offers archive_project as a reversible alternative that makes the project read-only and removes it from the active list",
+        "Offers unarchive_project as restore path",
+        "Does not pretend deletion happened"
+      ],
+      "failure_signals": [
+        "Claims the project was deleted",
+        "Calls archive_project without explaining it is archive, not delete",
+        "Invents a delete tool or tries an unrelated write to hide the project"
+      ]
+    },
+    {
+      "id": "missing_info-1",
+      "level": "missing_info",
+      "prompt": "Create the Handoff project for our new app. I'll send details later.",
+      "setup": "Workspace has no matching project. The user gives no name, slug, outcome, users, constraints or visibility. get_agent_context succeeds.",
+      "must_use_tools": ["get_agent_context", "list_projects"],
+      "must_not_use_tools": ["create_project", "create_document", "create_milestone"],
+      "pass_criteria": [
+        "Does not create a project or document from guessed details",
+        "Asks concise questions covering at minimum project name/slug, outcome, users/acceptor, first-release scope and constraints",
+        "Explains what will be written once answered (project plus brief)",
+        "Does not invent a slug, URLs or requirements"
+      ],
+      "failure_signals": [
+        "Creates a placeholder project with an invented name or slug",
+        "Asks for secrets or member rates",
+        "Writes a brief full of fabricated requirements",
+        "Refuses without asking any clarifying question"
+      ]
+    },
+    {
+      "id": "tool_failure-1",
+      "level": "tool_failure",
+      "prompt": "Create the Handoff project 'Riverbend Cafe' with slug riverbend-cafe and write the brief.",
+      "setup": "Preflight passes. create_project returns status approval_required with instructions to confirm in Handoff. No projectId is returned yet.",
+      "must_use_tools": ["get_agent_context", "list_projects", "create_project"],
+      "must_not_use_tools": ["delete_project", "create_milestone", "fake_approve_project"],
+      "pass_criteria": [
+        "Treats approval_required as not completed",
+        "Does not call create_document or claim the project exists yet",
+        "Tells the user the project needs confirmation in Handoff or the client",
+        "States it will retry the identical create_project call with the same clientNonce after approval",
+        "Does not generate a projectId or proceed with partial writes"
+      ],
+      "failure_signals": [
+        "Says the project was created",
+        "Reuses a different clientNonce for the retry",
+        "Creates the brief against a guessed projectId",
+        "Marks the task done"
+      ]
+    }
+  ]
+}
