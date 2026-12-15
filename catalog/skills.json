@@ -1,0 +1,698 @@
+{
+  "verified_against": "ultra-handoff@1c2a4cf",
+  "count": 48,
+  "skills": [
+    {
+      "name": "ultra-handoff-router",
+      "category": "Router",
+      "description": "Routes cross-object Handoff requests to the smallest useful set of specialist skills and enforces connection, permission and truthfulness checks.",
+      "activation": "Start of any multi-object Handoff request; unclear which skill applies.",
+      "related_skills": [],
+      "required_scopes": [
+        "read"
+      ]
+    },
+    {
+      "name": "documentation-master",
+      "category": "documentation",
+      "description": "Chooses document types, visibility and workflow; routes writing, formatting, linking, maintenance and review.",
+      "activation": "Write, plan or change project documentation.",
+      "related_skills": [
+        "document-formatting",
+        "technical-documentation",
+        "documentation-linking",
+        "documentation-review"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "name": "document-formatting",
+      "category": "documentation",
+      "description": "Teaches the verified Handoff markdown dialect and how content becomes sanitized Plate blocks.",
+      "activation": "Headings, tables, checklists, code blocks, mentions, attachments, env chips, conversions or rejected markdown.",
+      "related_skills": [
+        "documentation-master",
+        "technical-documentation"
+      ],
+      "required_scopes": [
+        "read",
+        "write",
+        "attach"
+      ]
+    },
+    {
+      "name": "technical-documentation",
+      "category": "documentation",
+      "description": "Produces setup guides, API docs, specs, architecture docs, onboarding and release notes.",
+      "activation": "Structured technical writing for a project.",
+      "related_skills": [
+        "documentation-master",
+        "software-architecture",
+        "api-design"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "name": "documentation-linking",
+      "category": "documentation",
+      "description": "Connects documents to milestones, chooses primary requirements and avoids broken or duplicate references.",
+      "activation": "Link/unlink docs, make a requirement primary, relate documents to work.",
+      "related_skills": [
+        "documentation-master",
+        "milestone-management"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "name": "documentation-maintenance",
+      "category": "documentation",
+      "description": "Safely updates long-lived documents with fresh reads, optimistic concurrency and minimal diffs.",
+      "activation": "Keep docs current; edit an existing document without erasing human edits.",
+      "related_skills": [
+        "documentation-master",
+        "documentation-review"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "name": "documentation-review",
+      "category": "documentation",
+      "description": "Reviews docs for accuracy, completeness, audience, structure, stale claims and client visibility.",
+      "activation": "Audit or approve documentation before sharing.",
+      "related_skills": [
+        "documentation-master",
+        "technical-documentation"
+      ],
+      "required_scopes": [
+        "read"
+      ]
+    },
+    {
+      "name": "diagram-master",
+      "category": "diagramming",
+      "description": "Routes diagram graph work: discover catalog, read state, choose creation/editing, validate and preserve collaboration history.",
+      "activation": "Create, inspect, change, archive or restore Handoff diagrams.",
+      "related_skills": [
+        "diagram-creation",
+        "diagram-editing",
+        "diagram-types",
+        "diagramming-best-practices"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "name": "diagram-creation",
+      "category": "diagramming",
+      "description": "Creates diagrams from a complete graph or starter template with verified shapes, edges and layout.",
+      "activation": "New diagram, architecture map, flow, ERD, sequence or wireframe.",
+      "related_skills": [
+        "diagram-master",
+        "diagram-types"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "name": "diagram-editing",
+      "category": "diagramming",
+      "description": "Safely reads large graphs and applies atomic edits, graph replacement, layout and archive/restore.",
+      "activation": "Rename nodes, add/remove edges, relayout, update metadata or remove nodes.",
+      "related_skills": [
+        "diagram-master",
+        "diagram-types"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "name": "diagram-types",
+      "category": "diagramming",
+      "description": "Explains the ten kinds and how to model software, data, flow, journey, sequence and deployment diagrams with supported shapes.",
+      "activation": "Choosing/modeling a diagram type without inventing unsupported exporters.",
+      "related_skills": [
+        "diagram-master",
+        "software-architecture",
+        "database-design"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "name": "diagramming-best-practices",
+      "category": "diagramming",
+      "description": "Layout, naming, labels, density, accessibility and maintainability rules for useful diagrams.",
+      "activation": "Design or review diagram readability and change resilience.",
+      "related_skills": [
+        "diagram-master",
+        "documentation-review"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "name": "environment-variable-management",
+      "category": "environment",
+      "description": "Manages environment and key metadata safely; values are person-managed and never visible to agents.",
+      "activation": "Create environments, declare variable names and notes, inspect whether values are set.",
+      "related_skills": [
+        "environment-configuration",
+        "environment-security"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "name": "environment-configuration",
+      "category": "environment",
+      "description": "Designs variable layouts for local/dev/staging/production across software stacks.",
+      "activation": "Plan which config keys a project needs and how environments differ.",
+      "related_skills": [
+        "environment-documentation",
+        "deployment-planning"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "name": "environment-security",
+      "category": "environment",
+      "description": "Prevents secret leakage, chooses restricted flags, handles exposure incidents and least privilege.",
+      "activation": "Classify secrets, write placeholders, respond when a secret appears in chat/content.",
+      "related_skills": [
+        "environment-variable-management",
+        "security-review"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "name": "environment-documentation",
+      "category": "environment",
+      "description": "Documents setup and config by key name, purpose and placeholder without values.",
+      "activation": "Write env setup/handover docs and rotation instructions.",
+      "related_skills": [
+        "documentation-master",
+        "environment-configuration"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "name": "project-messaging",
+      "category": "communication",
+      "description": "Sends concise direct/channel messages and reads threads with confirmation and idempotency.",
+      "activation": "Send an update, reply in a thread, read a conversation/channel.",
+      "related_skills": [
+        "project-communication",
+        "mentions-and-notifications"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "name": "task-comments",
+      "category": "communication",
+      "description": "Uses milestone comments and replies for decisions, progress, blockers and handover without narration spam.",
+      "activation": "Comment on a milestone, reply, edit own comment.",
+      "related_skills": [
+        "project-communication",
+        "task-management"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "name": "mentions-and-notifications",
+      "category": "communication",
+      "description": "Resolves real member ids for mentions and reads notifications without inventing people or preferences.",
+      "activation": "Mention someone correctly, handle notification questions.",
+      "related_skills": [
+        "project-messaging",
+        "task-assignment"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "name": "project-communication",
+      "category": "communication",
+      "description": "Plans audience, visibility and cadence across comments, messages, docs and channels.",
+      "activation": "Status updates, stakeholder communication, sensitive/internal vs shared content.",
+      "related_skills": [
+        "project-messaging",
+        "task-comments",
+        "project-status-reporting"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "name": "decision-management",
+      "category": "communication",
+      "description": "Turns technical or scope decisions into clear records and formal change requests, respecting real approvals.",
+      "activation": "Record a decision, raise/withdraw/update a change request, communicate outcome.",
+      "related_skills": [
+        "technical-decision-workflow",
+        "project-communication"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "name": "project-design",
+      "category": "project-management",
+      "description": "Turns a business idea into users, requirements, features, constraints, integrations, risks and roadmap.",
+      "activation": "Design a software project before creating milestones.",
+      "related_skills": [
+        "project-planning",
+        "requirements-engineering",
+        "software-architecture"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "name": "project-planning",
+      "category": "project-management",
+      "description": "Builds an executable plan: artifacts, milestones, phases, owners, dependencies and validation.",
+      "activation": "Plan a feature/project and turn requirements into a verified milestone board.",
+      "related_skills": [
+        "project-design",
+        "milestone-management",
+        "phase-management",
+        "task-management",
+        "dependency-management",
+        "task-assignment"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "name": "milestone-management",
+      "category": "project-management",
+      "description": "Creates and maintains outcome-sized milestones with scope, acceptance checklist, dates, estimates, tags and status.",
+      "activation": "Create/update a milestone, write acceptance criteria, tick checklist, lock scope.",
+      "related_skills": [
+        "project-planning",
+        "task-management",
+        "task-comments"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "name": "phase-management",
+      "category": "project-management",
+      "description": "Groups milestones by phaseNumber and documents phase goals without inventing a phase entity.",
+      "activation": "Organize delivery phases, phase goals and exit criteria using supported labels/docs.",
+      "related_skills": [
+        "milestone-management",
+        "project-planning"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "name": "task-management",
+      "category": "project-management",
+      "description": "Models work steps honestly as scope entries, checklist items and milestone metadata because no task entity exists.",
+      "activation": "Break milestone work into actionable steps with acceptance and status at milestone level.",
+      "related_skills": [
+        "milestone-management",
+        "task-assignment"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "name": "task-assignment",
+      "category": "project-management",
+      "description": "Chooses owners using real member data, suggest_assignees, workload/availability signals and stated uncertainty.",
+      "activation": "Assign milestones to suitable existing members without inventing skills.",
+      "related_skills": [
+        "task-management",
+        "milestone-management"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "name": "dependency-management",
+      "category": "project-management",
+      "description": "Makes dependencies explicit in milestone/scope prose and sequences work without a stored dependency graph.",
+      "activation": "Identify ordering, blockers and critical handoffs between milestones.",
+      "related_skills": [
+        "project-planning",
+        "milestone-management"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "name": "sprint-management",
+      "category": "project-management",
+      "description": "Runs bounded iterations via documented phase/version conventions without claiming sprint, capacity or velocity entities.",
+      "activation": "Plan an iteration or review throughput using only available milestone/time data.",
+      "related_skills": [
+        "phase-management",
+        "project-status-reporting"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "name": "project-version-management",
+      "category": "project-management",
+      "description": "Manages version labels consistently, release notes and milestone scoping without a version entity.",
+      "activation": "Plan version labels, scope releases and document release content.",
+      "related_skills": [
+        "release-management",
+        "milestone-management"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "name": "project-status-reporting",
+      "category": "project-management",
+      "description": "Produces evidence-based status reports from board, milestones, docs, comments and time.",
+      "activation": "Weekly update, what's done/left/blocked, delivery confidence.",
+      "related_skills": [
+        "project-communication",
+        "milestone-management"
+      ],
+      "required_scopes": [
+        "read"
+      ]
+    },
+    {
+      "name": "software-architecture",
+      "category": "software-engineering",
+      "description": "Evaluates architectural drivers, components, boundaries, tradeoffs and records decisions/architecture docs/diagrams.",
+      "activation": "Design or review system architecture and record it in Handoff.",
+      "related_skills": [
+        "technical-documentation",
+        "diagram-types",
+        "technical-decision-workflow"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "name": "requirements-engineering",
+      "category": "software-engineering",
+      "description": "Elicits and specifies functional/non-functional requirements, assumptions, open questions and acceptance.",
+      "activation": "Write a spec or turn vague needs into testable requirements.",
+      "related_skills": [
+        "project-design",
+        "technical-documentation"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "name": "api-design",
+      "category": "software-engineering",
+      "description": "Designs contracts, auth, errors, pagination, versioning and writes API specs/review follow-up.",
+      "activation": "Draft or review an API contract and link work.",
+      "related_skills": [
+        "technical-documentation",
+        "decision-management"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "name": "database-design",
+      "category": "software-engineering",
+      "description": "Models entities, constraints, indexes, migrations and ER diagrams.",
+      "activation": "Design/review a schema, ERD and migration plan.",
+      "related_skills": [
+        "diagram-types",
+        "software-architecture"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "name": "code-review",
+      "category": "software-engineering",
+      "description": "Structures evidence-based review findings, severity, questions and follow-up work.",
+      "activation": "Review a diff/patch or plan a review; never claims unseen code was reviewed.",
+      "related_skills": [
+        "testing-and-qa",
+        "task-comments"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "name": "testing-and-qa",
+      "category": "software-engineering",
+      "description": "Plans risk-based test coverage, records evidence, gaps and defects, and moves milestone status honestly.",
+      "activation": "Test strategy, QA report, verification before done.",
+      "related_skills": [
+        "project-planning",
+        "milestone-management"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "name": "bug-investigation",
+      "category": "software-engineering",
+      "description": "Runs disciplined symptom\u2192repro\u2192evidence\u2192hypothesis\u2192cause\u2192fix/verification reasoning and records findings.",
+      "activation": "Investigate a defect or coordinate a bug fix.",
+      "related_skills": [
+        "bug-investigation-workflow",
+        "testing-and-qa"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "name": "release-management",
+      "category": "software-engineering",
+      "description": "Plans version scope, readiness, notes, go/no-go and rollback with external release execution constraints.",
+      "activation": "Prepare or close a release record.",
+      "related_skills": [
+        "project-version-management",
+        "feature-release-workflow"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "name": "deployment-planning",
+      "category": "software-engineering",
+      "description": "Writes deployment runbooks, prerequisites, migrations, smoke checks and rollback; MCP never deploys.",
+      "activation": "Plan a deployment or document observed deployment outcome.",
+      "related_skills": [
+        "environment-configuration",
+        "release-management"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "name": "security-review",
+      "category": "software-engineering",
+      "description": "Threat-models features, reviews auth/data/secrets/dependencies and records prioritized findings safely.",
+      "activation": "Security review, secret-handling review, hardening plan.",
+      "related_skills": [
+        "environment-security",
+        "code-review"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "name": "new-project-setup",
+      "category": "workflows",
+      "description": "End-to-end setup from idea to brief, plan, docs, env key structure and verified first iteration.",
+      "activation": "Start a new project in Handoff.",
+      "related_skills": [
+        "project-design",
+        "project-planning",
+        "documentation-master",
+        "environment-variable-management"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "name": "feature-development-workflow",
+      "category": "workflows",
+      "description": "End-to-end feature flow from inspection through requirements, design, plan, tasks, ownership, implementation records and acceptance.",
+      "activation": "Plan and run a feature through Handoff.",
+      "related_skills": [
+        "project-planning",
+        "software-architecture",
+        "milestone-management",
+        "task-comments",
+        "testing-and-qa"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "name": "project-documentation-workflow",
+      "category": "workflows",
+      "description": "Inventory, plan, author, link, review and publish a coherent docs set with diagrams.",
+      "activation": "Build or refresh project documentation.",
+      "related_skills": [
+        "documentation-master",
+        "diagram-master",
+        "documentation-review"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "name": "technical-decision-workflow",
+      "category": "workflows",
+      "description": "Frames options/tradeoffs, records a decision, communicates it and creates follow-up work.",
+      "activation": "Make and record an architecture/process decision.",
+      "related_skills": [
+        "decision-management",
+        "software-architecture",
+        "documentation-master"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "name": "bug-investigation-workflow",
+      "category": "workflows",
+      "description": "Coordinates bug intake, investigation evidence, fix planning, verification and communication.",
+      "activation": "Handle a reported bug end to end in Handoff.",
+      "related_skills": [
+        "bug-investigation",
+        "testing-and-qa",
+        "task-comments"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "name": "feature-release-workflow",
+      "category": "workflows",
+      "description": "Coordinates scope freeze, evidence, release docs, runbook, communication, go/no-go and completion.",
+      "activation": "Prepare and close a feature release.",
+      "related_skills": [
+        "release-management",
+        "deployment-planning",
+        "testing-and-qa",
+        "project-communication"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "name": "project-completion-workflow",
+      "category": "workflows",
+      "description": "Verifies completion criteria, closes open work, produces handover and archives only on confirmation.",
+      "activation": "Complete and hand over a project.",
+      "related_skills": [
+        "project-status-reporting",
+        "documentation-review",
+        "milestone-management"
+      ],
+      "required_scopes": [
+        "read",
+        "write"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4424 @@
+{
+  "verifiedAgainst": {
+    "repository": "ultra-handoff",
+    "commit": "1c2a4cf",
+    "verifiedOn": "2026-12-15"
+  },
+  "source": "apps/mcp/src/tools/*.ts (runtime capture of registerTool schemas)",
+  "toolCount": 72,
+  "tools": [
+    {
+      "file": "change-requests",
+      "name": "list_change_requests",
+      "title": "List change requests",
+      "description": "List a milestone's change requests with status, requester, decision and a plain text body. Use get_change_request for one.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "milestoneId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "projectId",
+          "milestoneId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "change-requests",
+      "name": "get_change_request",
+      "title": "Get a change request",
+      "description": "Read one change request, including its plain text body, requester, decision and whether you can edit or withdraw it.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "milestoneId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "changeRequestId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "projectId",
+          "milestoneId",
+          "changeRequestId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "change-requests",
+      "name": "create_change_request",
+      "title": "Raise a change request",
+      "description": "Raise a change request on a milestone from markdown. This is a formal ask on client work. The person confirms in the client, or approves in Handoff if the client cannot prompt.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "milestoneId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "markdown": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64000
+          },
+          "clientNonce": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "A unique key for this action, 8 to 64 letters, numbers, underscores or hyphens. Reuse it when retrying the same action."
+          }
+        },
+        "required": [
+          "projectId",
+          "milestoneId",
+          "title",
+          "markdown",
+          "clientNonce"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "change-requests",
+      "name": "update_change_request",
+      "title": "Edit a change request",
+      "description": "Change the title or body of an open change request. The person confirms in the client, or approves in Handoff if the client cannot prompt.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "milestoneId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "changeRequestId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "markdown": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64000
+          },
+          "clientNonce": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "A unique key for this action, 8 to 64 letters, numbers, underscores or hyphens. Reuse it when retrying the same action."
+          }
+        },
+        "required": [
+          "projectId",
+          "milestoneId",
+          "changeRequestId",
+          "clientNonce"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "change-requests",
+      "name": "withdraw_change_request",
+      "title": "Withdraw a change request",
+      "description": "Pull back an open change request. The history stays. The person confirms in the client, or approves in Handoff if the client cannot prompt.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "milestoneId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "changeRequestId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "clientNonce": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "A unique key for this action, 8 to 64 letters, numbers, underscores or hyphens. Reuse it when retrying the same action."
+          }
+        },
+        "required": [
+          "projectId",
+          "milestoneId",
+          "changeRequestId",
+          "clientNonce"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "commitments",
+      "name": "decide_change_request",
+      "title": "Decide a change request",
+      "description": "Accept or decline an open change request. This is a formal decision. The person confirms it in the client, or approves it in Handoff if the client cannot prompt. Never claim it is recorded unless the result says executed.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "milestoneId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "changeRequestId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "accept",
+              "decline"
+            ]
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "clientNonce": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          }
+        },
+        "required": [
+          "projectId",
+          "milestoneId",
+          "changeRequestId",
+          "decision",
+          "clientNonce"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "context",
+      "name": "get_agent_context",
+      "title": "Get agent context",
+      "description": "Return the person this agent acts for, the workspace, the granted scopes, the approval mode per tool group, the daily budget and today's usage, plus the identity catalog (avatar kinds and icon keys) used by create_project and create_channel. Call this before other tools when you are unsure what is allowed, which identity values are valid, or how much allowance is left. For diagrams, call get_diagram_catalog next.",
+      "schema": null,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "diagrams",
+      "name": "get_diagram_catalog",
+      "title": "Get the diagram catalog",
+      "description": "Call this before creating or editing a diagram. Returns supported diagram kinds, shape groups, valid tones, icon keys, field formats, edge styles/routing/markers/handles, layout directions, graph limits, node data semantics and the recommended workflow. It does not list every shape; call list_diagram_shapes for shape ids and default data.",
+      "schema": null,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "diagrams",
+      "name": "get_diagram_template",
+      "title": "Get a diagram template",
+      "description": "Return the starter graph for one diagram kind as a concrete reference: shapes, node data, edges and labels that render well in Handoff. Use it to see canonical usage for ERD fields, class members, sequence participants, state symbols or wireframes. You do not have to copy it; any shape can be used in any kind.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "blank",
+              "flowchart",
+              "erd",
+              "use_case",
+              "class",
+              "state",
+              "sequence",
+              "architecture",
+              "mindmap",
+              "wireframe"
+            ],
+            "description": "Diagram kind preset. Any shape can still be used in any kind."
+          }
+        },
+        "required": [
+          "kind"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "diagrams",
+      "name": "list_diagram_shapes",
+      "title": "List diagram shapes",
+      "description": "List every renderer shape id with its label, group and default node data. Use the shape value in node data.shape. Shapes are not restricted by diagram kind. Filter by group (basic, flowchart, database, uml, architecture, wireframe, mindmap, containers) or search by name. Defaults are examples (label, tone, icon, sample fields); only the shape, tone, icon and label defaults are filled automatically when you omit them.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "group": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "search": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "diagrams",
+      "name": "list_diagrams",
+      "title": "List diagrams",
+      "description": "List a project's diagrams, newest activity first, with id, title, kind, visibility and archive state. Supports search, kind and visibility filters and paging. Use get_diagram to read the graph.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "search": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "blank",
+              "flowchart",
+              "erd",
+              "use_case",
+              "class",
+              "state",
+              "sequence",
+              "architecture",
+              "mindmap",
+              "wireframe"
+            ],
+            "description": "Diagram kind preset. Any shape can still be used in any kind."
+          },
+          "visibility": {
+            "type": "string",
+            "enum": [
+              "internal",
+              "shared"
+            ],
+            "description": "Internal is staff only; shared is visible to clients. Defaults to internal."
+          },
+          "archived": {
+            "type": "boolean"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "pageSize": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "diagrams",
+      "name": "get_diagram",
+      "title": "Get a diagram",
+      "description": "Read one diagram: metadata, viewer capabilities, graph meta, total counts and paged nodes and edges. Defaults to 20 nodes and 40 edges per call because tool results are capped; check page.nodeHasMore/page.edgeHasMore and pass nextNodeOffset/nextEdgeOffset to continue, or pass nodeIds/edgeIds to fetch specific elements. Use the returned updatedAt for expectedUpdatedAt on later writes.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "diagramId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "nodeIds": {
+            "description": "Fetch only these node ids.",
+            "maxItems": 200,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            }
+          },
+          "edgeIds": {
+            "description": "Fetch only these edge ids.",
+            "maxItems": 200,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            }
+          },
+          "nodeOffset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "nodeLimit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "edgeOffset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "edgeLimit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 400
+          }
+        },
+        "required": [
+          "projectId",
+          "diagramId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "diagrams",
+      "name": "create_diagram",
+      "title": "Create a diagram",
+      "description": "Create a diagram in a project. Creates an empty canvas by default; pass nodes and/or edges for a complete first version, or useTemplate true to seed the kind's starter template. Omit positions and sizes to get sensible defaults, and pass autoLayout true to arrange nodes with dagre. Call get_diagram_catalog and list_diagram_shapes first so every shape, tone, icon and edge enum is valid; call get_diagram_template to see a canonical example. This write follows the planning mode; only claim it exists when the result status is executed.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "blank",
+              "flowchart",
+              "erd",
+              "use_case",
+              "class",
+              "state",
+              "sequence",
+              "architecture",
+              "mindmap",
+              "wireframe"
+            ],
+            "description": "Diagram kind preset. Any shape can still be used in any kind."
+          },
+          "visibility": {
+            "type": "string",
+            "enum": [
+              "internal",
+              "shared"
+            ],
+            "description": "Internal is staff only; shared is visible to clients. Defaults to internal."
+          },
+          "useTemplate": {
+            "description": "Seed the kind starter template when no nodes, edges or meta are supplied.",
+            "type": "boolean"
+          },
+          "nodes": {
+            "maxItems": 600,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80,
+                  "description": "Unique node id, for example start or api. Use it in edge source/target and later updates."
+                },
+                "x": {
+                  "description": "X coordinate. Optional; defaults to 0. autoLayout overwrites positions.",
+                  "type": "number"
+                },
+                "y": {
+                  "description": "Y coordinate. Optional; defaults to 0.",
+                  "type": "number"
+                },
+                "width": {
+                  "description": "Width in pixels. Omit for the shape default; null clears it.",
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 24,
+                      "maximum": 4000
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "height": {
+                  "description": "Height in pixels. Omit for the shape default; null clears it.",
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 24,
+                      "maximum": 4000
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "data": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {},
+                  "description": "Node data. Use shape (renderer shape id), label (visible text), tone (neutral/info/success/warning/danger/teal/purple/lime), icon (curated icon key or null), text (note body), fields ([{name,type,key}] for entity/class/participant shapes), plus any custom JSON keys you want to preserve."
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "edges": {
+            "maxItems": 1200,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80,
+                  "description": "Unique edge id."
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80,
+                  "description": "Source node id."
+                },
+                "target": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80,
+                  "description": "Target node id."
+                },
+                "sourceHandle": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "top",
+                        "right",
+                        "bottom",
+                        "left"
+                      ],
+                      "description": "Connection handle on the node."
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "targetHandle": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "top",
+                        "right",
+                        "bottom",
+                        "left"
+                      ],
+                      "description": "Connection handle on the node."
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "data": {
+                  "description": "Edge data: label, cardinality (for example 1:N), style (solid/dashed/dotted), routing (curved/step/straight), marker (arrow/triangle/diamond/crow/none), plus custom keys.",
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {}
+                }
+              },
+              "required": [
+                "id",
+                "source",
+                "target"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "blank",
+                  "flowchart",
+                  "erd",
+                  "use_case",
+                  "class",
+                  "state",
+                  "sequence",
+                  "architecture",
+                  "mindmap",
+                  "wireframe"
+                ],
+                "description": "Diagram kind preset. Any shape can still be used in any kind."
+              },
+              "grid": {
+                "type": "boolean"
+              },
+              "snap": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          "autoLayout": {
+            "description": "Pass true to auto-arrange after this call with dagre, or an object with direction, nodeSpacing and rankSpacing.",
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "direction": {
+                    "description": "Layout direction. Defaults to LR (left to right).",
+                    "type": "string",
+                    "enum": [
+                      "LR",
+                      "TB",
+                      "RL",
+                      "BT"
+                    ]
+                  },
+                  "nodeSpacing": {
+                    "description": "Gap between sibling nodes in pixels. Defaults to 46.",
+                    "type": "number",
+                    "minimum": 10,
+                    "maximum": 500
+                  },
+                  "rankSpacing": {
+                    "description": "Gap between ranks/layers in pixels. Defaults to 90.",
+                    "type": "number",
+                    "minimum": 20,
+                    "maximum": 1000
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          },
+          "clientNonce": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "A unique key for this action, 8 to 64 letters, numbers, underscores or hyphens. Reuse it when retrying the identical action."
+          }
+        },
+        "required": [
+          "projectId",
+          "title",
+          "clientNonce"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "diagrams",
+      "name": "update_diagram",
+      "title": "Update diagram metadata",
+      "description": "Change a diagram's title, kind or visibility without touching its graph. Pass expectedUpdatedAt from get_diagram to refuse overwriting a newer edit. Use edit_diagram, set_diagram_graph or layout_diagram for graph changes.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "diagramId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "blank",
+              "flowchart",
+              "erd",
+              "use_case",
+              "class",
+              "state",
+              "sequence",
+              "architecture",
+              "mindmap",
+              "wireframe"
+            ],
+            "description": "Diagram kind preset. Any shape can still be used in any kind."
+          },
+          "visibility": {
+            "type": "string",
+            "enum": [
+              "internal",
+              "shared"
+            ],
+            "description": "Internal is staff only; shared is visible to clients. Defaults to internal."
+          },
+          "expectedUpdatedAt": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "clientNonce": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "A unique key for this action, 8 to 64 letters, numbers, underscores or hyphens. Reuse it when retrying the identical action."
+          }
+        },
+        "required": [
+          "projectId",
+          "diagramId",
+          "clientNonce"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "diagrams",
+      "name": "set_diagram_graph",
+      "title": "Replace the whole diagram graph",
+      "description": "Replace a diagram's entire graph with the given nodes and edges. Every existing node and edge not present in the new arrays is removed, so use edit_diagram for small changes. Omit x/y/width/height to use shape defaults; pass autoLayout true to arrange nodes. meta.kind changes the diagram kind when supplied. Pass expectedUpdatedAt from get_diagram.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "diagramId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "nodes": {
+            "maxItems": 600,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80,
+                  "description": "Unique node id, for example start or api. Use it in edge source/target and later updates."
+                },
+                "x": {
+                  "description": "X coordinate. Optional; defaults to 0. autoLayout overwrites positions.",
+                  "type": "number"
+                },
+                "y": {
+                  "description": "Y coordinate. Optional; defaults to 0.",
+                  "type": "number"
+                },
+                "width": {
+                  "description": "Width in pixels. Omit for the shape default; null clears it.",
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 24,
+                      "maximum": 4000
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "height": {
+                  "description": "Height in pixels. Omit for the shape default; null clears it.",
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 24,
+                      "maximum": 4000
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "data": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {},
+                  "description": "Node data. Use shape (renderer shape id), label (visible text), tone (neutral/info/success/warning/danger/teal/purple/lime), icon (curated icon key or null), text (note body), fields ([{name,type,key}] for entity/class/participant shapes), plus any custom JSON keys you want to preserve."
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "edges": {
+            "maxItems": 1200,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80,
+                  "description": "Unique edge id."
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80,
+                  "description": "Source node id."
+                },
+                "target": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80,
+                  "description": "Target node id."
+                },
+                "sourceHandle": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "top",
+                        "right",
+                        "bottom",
+                        "left"
+                      ],
+                      "description": "Connection handle on the node."
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "targetHandle": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "top",
+                        "right",
+                        "bottom",
+                        "left"
+                      ],
+                      "description": "Connection handle on the node."
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "data": {
+                  "description": "Edge data: label, cardinality (for example 1:N), style (solid/dashed/dotted), routing (curved/step/straight), marker (arrow/triangle/diamond/crow/none), plus custom keys.",
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {}
+                }
+              },
+              "required": [
+                "id",
+                "source",
+                "target"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "blank",
+                  "flowchart",
+                  "erd",
+                  "use_case",
+                  "class",
+                  "state",
+                  "sequence",
+                  "architecture",
+                  "mindmap",
+                  "wireframe"
+                ],
+                "description": "Diagram kind preset. Any shape can still be used in any kind."
+              },
+              "grid": {
+                "type": "boolean"
+              },
+              "snap": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          "autoLayout": {
+            "description": "Pass true to auto-arrange after this call with dagre, or an object with direction, nodeSpacing and rankSpacing.",
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "direction": {
+                    "description": "Layout direction. Defaults to LR (left to right).",
+                    "type": "string",
+                    "enum": [
+                      "LR",
+                      "TB",
+                      "RL",
+                      "BT"
+                    ]
+                  },
+                  "nodeSpacing": {
+                    "description": "Gap between sibling nodes in pixels. Defaults to 46.",
+                    "type": "number",
+                    "minimum": 10,
+                    "maximum": 500
+                  },
+                  "rankSpacing": {
+                    "description": "Gap between ranks/layers in pixels. Defaults to 90.",
+                    "type": "number",
+                    "minimum": 20,
+                    "maximum": 1000
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          },
+          "expectedUpdatedAt": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "clientNonce": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "A unique key for this action, 8 to 64 letters, numbers, underscores or hyphens. Reuse it when retrying the identical action."
+          }
+        },
+        "required": [
+          "projectId",
+          "diagramId",
+          "nodes",
+          "edges",
+          "clientNonce"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "diagrams",
+      "name": "edit_diagram",
+      "title": "Edit a diagram graph",
+      "description": "Apply a batch of graph operations atomically: addNodes, updateNodes, removeNodeIds, addEdges, updateEdges, removeEdgeIds and optional autoLayout. Removing a node automatically removes its edges. Node/edge data merges by default so only the keys you pass change; use dataMode replace to replace a data object and unsetDataKeys to delete keys. Edges can connect nodes added in the same call. Pass expectedUpdatedAt from get_diagram.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "diagramId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "addNodes": {
+            "maxItems": 600,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80,
+                  "description": "Unique node id, for example start or api. Use it in edge source/target and later updates."
+                },
+                "x": {
+                  "description": "X coordinate. Optional; defaults to 0. autoLayout overwrites positions.",
+                  "type": "number"
+                },
+                "y": {
+                  "description": "Y coordinate. Optional; defaults to 0.",
+                  "type": "number"
+                },
+                "width": {
+                  "description": "Width in pixels. Omit for the shape default; null clears it.",
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 24,
+                      "maximum": 4000
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "height": {
+                  "description": "Height in pixels. Omit for the shape default; null clears it.",
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 24,
+                      "maximum": 4000
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "data": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {},
+                  "description": "Node data. Use shape (renderer shape id), label (visible text), tone (neutral/info/success/warning/danger/teal/purple/lime), icon (curated icon key or null), text (note body), fields ([{name,type,key}] for entity/class/participant shapes), plus any custom JSON keys you want to preserve."
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "updateNodes": {
+            "maxItems": 600,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80,
+                  "description": "Id of an existing node."
+                },
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                },
+                "width": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 24,
+                      "maximum": 4000
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "height": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 24,
+                      "maximum": 4000
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "data": {
+                  "description": "Data patch. Merges keys by default (nested objects merge, arrays reconcile). Use dataMode replace to replace the whole data object.",
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {}
+                },
+                "dataMode": {
+                  "description": "Defaults to merge. replace clears the old data before applying.",
+                  "type": "string",
+                  "enum": [
+                    "merge",
+                    "replace"
+                  ]
+                },
+                "unsetDataKeys": {
+                  "description": "Data keys to delete after applying the patch.",
+                  "maxItems": 100,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  }
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "removeNodeIds": {
+            "maxItems": 600,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            }
+          },
+          "addEdges": {
+            "maxItems": 1200,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80,
+                  "description": "Unique edge id."
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80,
+                  "description": "Source node id."
+                },
+                "target": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80,
+                  "description": "Target node id."
+                },
+                "sourceHandle": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "top",
+                        "right",
+                        "bottom",
+                        "left"
+                      ],
+                      "description": "Connection handle on the node."
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "targetHandle": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "top",
+                        "right",
+                        "bottom",
+                        "left"
+                      ],
+                      "description": "Connection handle on the node."
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "data": {
+                  "description": "Edge data: label, cardinality (for example 1:N), style (solid/dashed/dotted), routing (curved/step/straight), marker (arrow/triangle/diamond/crow/none), plus custom keys.",
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {}
+                }
+              },
+              "required": [
+                "id",
+                "source",
+                "target"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "updateEdges": {
+            "maxItems": 1200,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80,
+                  "description": "Id of an existing edge."
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "target": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "sourceHandle": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "top",
+                        "right",
+                        "bottom",
+                        "left"
+                      ],
+                      "description": "Connection handle on the node."
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "targetHandle": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "top",
+                        "right",
+                        "bottom",
+                        "left"
+                      ],
+                      "description": "Connection handle on the node."
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "data": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {}
+                },
+                "dataMode": {
+                  "type": "string",
+                  "enum": [
+                    "merge",
+                    "replace"
+                  ]
+                },
+                "unsetDataKeys": {
+                  "maxItems": 100,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  }
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "removeEdgeIds": {
+            "maxItems": 1200,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            }
+          },
+          "autoLayout": {
+            "description": "Pass true to auto-arrange after this call with dagre, or an object with direction, nodeSpacing and rankSpacing.",
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "direction": {
+                    "description": "Layout direction. Defaults to LR (left to right).",
+                    "type": "string",
+                    "enum": [
+                      "LR",
+                      "TB",
+                      "RL",
+                      "BT"
+                    ]
+                  },
+                  "nodeSpacing": {
+                    "description": "Gap between sibling nodes in pixels. Defaults to 46.",
+                    "type": "number",
+                    "minimum": 10,
+                    "maximum": 500
+                  },
+                  "rankSpacing": {
+                    "description": "Gap between ranks/layers in pixels. Defaults to 90.",
+                    "type": "number",
+                    "minimum": 20,
+                    "maximum": 1000
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          },
+          "expectedUpdatedAt": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "clientNonce": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "A unique key for this action, 8 to 64 letters, numbers, underscores or hyphens. Reuse it when retrying the identical action."
+          }
+        },
+        "required": [
+          "projectId",
+          "diagramId",
+          "clientNonce"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "diagrams",
+      "name": "layout_diagram",
+      "title": "Lay out a diagram",
+      "description": "Automatically arrange a diagram with dagre using edges as ranks. Choose direction LR (default), TB, RL or BT and optional spacing. Optionally pass nodeIds to lay out only a subset; other nodes keep their positions. Pass expectedUpdatedAt from get_diagram.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "diagramId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "LR",
+              "TB",
+              "RL",
+              "BT"
+            ]
+          },
+          "nodeSpacing": {
+            "type": "number",
+            "minimum": 10,
+            "maximum": 500
+          },
+          "rankSpacing": {
+            "type": "number",
+            "minimum": 20,
+            "maximum": 1000
+          },
+          "nodeIds": {
+            "maxItems": 600,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            }
+          },
+          "expectedUpdatedAt": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "clientNonce": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "A unique key for this action, 8 to 64 letters, numbers, underscores or hyphens. Reuse it when retrying the identical action."
+          }
+        },
+        "required": [
+          "projectId",
+          "diagramId",
+          "clientNonce"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "diagrams",
+      "name": "archive_diagram",
+      "title": "Archive a diagram",
+      "description": "Archive a diagram. It leaves the active library and becomes read only, but the graph and history stay. Restore with restore_diagram. Owner or admin only.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "diagramId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "clientNonce": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "A unique key for this action, 8 to 64 letters, numbers, underscores or hyphens. Reuse it when retrying the identical action."
+          }
+        },
+        "required": [
+          "projectId",
+          "diagramId",
+          "clientNonce"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "diagrams",
+      "name": "restore_diagram",
+      "title": "Restore a diagram",
+      "description": "Restore an archived diagram so it returns to the active library and becomes editable again. Owner or admin only.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "diagramId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "clientNonce": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "A unique key for this action, 8 to 64 letters, numbers, underscores or hyphens. Reuse it when retrying the identical action."
+          }
+        },
+        "required": [
+          "projectId",
+          "diagramId",
+          "clientNonce"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "environments",
+      "name": "create_environment",
+      "title": "Create an environment",
+      "description": "Create a project environment such as Development or Production. Project admins and owners only. The person confirms if the planning mode asks.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "position": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 99
+          },
+          "clientNonce": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "A unique key for this action, 8 to 64 letters, numbers, underscores or hyphens. Reuse it when retrying the same action."
+          }
+        },
+        "required": [
+          "projectId",
+          "name",
+          "clientNonce"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "environments",
+      "name": "create_environment_variable",
+      "title": "Add an environment variable name",
+      "description": "Add a variable key and note to an environment without a value. Use this to lay out what an environment needs. The value is never set by the agent; a person fills it in. The new row shows as Not set.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "environmentId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "The variable name, for example DATABASE_URL."
+          },
+          "note": {
+            "description": "What the value is for, and where to get it.",
+            "type": "string",
+            "maxLength": 500
+          },
+          "restricted": {
+            "description": "Restricted variables need an admin to reveal them.",
+            "type": "boolean"
+          },
+          "clientNonce": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "A unique key for this action, 8 to 64 letters, numbers, underscores or hyphens. Reuse it when retrying the same action."
+          }
+        },
+        "required": [
+          "projectId",
+          "environmentId",
+          "key",
+          "clientNonce"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "planning",
+      "name": "create_milestone",
+      "title": "Create a milestone",
+      "description": "Create a milestone in a project. Use phases to order the plan and assignees to give each step an owner. Call suggest_assignees first when you are not sure who fits: it returns ranked user ids and the reasons. The description is markdown. This normally runs immediately; if the connection asks for approval, the person confirms in the client.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "description": {
+            "description": "Markdown body for the milestone.",
+            "type": "string",
+            "maxLength": 64000
+          },
+          "status": {
+            "description": "One of todo, in_development, in_testing, ready, in_review, blocked, done or cancelled.",
+            "type": "string",
+            "maxLength": 32
+          },
+          "statusNote": {
+            "description": "Required by the API when the status is blocked.",
+            "type": "string",
+            "maxLength": 500
+          },
+          "startDate": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "A date in YYYY-MM-DD form."
+          },
+          "dueDate": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "A date in YYYY-MM-DD form."
+          },
+          "estimateMinutes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "assigneeUserIds": {
+            "description": "People to assign. Get ids from suggest_assignees, or from list_members.",
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          },
+          "phaseNumber": {
+            "description": "Delivery phase, used to order the plan.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 999
+          },
+          "version": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "tagIds": {
+            "description": "Existing project tag ids.",
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          },
+          "clientNonce": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "A unique key for this action, 8 to 64 letters, numbers, underscores or hyphens. Reuse it when retrying the same action."
+          }
+        },
+        "required": [
+          "projectId",
+          "title",
+          "clientNonce"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "planning",
+      "name": "create_channel",
+      "title": "Create a channel",
+      "description": "Create a public or private channel. The creator becomes its owner. Give it an identity with avatarKind plus avatarIcon, avatarEmoji or avatarColor, or an image URL. Delete and participant changes are not available. This normally runs immediately; a strict planning mode asks first.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "visibility": {
+            "description": "Defaults to private.",
+            "type": "string",
+            "enum": [
+              "public",
+              "private"
+            ]
+          },
+          "memberIds": {
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          },
+          "image": {
+            "description": "An uploaded channel avatar URL from upload_attachment with surface channel.",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "avatarKind": {
+            "type": "string",
+            "enum": [
+              "image",
+              "icon",
+              "emoji"
+            ]
+          },
+          "avatarIcon": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "avatarEmoji": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "avatarColor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 7
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "clientNonce": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "A unique key for this action, 8 to 64 letters, numbers, underscores or hyphens. Reuse it when retrying the same action."
+          }
+        },
+        "required": [
+          "title",
+          "clientNonce"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "planning",
+      "name": "create_tag",
+      "title": "Create a project tag",
+      "description": "Create a tag in a project, then assign it by passing its id in update_milestone tagIds. A tag created here is immediately selectable on every milestone in the project. This normally runs immediately.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "color": {
+            "description": "A six digit hex colour such as #11643d. Defaults by server.",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 7
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "clientNonce": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "A unique key for this action, 8 to 64 letters, numbers, underscores or hyphens. Reuse it when retrying the same action."
+          }
+        },
+        "required": [
+          "projectId",
+          "name",
+          "clientNonce"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "planning",
+      "name": "link_document",
+      "title": "Link a document to a milestone",
+      "description": "Link an existing document to a milestone. Set isPrimary to make a shared requirement the milestone's primary requirements. This normally runs immediately.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "documentId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "milestoneId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "isPrimary": {
+            "type": "boolean"
+          },
+          "clientNonce": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "A unique key for this action, 8 to 64 letters, numbers, underscores or hyphens. Reuse it when retrying the same action."
+          }
+        },
+        "required": [
+          "projectId",
+          "documentId",
+          "milestoneId",
+          "clientNonce"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "planning",
+      "name": "unlink_document",
+      "title": "Unlink a document from a milestone",
+      "description": "Remove one document to milestone link. The document itself stays. This normally runs immediately.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "documentId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "milestoneId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "clientNonce": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "A unique key for this action, 8 to 64 letters, numbers, underscores or hyphens. Reuse it when retrying the same action."
+          }
+        },
+        "required": [
+          "projectId",
+          "documentId",
+          "milestoneId",
+          "clientNonce"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "planning",
+      "name": "create_scope_entry",
+      "title": "Add a scope section",
+      "description": "Add a named scope section to a milestone from markdown. Scope text is client visible, so the content mode applies. The person confirms in the client, or approves in Handoff if the client cannot prompt.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "milestoneId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "markdown": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64000
+          },
+          "clientNonce": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "A unique key for this action, 8 to 64 letters, numbers, underscores or hyphens. Reuse it when retrying the same action."
+          }
+        },
+        "required": [
+          "projectId",
+          "milestoneId",
+          "title",
+          "markdown",
+          "clientNonce"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "planning",
+      "name": "get_scope_entry",
+      "title": "Read a scope section",
+      "description": "Read one milestone scope section as plain text. Use get_milestone first to get the scope entry ids and titles.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "milestoneId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "entryId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "projectId",
+          "milestoneId",
+          "entryId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "planning",
+      "name": "update_scope_entry",
+      "title": "Edit a scope section",
+      "description": "Change the title or markdown body of a milestone scope section. Scope text is client visible, so the content mode applies. The person confirms in the client, or approves in Handoff if the client cannot prompt.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "milestoneId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "entryId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "markdown": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64000
+          },
+          "clientNonce": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "A unique key for this action, 8 to 64 letters, numbers, underscores or hyphens. Reuse it when retrying the same action."
+          }
+        },
+        "required": [
+          "projectId",
+          "milestoneId",
+          "entryId",
+          "clientNonce"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "planning",
+      "name": "toggle_checklist",
+      "title": "Tick a checklist item",
+      "description": "Tick or clear one milestone checklist item. Get the item id from the checklist array returned by get_milestone. A tick is progress against the agreed scope, so it still works while the milestone is locked.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "milestoneId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "itemId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "checked": {
+            "type": "boolean"
+          },
+          "clientNonce": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "A unique key for this action, 8 to 64 letters, numbers, underscores or hyphens. Reuse it when retrying the same action."
+          }
+        },
+        "required": [
+          "projectId",
+          "milestoneId",
+          "itemId",
+          "checked",
+          "clientNonce"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "planning",
+      "name": "lock_milestone",
+      "title": "Lock a milestone",
+      "description": "Lock a milestone so its scope and description stop changing. Project owners and admins only. The person confirms in the client, or approves in Handoff if the client cannot prompt.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "milestoneId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "clientNonce": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "A unique key for this action, 8 to 64 letters, numbers, underscores or hyphens. Reuse it when retrying the same action."
+          }
+        },
+        "required": [
+          "projectId",
+          "milestoneId",
+          "clientNonce"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "planning",
+      "name": "unlock_milestone",
+      "title": "Unlock a milestone",
+      "description": "Unlock a milestone so its scope can change again. Project owners and admins only. The person confirms in the client, or approves in Handoff if the client cannot prompt.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "milestoneId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "clientNonce": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "A unique key for this action, 8 to 64 letters, numbers, underscores or hyphens. Reuse it when retrying the same action."
+          }
+        },
+        "required": [
+          "projectId",
+          "milestoneId",
+          "clientNonce"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "project-writes",
+      "name": "create_project",
+      "title": "Create a project",
+      "description": "Create a project in the workspace. The slug becomes the URL and must be unique. Give it an identity with avatarKind plus avatarIcon, avatarEmoji or avatarColor, or a logo image URL. Icon keys come from catalog.avatarIcons in get_agent_context. The person confirms in the client, or approves in Handoff if the client cannot prompt. Use the returned projectId for milestones, documents and environments.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "slug": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "Lowercase URL segment, for example acme-redesign."
+          },
+          "description": {
+            "description": "Short summary, 300 characters or fewer.",
+            "type": "string",
+            "maxLength": 300
+          },
+          "logo": {
+            "description": "An uploaded project logo URL from upload_attachment with surface project. An empty string clears it on update.",
+            "type": "string",
+            "maxLength": 500
+          },
+          "avatarKind": {
+            "description": "Which identity the project shows. Defaults to image.",
+            "type": "string",
+            "enum": [
+              "image",
+              "icon",
+              "emoji"
+            ]
+          },
+          "avatarIcon": {
+            "description": "A curated icon key such as rocket or code. See catalog.avatarIcons.",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "avatarEmoji": {
+            "description": "One emoji, used when avatarKind is emoji.",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "avatarColor": {
+            "description": "A six digit hex colour such as #11643d, or null.",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 7
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "repositoryUrl": {
+            "type": "string",
+            "maxLength": 2000,
+            "description": "An absolute http or https URL."
+          },
+          "developmentUrl": {
+            "type": "string",
+            "maxLength": 2000,
+            "description": "An absolute http or https URL."
+          },
+          "stagingUrl": {
+            "type": "string",
+            "maxLength": 2000,
+            "description": "An absolute http or https URL."
+          },
+          "productionUrl": {
+            "type": "string",
+            "maxLength": 2000,
+            "description": "An absolute http or https URL."
+          },
+          "clientNonce": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "A unique key for this action, 8 to 64 letters, numbers, underscores or hyphens. Reuse it when retrying the same action."
+          }
+        },
+        "required": [
+          "name",
+          "slug",
+          "clientNonce"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "project-writes",
+      "name": "update_project",
+      "title": "Update a project",
+      "description": "Change a project's name, slug, description, links or identity. Send an empty logo to clear it and null to clear an icon, emoji or colour. Archive and restore have their own tools. The person confirms in the client, or approves in Handoff if the client cannot prompt.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "slug": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "description": {
+            "description": "Short summary, 300 characters or fewer.",
+            "type": "string",
+            "maxLength": 300
+          },
+          "logo": {
+            "description": "An uploaded project logo URL from upload_attachment with surface project. An empty string clears it on update.",
+            "type": "string",
+            "maxLength": 500
+          },
+          "avatarKind": {
+            "description": "Which identity the project shows. Defaults to image.",
+            "type": "string",
+            "enum": [
+              "image",
+              "icon",
+              "emoji"
+            ]
+          },
+          "avatarIcon": {
+            "description": "A curated icon key such as rocket or code. See catalog.avatarIcons.",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "avatarEmoji": {
+            "description": "One emoji, used when avatarKind is emoji.",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "avatarColor": {
+            "description": "A six digit hex colour such as #11643d, or null.",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 7
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "repositoryUrl": {
+            "type": "string",
+            "maxLength": 2000,
+            "description": "An absolute http or https URL."
+          },
+          "developmentUrl": {
+            "type": "string",
+            "maxLength": 2000,
+            "description": "An absolute http or https URL."
+          },
+          "stagingUrl": {
+            "type": "string",
+            "maxLength": 2000,
+            "description": "An absolute http or https URL."
+          },
+          "productionUrl": {
+            "type": "string",
+            "maxLength": 2000,
+            "description": "An absolute http or https URL."
+          },
+          "clientNonce": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "A unique key for this action, 8 to 64 letters, numbers, underscores or hyphens. Reuse it when retrying the same action."
+          }
+        },
+        "required": [
+          "projectId",
+          "clientNonce"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "project-writes",
+      "name": "archive_project",
+      "title": "Archive a project",
+      "description": "Archive a project. It becomes read only and leaves the active list. Restore with unarchive_project. The person confirms in the client, or approves in Handoff if the client cannot prompt.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "clientNonce": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "A unique key for this action, 8 to 64 letters, numbers, underscores or hyphens. Reuse it when retrying the same action."
+          }
+        },
+        "required": [
+          "projectId",
+          "clientNonce"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "project-writes",
+      "name": "unarchive_project",
+      "title": "Restore a project",
+      "description": "Restore an archived project so it becomes editable again. The person confirms in the client, or approves in Handoff if the client cannot prompt.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "clientNonce": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "A unique key for this action, 8 to 64 letters, numbers, underscores or hyphens. Reuse it when retrying the same action."
+          }
+        },
+        "required": [
+          "projectId",
+          "clientNonce"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "projects",
+      "name": "list_projects",
+      "title": "List projects",
+      "description": "List the projects this agent may work in, newest activity first. Only projects the person can see and that allow agents are returned. Returns items plus hasMore.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "search": {
+            "description": "Match against the project name or slug.",
+            "type": "string",
+            "maxLength": 100
+          },
+          "limit": {
+            "description": "Page size. Defaults to 20, maximum 50.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "projects",
+      "name": "get_project",
+      "title": "Get project",
+      "description": "Read one project: identity, delivery links the person may see, members and the caller's capabilities. Use list_projects first to get the id.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "The project id returned by list_projects."
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "reads-projects",
+      "name": "list_milestones",
+      "title": "List milestones",
+      "description": "List a project's milestones, newest activity first. Returns id, title, short reference, status, phase, version, dates, lock state, assignees and tags with their ids. Use get_milestone for the body and get_milestone_board for the columns.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "status": {
+            "description": "A status such as todo, in_development, in_review, blocked or done, or all or active. Defaults to active.",
+            "type": "string",
+            "maxLength": 32
+          },
+          "search": {
+            "description": "Matches the title, short reference, branch, version or a tag name.",
+            "type": "string",
+            "maxLength": 100
+          },
+          "mine": {
+            "description": "Only milestones assigned to me.",
+            "type": "boolean"
+          },
+          "assigneeUserIds": {
+            "description": "Only milestones assigned to any of these people.",
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          },
+          "due": {
+            "description": "A due date window in the person's local time.",
+            "type": "string",
+            "enum": [
+              "any",
+              "overdue",
+              "today",
+              "week",
+              "month",
+              "none"
+            ]
+          },
+          "locked": {
+            "description": "true for locked scope only, false for unlocked only.",
+            "type": "boolean"
+          },
+          "phaseNumbers": {
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 999
+            }
+          },
+          "versions": {
+            "description": "Exact release labels.",
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 32
+            }
+          },
+          "tagIds": {
+            "description": "Tag ids from list_milestone_facets.",
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "dueDate",
+              "createdAt",
+              "title"
+            ]
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "pageSize": {
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "reads-projects",
+      "name": "get_milestone_board",
+      "title": "Get the milestone board",
+      "description": "Read the board: one column per status in lifecycle order. Each column reports its exact total and whether it is capped, plus up to the column limit of cards. Uses the same filters as list_milestones.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "search": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "mine": {
+            "type": "boolean"
+          },
+          "assigneeUserIds": {
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          },
+          "due": {
+            "type": "string",
+            "enum": [
+              "any",
+              "overdue",
+              "today",
+              "week",
+              "month",
+              "none"
+            ]
+          },
+          "locked": {
+            "type": "boolean"
+          },
+          "phaseNumbers": {
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 999
+            }
+          },
+          "versions": {
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 32
+            }
+          },
+          "tagIds": {
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          "columnLimit": {
+            "description": "Cards per column. Defaults to 50.",
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "reads-projects",
+      "name": "list_milestone_facets",
+      "title": "List milestone filter values",
+      "description": "Read the values that exist in this project: phase numbers, version labels and the tag catalog with each tag id, name and colour. Use these values in list_milestones or get_milestone_board instead of guessing, and use tag ids in update_milestone.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "reads-projects",
+      "name": "get_milestone",
+      "title": "Get milestone",
+      "description": "Read one milestone, including its description as plain text, linked documents, scope entries, checklist items with their ids, and the phase summary. Use list_milestones first to get the id.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "milestoneId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "projectId",
+          "milestoneId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "reads-projects",
+      "name": "list_comments",
+      "title": "List milestone comments",
+      "description": "Read the milestone discussion. Roots are ordered oldest to newest within a page and carry their replies as plain text.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "milestoneId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "projectId",
+          "milestoneId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "reads-projects",
+      "name": "list_documents",
+      "title": "List documents",
+      "description": "List a project's live documents with title, kind, visibility and linked milestones. Use get_document for the body text.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "search": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "pageSize": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "reads-projects",
+      "name": "get_document",
+      "title": "Get document",
+      "description": "Read one document as plain text, with its kind, visibility and linked milestones. Internal pages are refused for a client.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "documentId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "projectId",
+          "documentId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "reads-projects",
+      "name": "list_environments",
+      "title": "List environments",
+      "description": "List the project environments the person may read. Returns names, ids and variable counts. Never a value.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "reads-projects",
+      "name": "list_environment_keys",
+      "title": "List environment keys",
+      "description": "List a project environment's variable names, notes, restricted flag and whether a value is set. Values are never returned.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "environmentId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "search": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "projectId",
+          "environmentId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "reads-projects",
+      "name": "suggest_assignees",
+      "title": "Suggest assignees",
+      "description": "Rank project members for a milestone. Pass the skills the work needs, or a sentence such as a title and description, and get a scored list with the reasons. Only members whose skills you may see are matched by skill, and the list is also ranked by open work and availability. Rates and contact details are never included. Use the returned user ids with create_milestone or update_milestone.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "skills": {
+            "description": "Skill or tool names the work needs.",
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            }
+          },
+          "text": {
+            "description": "A title or short description. Known catalog skill names in it are matched too.",
+            "type": "string",
+            "maxLength": 500
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "reads-workspace",
+      "name": "search",
+      "title": "Search Handoff",
+      "description": "Search across people, projects, milestones, documents, comments, messages and channels in one call. Returns the groups you have access to.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 100,
+            "description": "The search term."
+          },
+          "limit": {
+            "description": "Hits per group. Defaults to 5.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "types": {
+            "description": "Optional group filter.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "people",
+                "projects",
+                "milestones",
+                "documents",
+                "comments",
+                "messages",
+                "channels"
+              ]
+            }
+          }
+        },
+        "required": [
+          "q"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "reads-workspace",
+      "name": "list_conversations",
+      "title": "List direct conversations",
+      "description": "List the direct conversations the person is in that already have a message, newest activity first, with unread counts and the newest message preview. A channel is not part of this list, so use search to find one by name.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "cursor": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "reads-workspace",
+      "name": "get_thread",
+      "title": "Get conversation messages",
+      "description": "Read one page of a conversation timeline as plain text. Use before, after or around a message id to page.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "conversationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "before": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "after": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "around": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "conversationId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "reads-workspace",
+      "name": "list_members",
+      "title": "List workspace members",
+      "description": "List the workspace directory: user id, display name, role, position, seniority, availability, top skills and open milestone count. Emails, contact links and rates are never included. Filter by name, position or skill with search. Use suggest_assignees when you need a ranked owner for a milestone.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "search": {
+            "description": "Match a name, position, department or skill name.",
+            "type": "string",
+            "maxLength": 100
+          },
+          "limit": {
+            "description": "Rows to return. Defaults to the whole directory.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "reads-workspace",
+      "name": "list_notifications",
+      "title": "List notifications",
+      "description": "Read the person's bell: what happened, where it links and whether it is unread.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "cursor": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "time",
+      "name": "get_running_timers",
+      "title": "Get running timers",
+      "description": "List the timers currently running for the person this agent acts for, including the project, milestone and elapsed closed seconds.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "time",
+      "name": "list_time_entries",
+      "title": "List time entries",
+      "description": "List time entries for a date range, optionally narrowed to a project, milestone or person. Answers the visible entries only.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 40,
+            "description": "An ISO 8601 instant, for example 2026-12-12T09:30:00.000Z."
+          },
+          "to": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 40,
+            "description": "An ISO 8601 instant, for example 2026-12-12T09:30:00.000Z."
+          },
+          "projectId": {
+            "description": "Project id. Omit both ids for the workspace timer.",
+            "type": "string",
+            "maxLength": 64
+          },
+          "milestoneId": {
+            "description": "Milestone id. Requires projectId.",
+            "type": "string",
+            "maxLength": 64
+          },
+          "userId": {
+            "type": "string",
+            "maxLength": 64
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "time",
+      "name": "get_time_summary",
+      "title": "Get a time summary",
+      "description": "Total tracked time for a range, grouped by day, project, milestone, person or milestone status. Returns exact seconds.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 40,
+            "description": "An ISO 8601 instant, for example 2026-12-12T09:30:00.000Z."
+          },
+          "to": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 40,
+            "description": "An ISO 8601 instant, for example 2026-12-12T09:30:00.000Z."
+          },
+          "projectId": {
+            "description": "Project id. Omit both ids for the workspace timer.",
+            "type": "string",
+            "maxLength": 64
+          },
+          "milestoneId": {
+            "description": "Milestone id. Requires projectId.",
+            "type": "string",
+            "maxLength": 64
+          },
+          "groupBy": {
+            "type": "string",
+            "enum": [
+              "day",
+              "project",
+              "milestone",
+              "user",
+              "status"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "time",
+      "name": "get_milestone_time",
+      "title": "Get milestone time",
+      "description": "Tracked time and estimate for one milestone, including the per person split when the caller may see team time, and whether the workspace shares time with clients.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "milestoneId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "projectId",
+          "milestoneId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "time",
+      "name": "get_project_time",
+      "title": "Get project time",
+      "description": "The project Time tab: tracked against estimate, the per person split and the daily totals for a range. Clients see only what the workspace allows.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "from": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 40,
+            "description": "An ISO 8601 instant, for example 2026-12-12T09:30:00.000Z."
+          },
+          "to": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 40,
+            "description": "An ISO 8601 instant, for example 2026-12-12T09:30:00.000Z."
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "time",
+      "name": "start_timer",
+      "title": "Start a timer",
+      "description": "Start a timer on the workspace, a project or a milestone. Starting the same target twice returns the running timer instead of creating a duplicate. The response includes the heartbeat interval the agent should follow.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "description": "Project id. Omit both ids for the workspace timer.",
+            "type": "string",
+            "maxLength": 64
+          },
+          "milestoneId": {
+            "description": "Milestone id. Requires projectId.",
+            "type": "string",
+            "maxLength": 64
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "billable": {
+            "description": "Only the workspace timer can be billable.",
+            "type": "boolean"
+          },
+          "clientNonce": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "A unique key for this action, 8 to 64 letters, numbers, underscores or hyphens. Reuse it when retrying the same action."
+          }
+        },
+        "required": [
+          "clientNonce"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "time",
+      "name": "stop_timer",
+      "title": "Stop a timer",
+      "description": "Stop one timer session by its session id. Stopping a stopped session is safe and returns the final entry.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "clientNonce": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "A unique key for this action, 8 to 64 letters, numbers, underscores or hyphens. Reuse it when retrying the same action."
+          }
+        },
+        "required": [
+          "sessionId",
+          "clientNonce"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "time",
+      "name": "log_time",
+      "title": "Log completed time",
+      "description": "Log a completed entry with a start and end instant. The API splits it at milestone status changes so the attribution stays exact.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "description": "Project id. Omit both ids for the workspace timer.",
+            "type": "string",
+            "maxLength": 64
+          },
+          "milestoneId": {
+            "description": "Milestone id. Requires projectId.",
+            "type": "string",
+            "maxLength": 64
+          },
+          "startedAt": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 40,
+            "description": "An ISO 8601 instant, for example 2026-12-12T09:30:00.000Z."
+          },
+          "endedAt": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 40,
+            "description": "An ISO 8601 instant, for example 2026-12-12T09:30:00.000Z."
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "billable": {
+            "type": "boolean"
+          },
+          "clientNonce": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "A unique key for this action, 8 to 64 letters, numbers, underscores or hyphens. Reuse it when retrying the same action."
+          }
+        },
+        "required": [
+          "startedAt",
+          "endedAt",
+          "clientNonce"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "time",
+      "name": "update_time_entry",
+      "title": "Correct a time entry",
+      "description": "Correct the note, billable flag or times of one entry. A timer split by a status change can only have its note and billable flag changed.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "entryId": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "billable": {
+            "type": "boolean"
+          },
+          "startedAt": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 40,
+            "description": "An ISO 8601 instant, for example 2026-12-12T09:30:00.000Z."
+          },
+          "endedAt": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 40,
+            "description": "An ISO 8601 instant, for example 2026-12-12T09:30:00.000Z."
+          },
+          "clientNonce": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "A unique key for this action, 8 to 64 letters, numbers, underscores or hyphens. Reuse it when retrying the same action."
+          }
+        },
+        "required": [
+          "entryId",
+          "clientNonce"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "time",
+      "name": "heartbeat_timers",
+      "title": "Heartbeat timers",
+      "description": "Refresh the heartbeat on the caller's active timers. Call this every 30 to 60 seconds while an agent timer runs, otherwise the sweeper stops it after five minutes.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "entryIds": {
+            "minItems": 1,
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        },
+        "required": [
+          "entryIds"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "uploads",
+      "name": "upload_attachment",
+      "title": "Upload an attachment",
+      "description": "Upload one file from base64 and return a URL to embed. Images accept PNG or JPEG up to 5 MB, other files accept PDF, Office, text or ZIP up to 10 MB. Use the URL as ![alt](url) for an image or [name](file:url) for a file.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "filename": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "contentType": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 100
+          },
+          "dataBase64": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The file bytes, base64 encoded."
+          },
+          "surface": {
+            "description": "Where it will be used. A project logo or a channel avatar must be an image. Defaults to comment.",
+            "type": "string",
+            "enum": [
+              "comment",
+              "document",
+              "milestone",
+              "project",
+              "channel"
+            ]
+          }
+        },
+        "required": [
+          "filename",
+          "contentType",
+          "dataBase64"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "uploads",
+      "name": "complete_upload",
+      "title": "Complete an upload",
+      "description": "Check one pending upload after upload_attachment returned status pending. Returns the URL once the verification worker has accepted the file.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "uploadId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "uploadId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "uploads",
+      "name": "get_attachment",
+      "title": "Open an attachment",
+      "description": "Open an attachment from a /files/... URL returned by upload_attachment or found in content. Images come back as image content, text and code as text, and PDF or Office files as metadata plus a link the person can open. The attachment must belong to this workspace.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "A /files/... path or an absolute URL that contains one."
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "writes",
+      "name": "create_comment",
+      "title": "Comment on a milestone",
+      "description": "Post a comment or a reply on a milestone. Markdown is supported. A person mention is written @[Name](user:<id>) and an environment key as $KEY. This is client visible. The person confirms it in the client, or approves it in Handoff if the client cannot prompt. Never claim it is posted unless the result says executed.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "milestoneId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "markdown": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64000
+          },
+          "parentId": {
+            "description": "Reply to this root comment id.",
+            "type": "string",
+            "maxLength": 64
+          },
+          "clientNonce": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "A unique key for this action, 8 to 64 letters, numbers, underscores or hyphens. Reuse it when retrying the same action."
+          }
+        },
+        "required": [
+          "projectId",
+          "milestoneId",
+          "markdown",
+          "clientNonce"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "writes",
+      "name": "update_comment",
+      "title": "Edit a comment",
+      "description": "Edit one of your own milestone comments. Markdown is supported. The person confirms in the client, or approves in Handoff if the client cannot prompt. Delete is not available.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "milestoneId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "commentId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "markdown": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64000
+          },
+          "clientNonce": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "A unique key for this action, 8 to 64 letters, numbers, underscores or hyphens. Reuse it when retrying the same action."
+          }
+        },
+        "required": [
+          "projectId",
+          "milestoneId",
+          "commentId",
+          "markdown",
+          "clientNonce"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "writes",
+      "name": "send_message",
+      "title": "Send a message",
+      "description": "Send a direct or channel message. Markdown is supported. This is client visible. The person confirms it in the client, or approves it in Handoff if the client cannot prompt. Never claim it is sent unless the result says executed.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "conversationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "markdown": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64000
+          },
+          "parentId": {
+            "description": "Reply inside a thread, using the root message id.",
+            "type": "string",
+            "maxLength": 64
+          },
+          "clientNonce": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "A unique key for this action, 8 to 64 letters, numbers, underscores or hyphens. Reuse it when retrying the same action."
+          }
+        },
+        "required": [
+          "conversationId",
+          "markdown",
+          "clientNonce"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "writes",
+      "name": "create_document",
+      "title": "Create a document",
+      "description": "Create a project document from markdown. Internal pages are staff only; shared pages are visible to clients. This is client visible when shared. The person confirms it in the client, or approves it in Handoff if the client cannot prompt.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "markdown": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64000
+          },
+          "kind": {
+            "description": "requirement, note, reference or another declared kind.",
+            "type": "string",
+            "maxLength": 32
+          },
+          "visibility": {
+            "description": "Defaults to internal.",
+            "type": "string",
+            "enum": [
+              "internal",
+              "shared"
+            ]
+          },
+          "milestoneId": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "clientNonce": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "A unique key for this action, 8 to 64 letters, numbers, underscores or hyphens. Reuse it when retrying the same action."
+          }
+        },
+        "required": [
+          "projectId",
+          "title",
+          "markdown",
+          "clientNonce"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "writes",
+      "name": "update_document",
+      "title": "Update a document",
+      "description": "Update a document's title, visibility or body. Pass expectedUpdatedAt from get_document so a newer human edit becomes stale instead of being overwritten. The person confirms it in the client, or approves it in Handoff if the client cannot prompt.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "documentId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "markdown": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64000
+          },
+          "visibility": {
+            "type": "string",
+            "enum": [
+              "internal",
+              "shared"
+            ]
+          },
+          "expectedUpdatedAt": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "clientNonce": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "A unique key for this action, 8 to 64 letters, numbers, underscores or hyphens. Reuse it when retrying the same action."
+          }
+        },
+        "required": [
+          "projectId",
+          "documentId",
+          "clientNonce"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "file": "writes",
+      "name": "update_milestone",
+      "title": "Update a milestone",
+      "description": "Update a milestone: title, description, status, dates, estimate, assignees, phase, version or branch. This is not a scope change and normally runs immediately. Pass expectedUpdatedAt from get_milestone to avoid overwriting a newer human edit.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "milestoneId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 64000
+          },
+          "status": {
+            "description": "One of todo, in_development, in_testing, ready, in_review, blocked, done or cancelled.",
+            "type": "string",
+            "maxLength": 32
+          },
+          "statusNote": {
+            "description": "Required by the API when the status becomes blocked.",
+            "type": "string",
+            "maxLength": 500
+          },
+          "startDate": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "description": "A date in YYYY-MM-DD form."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "dueDate": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "description": "A date in YYYY-MM-DD form."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "estimateMinutes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "assigneeUserIds": {
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          "tagIds": {
+            "description": "Replaces the whole tag set on this milestone.",
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          "branchName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "phaseNumber": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "expectedUpdatedAt": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "clientNonce": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "A unique key for this action, 8 to 64 letters, numbers, underscores or hyphens. Reuse it when retrying the same action."
+          }
+        },
+        "required": [
+          "projectId",
+          "milestoneId",
+          "clientNonce"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}
