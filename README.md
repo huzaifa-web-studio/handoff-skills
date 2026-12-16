@@ -28,6 +28,7 @@ Without the CLI, copy a skill folder such as `skills/documentation/documentation
 |---|---|
 | [`catalog/skills.md`](catalog/skills.md) | All 48 specialist skills plus the router, grouped by category |
 | [`docs/discovery.md`](docs/discovery.md) | How an agent chooses and loads the right skills without loading everything |
+| [`docs/agents-md.md`](docs/agents-md.md) | Ready-to-paste `AGENTS.md` section that makes agents route to these skills automatically |
 | [`docs/skill-relationships.md`](docs/skill-relationships.md) | Which skills compose and which capabilities each needs |
 | [`registry/tools.md`](registry/tools.md) | All 73 MCP tools with verified schemas and bounds |
 | [`registry/capabilities.md`](registry/capabilities.md) | Feature → tool → input/output map |
